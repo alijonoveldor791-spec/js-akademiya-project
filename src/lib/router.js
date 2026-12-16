@@ -5,6 +5,8 @@ export function parseRoute(url = location.pathname + location.search + location.
   const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
   const hash = parsed.hash || '';
   const searchParams = parsed.searchParams;
+  if(pathname==='/auth')return {page:'auth',lessonId:null,tab:null,anchor:null,path:'/auth'};
+  if(pathname==='/teacher')return {page:'teacher',lessonId:null,tab:null,anchor:null,path:'/teacher'};
 
   // Legacy and direct lesson hash compatibility: /#/setup-01, /#/lesson-04
   const hashLessonMatch = hash.match(/^#\/((?:lesson|setup)-\d{2})$/);

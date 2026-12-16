@@ -1,42 +1,44 @@
-import {escapeHTML as e, formatInlineJS as f} from './lessonText.js';
+import content from '../data/lessons/lesson04-content.json';
+import {bindDataTypeLabs} from './Lesson04Labs.js';
 import {highlightJavaScript} from './CodeEditor.js';
-import {typeSections, finalCode, finalLines} from '../data/lessons/lesson04.js';
-
-function sample(code,lines,result,index){
- return `<div class="lesson04-example"><div class="editor-top"><span>JavaScript · script.js</span><div><button type="button" class="ghost-button" data-copy-sample="${index}">Nusxalash</button><button type="button" class="ghost-button" data-edit-sample="${index}">O‘zgartirib sinash ↓</button></div></div><pre class="code-sample"><code>${highlightJavaScript(code)}</code></pre><details><summary>Kodni qatorma-qator tushunamiz</summary><ol class="line-guide">${lines.map((line,i)=>`<li><code>${highlightJavaScript(code.split('\n')[i]||'// Bo‘sh qator')}</code><p>${f(line)}</p></li>`).join('')}</ol></details><p class="console-title">Konsol natijasi</p><pre class="console">${e(result)}</pre></div>`;
-}
-function interaction(kind){
- if(kind==='name')return `<div class="type-experiment"><h4>Ism va familiyangizni birlashtiring</h4><div class="type-inputs"><label>Ismingiz<input id="typeName" value="Ali" maxlength="80"></label><label>Familiyangiz<input id="typeSurname" value="Karimov" maxlength="80"></label></div><pre class="code-sample" id="nameCode"></pre><p class="console-title">Konsol natijasi</p><output class="console" id="nameResult" aria-live="polite"></output></div>`;
- if(kind==='sum')return `<div class="type-experiment"><h4>Sonmi yoki matnmi? O‘zingiz tekshiring</h4><div class="type-inputs"><label>Birinchi son<input type="number" id="typeA" value="10" step="any"></label><label>Ikkinchi son<input type="number" id="typeB" value="5" step="any"></label><label>Qiymat turi<select id="typeMode"><option value="number">Number — sonlarni qo‘shish</option><option value="string">String — matnlarni ulash</option></select></label></div><pre class="code-sample" id="sumCode"></pre><p class="console-title">Konsol natijasi</p><output class="console" id="sumResult" aria-live="polite"></output></div>`;
- return `<div class="type-experiment"><h4>Davomatni o‘zgartiring</h4><button type="button" class="primary-button" id="attendanceToggle" aria-pressed="true">Darsga keldi: ha · Holatni o‘zgartirish</button><pre class="code-sample" id="attendanceCode"></pre><p class="console-title">Konsol natijasi</p><output class="console" id="attendanceResult" aria-live="polite"></output></div>`;
-}
 export function renderLesson04(container){
- let index=0;
- container.innerHTML=`<article class="lesson04-reading"><p class="lesson04-welcome">Salom, dasturchilar!</p><p>Bugun sizlar bilan JavaScript dasturlash tilidagi ma’lumot turlari bilan tanishamiz. Nafaqat JavaScript, balki boshqa dasturlash tillarida ham ma’lumot turlari mavjud.</p><p>Oddiy kundalik hayotimizga qaraylik: telefonda kontaktning ismi va raqami, do‘konda mahsulotning nomi va narxi, maktabda o‘quvchining ismi, yoshi va bahosi bor. Elektron davomatda esa «Darsga keldimi?» degan savolga javob saqlanadi.</p><div class="type-cards"><div><b>Telefon kontakti</b><p>Ism: Ali<br>Telefon: +998901234567</p><small>Matnlar · ${f('String')}</small></div><div><b>Do‘kon</b><p>Mahsulot: Olma<br>Narx: 10000</p><small>Nom — ${f('String')}, narx — ${f('Number')}</small></div><div><b>Maktab</b><p>Ism: Aziza<br>Yosh: 16 · Baho: 5</p><small>Matn va sonlar</small></div><div><b>Davomat</b><p>Darsga keldimi? Ha</p><small>${f('true · Boolean')}</small></div></div><p>Xo‘sh, nima uchun biz bularni bir-biridan ajratyapmiz? Chunki kompyuter har bir ma’lumot bilan uning turiga qarab ishlaydi. Narxlarni qo‘shib hisoblaymiz, ismlarni esa birlashtiramiz.</p><p>Telefon raqami raqamlardan iborat bo‘lsa ham, ko‘pincha matn sifatida saqlanadi: uni qo‘shib-ayirmaymiz, boshidagi + yoki 0 belgisini ham saqlashimiz kerak.</p>${typeSections.map(section=>`<section class="type-section type-${section.id}" id="type-${section.id}"><h3>${e(section.title)}</h3>${section.paragraphs.map(p=>`<p>${f(p)}</p>`).join('')}${section.examples.map(x=>sample(x.code,x.lines,x.result,index++)).join('')}${section.note?`<p>${f(section.note)}</p>`:''}${section.interactive?interaction(section.interactive):''}${section.comparison?`<div class="type-cards"><div><h4>null</h4><pre class="code-sample">${highlightJavaScript('let telefon = null;')}</pre><p>«Qiymat yo‘q», deb o‘zimiz ataylab belgiladik.</p></div><div><h4>undefined</h4><pre class="code-sample">${highlightJavaScript('let manzil;')}</pre><p>O‘zgaruvchi yaratildi, lekin unga hali qiymat berilmadi.</p></div></div>`:''}<p class="type-task"><b>Endi siz sinab ko‘ring:</b> ${f(section.task)}</p></section>`).join('')}<section class="reading-section"><h3>Mustaqil amaliy mashqlar</h3><p>Tayyor bo‘lsangiz, «Amaliyot va uy vazifasi» bo‘limidagi oltita mashqni birin-ketin bajaring. Avval natijani taxmin qiling, keyin kodni ishga tushiring.</p><h4>Yakuniy mashq: o‘zim haqimda</h4><p>Quyidagi qiymatlarni o‘zingizga moslang. Har bir ${f('typeof')} qatori nima chiqaradi? Javobingizni kodni ishga tushirib tekshiring.</p>${sample(finalCode,finalLines,'string\nnumber\nboolean\nobject\nundefined',index)}<h4>VS Code’da sinab ko‘ramiz</h4><ol><li>VS Code’da yangi papka oching va script.js faylini yarating.</li><li>Kodni faylga yozing va Ctrl+S bilan saqlang.</li><li>Terminal → New Terminal orqali terminalni oching. Terminal shu papkada ochilgan bo‘lsin.</li><li><code>node script.js</code> yozing va Enter bosing. Natijalar terminalda chiqadi. Agar node buyrug‘i topilmasa, 0.3-darsdagi o‘rnatish qadamlarini bajaring.</li></ol></section><section class="reading-section"><h3>Bilimni tekshiramiz</h3><p>«Bilimni tekshirish» bo‘limida 10 ta savol kutyapti. Barcha javoblarni tanlab, «Javoblarni tekshirish» tugmasini bosing. Xato javob bo‘lsa, izohini o‘qib yana urinib ko‘ring.</p></section><section class="reading-section"><h3>Bugun nimalarni o‘rgandik:</h3><p>${f('String matn saqlaydi, Number bilan hisoblaymiz, Boolean esa true yoki false holatini bildiradi. null bilan bo‘sh qiymatni ataylab belgilaymiz; qiymat berilmagan o‘zgaruvchi undefined bo‘ladi. typeof yordamida qiymatning turini aniqlaymiz.')}</p><p>Endi oddiy kontakt yoki mahsulot ma’lumotlarini o‘zingiz saqlay olasiz. Mashqlarni bajaring va bilimingizni testda tekshiring. Hozircha xayr, dasturchilar!</p></section></article>`;
+ container.innerHTML='<article class="lesson04-content lesson04-reading">'+content.theory+'</article>';
+ container.querySelector('#kirish > .inline-flex')?.remove();
+ container.querySelectorAll('pre').forEach((pre,i)=>{
+  if(pre.id||pre.querySelector('[id]'))return;
+  const code=pre.textContent;pre.dataset.source=code;
+  pre.insertAdjacentHTML('afterend','<div class="lesson04-code-actions"><button type="button" class="ghost-button" data-copy-code="'+i+'">Nusxalash</button><button type="button" class="ghost-button" data-edit-code="'+i+'">O‘zgartirib sinash ↓</button></div>');
+  pre.innerHTML='<code>'+highlightJavaScript(code)+'</code>';
+ });
 }
-
 export function bindLesson04(container,{editCode,notify}){
- const samples=[...typeSections.flatMap(x=>x.examples.map(x=>x.code)),finalCode];
- container.querySelectorAll('[data-copy-sample]').forEach(button=>button.onclick=async()=>{
-  try{await navigator.clipboard.writeText(samples[Number(button.dataset.copySample)]);notify('Kod nusxalandi');}
+ bindDataTypeLabs(container);
+ const blocks=[...container.querySelectorAll('pre')];
+ container.querySelectorAll('[data-copy-code]').forEach(button=>button.onclick=async()=>{
+  try{await navigator.clipboard.writeText(blocks[Number(button.dataset.copyCode)].dataset.source);notify('Kod nusxalandi');}
   catch{notify('Kodni belgilab, Ctrl+C yordamida nusxalang.');}
  });
- container.querySelectorAll('[data-edit-sample]').forEach(button=>button.onclick=()=>editCode(samples[Number(button.dataset.editSample)]));
- const name=container.querySelector('#typeName'),surname=container.querySelector('#typeSurname');
- const updateName=()=>{
-  container.querySelector('#nameCode').innerHTML=highlightJavaScript(`let ism = ${JSON.stringify(name.value)};\nlet familiya = ${JSON.stringify(surname.value)};\nconsole.log(ism + " " + familiya);`);
-  container.querySelector('#nameResult').textContent=name.value+' '+surname.value;
- };name.oninput=surname.oninput=updateName;updateName();
- const a=container.querySelector('#typeA'),b=container.querySelector('#typeB'),mode=container.querySelector('#typeMode');
- const updateSum=()=>{
-  const text=mode.value==='string';
-  container.querySelector('#sumCode').innerHTML=highlightJavaScript(`console.log(${text?JSON.stringify(a.value):a.value||'0'} + ${text?JSON.stringify(b.value):b.value||'0'});`);
-  container.querySelector('#sumResult').textContent=a.value===''||b.value===''?'Ikkala sonni ham kiriting.':text?a.value+b.value:String(Number(a.value)+Number(b.value));
- };a.oninput=b.oninput=mode.onchange=updateSum;updateSum();
- let attended=true;const toggle=container.querySelector('#attendanceToggle');
- const updateAttendance=()=>{
-  toggle.setAttribute('aria-pressed',String(attended));toggle.textContent=`Darsga keldi: ${attended?'ha':'yo‘q'} · Holatni o‘zgartirish`;
-  container.querySelector('#attendanceCode').innerHTML=highlightJavaScript(`let darsgaKeldi = ${attended};\nconsole.log(darsgaKeldi);`);
-  container.querySelector('#attendanceResult').textContent=String(attended);
- };toggle.onclick=()=>{attended=!attended;updateAttendance();};updateAttendance();
+ container.querySelectorAll('[data-edit-code]').forEach(button=>button.onclick=()=>editCode(blocks[Number(button.dataset.editCode)].dataset.source));
+}
+export function renderLesson04Notes(container,state,persist){
+ container.innerHTML='<div class="lesson04-content">'+content.notes+'</div>';
+ const checks=container.querySelectorAll('.skill-checkbox');
+ const saved=state.labStorage.lesson04Skills||[];
+ const update=()=>{
+  const values=[...checks].map((cb,i)=>cb.checked?i:-1).filter(i=>i>=0);
+  state.labStorage.lesson04Skills=values;
+  const percent=Math.round(values.length/checks.length*100);
+  container.querySelector('#skillsPercentText').textContent=percent+'%';
+  container.querySelector('#skillsProgressBar').style.width=percent+'%';
+ };
+ checks.forEach((cb,i)=>{cb.checked=saved.includes(i);cb.onchange=()=>{update();persist();};});update();
+}
+export function lesson04PracticeProgress(container,record){
+ const update=()=>{
+  const first=record.practice.filter(i=>i<8).length;
+  const el=container.querySelector('.lesson04-task-progress');
+  el.querySelector('span').textContent='Mustaqil bajariladigan topshiriqlar: '+first+'/8 · Jami: '+record.practice.length+'/'+content.tasks.length;
+  el.querySelector('progress').value=record.practice.length;
+ };
+ container.insertAdjacentHTML('afterbegin','<p class="lesson04-task-progress" role="status"><span></span><progress max="'+content.tasks.length+'" value="0" aria-label="Topshiriqlar bajarilishi"></progress></p>');update();container.onchange=update;
 }

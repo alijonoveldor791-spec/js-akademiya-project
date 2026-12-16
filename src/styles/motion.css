@@ -1,0 +1,105 @@
+:root{
+  --ease-smooth:cubic-bezier(0.22,1,0.36,1);
+  --ease-tactile:cubic-bezier(0.2,0,0,1);
+  --dur-fast:150ms;
+  --dur-normal:250ms;
+  --dur-slow:380ms;
+  --dur-press:120ms;
+  --dur-hover:160ms;
+  --dur-control:180ms;
+  --dur-select:200ms;
+  --dur-tab:240ms;
+  --dur-reveal:280ms;
+}
+/* Override legacy utility timing as well as authored component styles. */
+*,*::before,*::after{
+  animation:none!important;
+  transition-property:none!important;
+  transition-duration:var(--dur-normal)!important;
+  transition-timing-function:var(--ease-smooth)!important;
+  transition-delay:0ms!important;
+}
+/* Animate interactive surfaces, not every syntax token or paragraph on theme changes. */
+:is(button,a,summary,input,select,textarea,.nav-lesson,.tab,.quiz-option,.practice-task,.setup-checks label,.outline-toggle-icon,.flow-node,.array-cell,.feature-card,.week-card,.module-card,.course-card,.ui-course-card,.correct,.incorrect,[data-feedback],[class*="transition"],.navbar-lesson-tabs,#toast,.nav-profile-item,.dom-stage,.sidebar,.lesson-outline){
+  transition-property:background-color,border-color,color,box-shadow,opacity,transform!important;
+}
+:is(button,[role=button],.primary-button,.ghost-button,.icon-button,summary){
+  transition-duration:var(--dur-hover)!important;
+  transition-timing-function:var(--ease-tactile)!important;
+  transform-origin:center;
+}
+:is(button,[role=button],summary):hover,
+:is(.feature-card,.week-card,.module-card,.ui-course-card,.course-card):hover,
+.outline-toggle:hover .outline-toggle-icon{transform:none!important}
+:is(button,[role=button],summary,a.primary-button,a.ghost-button,a.icon-button):active:not(:disabled){transform:scale(.98)!important;transition-duration:var(--dur-press)!important}
+:is(input,select,textarea){transition-duration:var(--dur-control)!important}
+:is(input,select,textarea):focus-visible{border-color:var(--accent)!important;box-shadow:0 0 0 3px var(--accentbg);outline:2px solid transparent;outline-offset:2px}
+:is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--accent-strong);transition-duration:var(--dur-control)!important}
+input:is([type=checkbox],[type=radio]){
+  appearance:none;
+  display:inline-grid;
+  place-content:center;
+  width:18px;
+  height:18px;
+  min-width:18px;
+  padding:0!important;
+  flex-shrink:0;
+  vertical-align:middle;
+  border:1px solid var(--border-strong)!important;
+  border-radius:5px;
+  background-color:var(--bg)!important;
+  cursor:pointer;
+}
+input[type=radio]{border-radius:50%}
+input:is([type=checkbox],[type=radio])::before{
+  content:'';
+  width:9px;
+  height:5px;
+  border-left:2px solid white;
+  border-bottom:2px solid white;
+  opacity:0;
+  transform:translateY(-1px) rotate(-45deg) scale(.8);
+  transition-duration:var(--dur-control)!important;
+  transition-property:opacity,transform!important;
+}
+input[type=radio]::before{width:8px;height:8px;border:0;border-radius:50%;background-color:white;transform:scale(.8)}
+input:is([type=checkbox],[type=radio]):checked{border-color:var(--accent-strong)!important;background-color:var(--accent-strong)!important}
+input[type=checkbox]:checked::before{opacity:1;transform:translateY(-1px) rotate(-45deg) scale(1)}
+input[type=radio]:checked::before{opacity:1;transform:scale(1)}
+input:is([type=checkbox],[type=radio]):disabled{cursor:default;opacity:.5}
+@media(forced-colors:active){input:is([type=checkbox],[type=radio]){appearance:auto}input:is([type=checkbox],[type=radio])::before{display:none}}
+input[type=range]::-webkit-slider-thumb{transition:background-color var(--dur-control) var(--ease-tactile),box-shadow var(--dur-control) var(--ease-tactile),transform var(--dur-control) var(--ease-tactile)!important;transform:none!important}
+input[type=range]::-moz-range-thumb{transition:background-color var(--dur-control) var(--ease-tactile),box-shadow var(--dur-control) var(--ease-tactile)!important}
+:is(.quiz-option,.practice-task,.setup-checks label,.calc-op-btn,.arr-fruit-btn,.null-tab-btn,[data-feedback],.correct,.incorrect){transition-duration:var(--dur-select)!important}
+:is(.quiz-option,.practice-task,.setup-checks label):has(input:checked){border-color:var(--accent);background-color:var(--accentbg)}
+/* Width and grid are the deliberate layout exceptions for progress and reveals. */
+:is(.progress-track>div,#progressFill,#skillsProgressBar,#shopPayBar,#shopDiscBar,#hpBarFill,#stepProgressBar,#masteryBarFill,#checklistBar){transition-property:width,background-color,transform!important;transition-duration:var(--dur-slow)!important}
+progress::-webkit-progress-value{transition:width var(--dur-slow) var(--ease-smooth)!important}
+progress::-moz-progress-bar{transition:width var(--dur-slow) var(--ease-smooth)!important}
+.layout,.learn-main-grid{transition-property:grid-template-columns,column-gap!important;transition-duration:var(--dur-normal)!important}
+.outline-shell{transition-property:grid-template-rows,margin-bottom!important;transition-duration:var(--dur-reveal)!important}
+.motion-reveal{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition-property:grid-template-rows,opacity,visibility!important;transition-duration:var(--dur-reveal)!important;min-width:0}
+.motion-reveal.is-open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.motion-reveal-clip{min-height:0;min-width:0;overflow:hidden}
+.motion-reveal-content.hidden{display:block!important}
+.motion-reveal-content{margin-block:0}
+/* No decorative pulsing, floating, hover lift or repeated scroll reveal. */
+.animate-float{animation:none!important}
+.flow-node.flow-active{transform:none}
+/* Discrete display transitions preserve dropdown positioning and focus behavior. */
+.nav-profile-menu,.mobile-nav-drawer,.ui-modal-backdrop{
+  opacity:1;
+  transition-property:opacity,display!important;
+  transition-duration:var(--dur-fast)!important;
+  transition-behavior:allow-discrete;
+}
+.nav-profile-menu.hidden,.mobile-nav-drawer.hidden,.ui-modal-backdrop.is-closing{opacity:0;pointer-events:none}
+@starting-style{
+ .nav-profile-menu:not(.hidden),.mobile-nav-drawer:not(.hidden),.ui-modal-backdrop{opacity:0}
+}
+/* Layered !important rules take priority over every unlayered utility rule. */
+@layer motion-accessibility{
+ @media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ }
+}

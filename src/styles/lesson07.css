@@ -1,0 +1,23 @@
+.lesson07-content{font-family:var(--font-sans);color:var(--fg);line-height:1.75;min-width:0}
+.lesson07-content *{box-sizing:border-box;min-width:0;border-width:0;border-style:solid;border-color:var(--border);--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}
+.lesson07-content>section{margin:24px 0;padding:24px;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+.math-intro{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:16px;padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--panel2)}
+.math-intro>p{margin:0}
+.math-intro>svg{position:static;width:180px;height:auto;justify-self:center}
+@media(min-width:1000px){.math-intro{grid-template-columns:minmax(0,1fr) 180px}}
+.lesson07-content :is(pre,code){font-family:var(--font-mono)}
+.lesson07-content pre{white-space:pre;max-width:100%;overflow-x:auto;line-height:1.8}
+.lesson07-content table{border-collapse:collapse;width:100%}
+.lesson07-content svg{max-width:100%;height:auto}
+.lesson07-content input:not([type=checkbox]):not([type=range]),.lesson07-content select{max-width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--border-strong)}
+.lesson07-content input[type=range]{width:100%;accent-color:var(--accent-strong)}
+.lesson07-content button{font-family:inherit;cursor:pointer}
+.lesson07-content .text-white,.lesson07-content .text-slate-100,.lesson07-content .text-slate-200{color:var(--fg)}
+.lesson07-content .text-slate-300,.lesson07-content .text-slate-400,.lesson07-content .text-slate-500{color:var(--muted)}
+.lesson07-content [class*="bg-slate-900"],.lesson07-content [class*="bg-slate-800"],.lesson07-content [class*="bg-slate-700"]{background-color:var(--panel2)}
+.lesson07-content [class*="bg-slate-950"]{background-color:var(--bg)}
+.lesson07-content [class*="border-slate-"]{border-color:var(--border-strong)}
+.lesson07-content [data-event-click]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lesson07-content #taskFeedbackBox[data-result=correct]{color:var(--success);border:1px solid var(--success)}
+.lesson07-content #taskFeedbackBox[data-result=incorrect]{color:var(--fg);border:1px solid var(--border-strong)}
+@media(max-width:600px){.lesson07-content>section{padding:16px}.lesson07-content h2{font-size:1.3rem}.lesson07-content table{font-size:12px}}

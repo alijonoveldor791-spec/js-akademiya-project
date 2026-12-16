@@ -81,7 +81,7 @@
     "estimatedDifficulty": "boshlangich"
   },
   {
-    "title": "String, Number, Boolean, null",
+    "title": "Ma’lumot turlari. String, number, boolean, null, undefined",
     "concept": "JavaScriptdagi ma'lumot turlari: matn (string), son (number), mantiqiy (boolean), bo'sh (null) va aniqlanmagan (undefined).",
     "explain": "Nega turlar kerak? Anketa misoli: Ism (matn), yosh (son), talabamisiz (ha/yo'q), telefon hali yo'q (bo'sh). Kompyuter har birini turiga qarab turlicha ishlaydi. String: 'Salom', 'Ali'. 'Salom, ' + 'Ali' = 'Salom, Ali'. 'Informatika'.length = 11. Qo'shtirnoq ichidagi hamma narsa matn. Number: Butun va o'nli sonlar (25, 3.14). Amallar: + - * / %. Maxsus: Infinity, NaN (turi number). Boolean: true va false. 5 > 3 = true. null va undefined: undefined - o'zgaruvchi e'lon qilingan, lekin qiymat yo'q; null - dasturchi ataylab qo'ygan 'bo'sh' qiymat. typeof: '5'->string; 5->number; true->boolean; undefined->undefined; null->object. Matn va son: '5' + 2 = '52' (matn birlashdi), 5 + 2 = 7. Forma qiymati HAR DOIM matn, hisoblash uchun Number() kerak. Mini-test: 1. typeof '42' (string), 2. '7'+3 ('73'), 3. typeof null ('object'), 4. undefined vs null (e'lon qilingan vs bo'sh), 5. Boolean qiymat (true).",
     "code": "let ism = \"Aziz\";\nlet yosh = 16;\nlet oquvchi = true;\nlet telefon = null;\nlet manzil;\n\nconsole.log(typeof ism);\nconsole.log(typeof yosh);\nconsole.log(typeof oquvchi);\nconsole.log(typeof telefon);\nconsole.log(typeof manzil);",

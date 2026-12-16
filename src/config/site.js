@@ -3,7 +3,7 @@ export const siteConfig = {
   shortMark: 'JS',
   tagline: 'O‘zbek tilida JavaScript dasturlashni amaliy o‘rganish platformasi.',
   description:
-    '0-modul, 12 haftalik o‘quv dasturi, 48 ta tizimli dars, 45 ta algoritmik masala va brauzerda ishlaydigan kod laboratoriyasi.',
+    '0-modul, 12 haftalik o‘quv dasturi, 47 ta tizimli dars, 62 ta algoritmik masala va brauzerda ishlaydigan kod laboratoriyasi.',
   startLessonId: 'setup-01',
   navLinks: [
     { id: 'home', label: 'Bosh sahifa', path: '/' },

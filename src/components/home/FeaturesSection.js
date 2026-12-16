@@ -190,7 +190,7 @@ export function renderFeaturesSection(state) {
           <h2>O‘quv dasturi va o‘qish sur’ati</h2>
           <p>Darslar ixcham 4 ta modulga birlashtirilgan. O‘zingizga qulay sur’at va ko‘rinishni tanlang.</p>
         </div>
-        <a href="/courses" data-route="/courses" class="ghost-button">Barcha 54 ta darsni ko‘rish →</a>
+        <a href="/courses" data-route="/courses" class="ghost-button">Barcha 53 ta darsni ko‘rish →</a>
       </div>
 
       <div class="curriculum-toolbar">

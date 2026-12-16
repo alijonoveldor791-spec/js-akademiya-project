@@ -146,15 +146,19 @@ export function renderCourseCard(course) {
 
 let activeModal = null;
 
-export function closeModal() {
+export function closeModal(immediate=false) {
   if (!activeModal) return;
-  activeModal.remove();
+  const modal=activeModal;
   activeModal = null;
   document.body.style.overflow = '';
+  if(immediate||matchMedia('(prefers-reduced-motion: reduce)').matches){modal.remove();return;}
+  modal.classList.add('is-closing');modal.inert=true;
+  const duration=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-fast'))||150;
+  setTimeout(()=>modal.remove(),duration);
 }
 
 export function openModal({ title, bodyHTML, onMount }) {
-  closeModal();
+  closeModal(true);
   const backdrop = document.createElement('div');
   backdrop.className = 'ui-modal-backdrop';
   backdrop.setAttribute('role', 'dialog');

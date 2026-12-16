@@ -1,0 +1,152 @@
+[
+  {
+    "id": "IF01",
+    "title": "Musbat sonni 1 ga oshirish",
+    "statement": "Bitta butun son berilgan. Agar son musbat bo‘lsa, uni 1 ga oshiring. Aks holda, sonni o‘z holicha qoldiring. Hosil bo‘lgan sonni chiqaring."
+  },
+  {
+    "id": "IF02",
+    "title": "Sonni oshirish yoki kamaytirish",
+    "statement": "Bitta butun son berilgan. Agar son musbat bo‘lsa, uni 1 ga oshiring. Aks holda, uni 2 ga kamaytiring. Hosil bo‘lgan sonni chiqaring."
+  },
+  {
+    "id": "IF03",
+    "title": "Musbat, manfiy va nol qiymatlarni tekshirish",
+    "statement": "Bitta butun son berilgan.\n- Son musbat bo‘lsa, uni 1 ga oshiring.\n- Son manfiy bo‘lsa, uni 2 ga kamaytiring.\n- Son 0 ga teng bo‘lsa, unga 10 qiymatini bering.\nHosil bo‘lgan sonni chiqaring."
+  },
+  {
+    "id": "IF04",
+    "title": "Musbat sonlar sonini aniqlash",
+    "statement": "Uchta butun son berilgan. Ular orasida nechta musbat son borligini aniqlang va chiqaring."
+  },
+  {
+    "id": "IF05",
+    "title": "Musbat va manfiy sonlarni sanash",
+    "statement": "Uchta butun son berilgan. Ular orasida nechta musbat va nechta manfiy son borligini alohida aniqlang. Ikkala natijani ham chiqaring. Nol musbat va manfiy sonlar hisobiga kirmaydi."
+  },
+  {
+    "id": "IF06",
+    "title": "Ikkita sondan kattasini topish",
+    "statement": "Ikkita butun son berilgan. Ularning kattasini chiqaring. Agar sonlar teng bo‘lsa, ularning umumiy qiymatini chiqaring."
+  },
+  {
+    "id": "IF07",
+    "title": "Kichik sonning tartib raqamini topish",
+    "statement": "Ikkita turli butun son berilgan. Kichik son birinchi turgan bo‘lsa, 1 ni, ikkinchi turgan bo‘lsa, 2 ni chiqaring."
+  },
+  {
+    "id": "IF08",
+    "title": "Ikkita sonni kamayish tartibida chiqarish",
+    "statement": "Ikkita butun son berilgan. Avval katta sonni, keyin kichik sonni chiqaring. Agar sonlar teng bo‘lsa, bir xil qiymatni ikki marta chiqaring."
+  },
+  {
+    "id": "IF09",
+    "title": "Ikkita sonning o‘rnini almashtirish",
+    "statement": "A va B haqiqiy sonlari berilgan. Zarur bo‘lsa, ularning qiymatlarini shunday almashtiringki, kichik qiymat A da, katta qiymat B da saqlansin. Agar qiymatlar teng bo‘lsa, ularni o‘z holicha qoldiring. Yakunda A va B ni chiqaring."
+  },
+  {
+    "id": "IF10",
+    "title": "Ikkala o‘zgaruvchiga yig‘indini berish",
+    "statement": "A va B butun sonlari berilgan. Agar ular o‘zaro teng bo‘lmasa, dastlabki qiymatlarining yig‘indisini hisoblang va shu yig‘indini ikkala o‘zgaruvchiga ham bering. Agar ular teng bo‘lsa, ikkalasiga ham 0 qiymatini bering. Yakuniy qiymatlarni chiqaring."
+  },
+  {
+    "id": "IF11",
+    "title": "Ikkala o‘zgaruvchiga katta qiymatni berish",
+    "statement": "A va B butun sonlari berilgan. Agar ular o‘zaro teng bo‘lmasa, katta qiymatni aniqlang va uni ikkala o‘zgaruvchiga ham bering. Agar ular teng bo‘lsa, ikkalasiga ham 0 qiymatini bering. Yakuniy qiymatlarni chiqaring."
+  },
+  {
+    "id": "IF12",
+    "title": "Uchta sondan eng kichigini topish",
+    "statement": "Uchta son berilgan. Ularning eng kichigini aniqlang va chiqaring."
+  },
+  {
+    "id": "IF13",
+    "title": "Uchta sonning o‘rtadagi qiymatini topish",
+    "statement": "Uchta son berilgan. Ularni o‘sish tartibida joylashtirganda ikkinchi o‘rinda turadigan qiymatni aniqlang va chiqaring. Masalan, 9, 2 va 5 sonlari orasida o‘rtadagi qiymat 5."
+  },
+  {
+    "id": "IF14",
+    "title": "Eng kichik va eng katta sonlarni chiqarish",
+    "statement": "Uchta son berilgan. Avval eng kichik sonni, keyin eng katta sonni chiqaring."
+  },
+  {
+    "id": "IF15",
+    "title": "Yig‘indisi eng katta juftlikni topish",
+    "statement": "Uchta son berilgan. Ular orasidan yig‘indisi eng katta bo‘ladigan ikkita sonni tanlang va o‘sha ikki sonni chiqaring."
+  },
+  {
+    "id": "IF16",
+    "title": "Sonlarning o‘sish tartibini tekshirish",
+    "statement": "A, B va C haqiqiy sonlari berilgan. Agar A < B < C sharti bajarilsa, har bir sonni 2 ga ko‘paytiring. Aks holda, har bir sonning ishorasini teskarisiga o‘zgartiring. Yakunda A, B va C ni chiqaring."
+  },
+  {
+    "id": "IF17",
+    "title": "Sonlarning o‘sish yoki kamayish tartibini tekshirish",
+    "statement": "A, B va C haqiqiy sonlari berilgan. Agar sonlar qat’iy o‘sish (A < B < C) yoki qat’iy kamayish (A > B > C) tartibida berilgan bo‘lsa, har birini 2 ga ko‘paytiring. Aks holda, har bir sonning ishorasini teskarisiga o‘zgartiring. Yakuniy qiymatlarni chiqaring."
+  },
+  {
+    "id": "IF18",
+    "title": "Uchta son orasidan farqli sonni topish",
+    "statement": "Uchta butun son berilgan. Ulardan ikkitasi o‘zaro teng, bittasi esa qolganlaridan farq qiladi. Farqli sonning tartib raqamini (1, 2 yoki 3) chiqaring."
+  },
+  {
+    "id": "IF19",
+    "title": "To‘rtta son orasidan farqli sonni topish",
+    "statement": "To‘rtta butun son berilgan. Ulardan uchtasi o‘zaro teng, bittasi esa qolganlaridan farq qiladi. Farqli sonning tartib raqamini (1, 2, 3 yoki 4) chiqaring."
+  },
+  {
+    "id": "IF20",
+    "title": "Eng yaqin nuqtani topish",
+    "statement": "Sonlar o‘qida A, B va C nuqtalari berilgan. B va C nuqtalaridan qaysi biri A ga yaqinligini aniqlang. Shu nuqtani va A gacha bo‘lgan masofani chiqaring. Masofalar teng bo‘lsa, ikkala nuqta ham bir xil masofada joylashganini va shu masofani chiqaring."
+  },
+  {
+    "id": "IF21",
+    "title": "Nuqtaning koordinata tekisligidagi joylashuvini aniqlash",
+    "statement": "Koordinata tekisligida butun x va y koordinatalariga ega nuqta berilgan. Uning joylashuviga qarab quyidagi qiymatlardan birini chiqaring.\nNuqtaning joylashuvi\tNatija\nKoordinatalar boshida\t0\nKoordinatalar boshidan tashqari OX o‘qida\t1\nKoordinatalar boshidan tashqari OY o‘qida\t2\nKoordinata o‘qlaridan tashqarida\t3"
+  },
+  {
+    "id": "IF22",
+    "title": "Nuqtaning qaysi chorakda joylashganini aniqlash",
+    "statement": "Koordinata o‘qlarida yotmaydigan nuqtaning x va y koordinatalari berilgan. Nuqta joylashgan chorakning raqamini (1, 2, 3 yoki 4) chiqaring."
+  },
+  {
+    "id": "IF23",
+    "title": "To‘g‘ri to‘rtburchakning to‘rtinchi uchini topish",
+    "statement": "Tomonlari koordinata o‘qlariga parallel bo‘lgan to‘g‘ri to‘rtburchakning uchta uchi berilgan. To‘rtinchi uchning x va y koordinatalarini aniqlang va chiqaring."
+  },
+  {
+    "id": "IF24",
+    "title": "Sinus qatnashgan funksiya",
+    "statement": "\\[\nf(x)=\n\\begin{cases}\n2\\sin(x), & x>0 \\text{ bo‘lsa},\\\\\nx-6, & x\\leq 0 \\text{ bo‘lsa}.\n\\end{cases}\n\\]\nJavaScriptda sinusni hisoblash uchun Math.sin(x) dan foydalaning. Bu funksiya x ni radianlarda qabul qiladi."
+  },
+  {
+    "id": "IF25",
+    "title": "Oraliqdan tashqaridagi qiymatlarni tekshirish",
+    "statement": "\\[\nf(x)=\n\\begin{cases}\n2x, & x<-2 \\text{ yoki } x>2 \\text{ bo‘lsa},\\\\\n-3x, & -2\\leq x\\leq 2 \\text{ bo‘lsa}.\n\\end{cases}\n\\]"
+  },
+  {
+    "id": "IF26",
+    "title": "Uchta holatli funksiya",
+    "statement": "\\[\nf(x)=\n\\begin{cases}\n-x, & x\\leq 0 \\text{ bo‘lsa},\\\\\nx^2, & 0<x<2 \\text{ bo‘lsa},\\\\\n4, & x\\geq 2 \\text{ bo‘lsa}.\n\\end{cases}\n\\]"
+  },
+  {
+    "id": "IF27",
+    "title": "Qiymati oraliqlar bo‘yicha almashadigan funksiya",
+    "statement": "\\[\nf(x)=\n\\begin{cases}\n0, & x<0 \\text{ bo‘lsa},\\\\\n1, & x\\in[0,1),[2,3),[4,5),\\ldots \\text{ oraliqlaridan birida bo‘lsa},\\\\\n-1, & x\\in[1,2),[3,4),[5,6),\\ldots \\text{ oraliqlaridan birida bo‘lsa}.\n\\end{cases}\n\\]\nMasalan, [2, 3) yozuvi 2 oraliqqa kirishini, 3 esa keyingi oraliqqa tegishli ekanini bildiradi."
+  },
+  {
+    "id": "IF28",
+    "title": "Yildagi kunlar sonini aniqlash",
+    "statement": "Yil musbat butun son sifatida berilgan. Shu yilda nechta kun borligini aniqlang. Kabisa yilida 366 kun, oddiy yilda 365 kun bo‘ladi.\n\nYil 400 ga qoldiqsiz bo‘linsa yoki 4 ga qoldiqsiz bo‘linib, 100 ga qoldiqsiz bo‘linmasa, u kabisa yilidir. Masalan, 1200 va 2000 — kabisa yillari. 300, 1300 va 1900 — oddiy yillar."
+  },
+  {
+    "id": "IF29",
+    "title": "Sonning ishorasi va juftligini aniqlash",
+    "statement": "Bitta butun son berilgan. Sonning musbat yoki manfiy ekanini hamda juft yoki toqligini aniqlab, mos xabarni chiqaring. Masalan, 7 uchun «Musbat toq son», -8 uchun «Manfiy juft son» chiqsin. Agar son 0 bo‘lsa, «Son nolga teng» deb chiqaring."
+  },
+  {
+    "id": "IF30",
+    "title": "Sonning xonalar soni va juftligini aniqlash",
+    "statement": "1 dan 999 gacha bo‘lgan bitta butun son berilgan. Uning bir, ikki yoki uch xonali ekanini hamda juft yoki toqligini aniqlang. Masalan, 36 uchun «Ikki xonali juft son», 107 uchun «Uch xonali toq son» deb chiqaring."
+  }
+]

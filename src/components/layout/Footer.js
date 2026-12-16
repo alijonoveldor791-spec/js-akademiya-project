@@ -49,7 +49,7 @@ export function renderFooter() {
                     item => `<li><a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.label)}</a></li>`
                   )
                   .join('')}</ul>`
-              : `<p class="muted">Ijtimoiy tarmoq havolalari <code>src/config/site.js</code> yoki <code>src/config/author.js</code> faylida kiritilgach bu yerda ko‘rinadi.</p>`
+              : ''
           }
         </div>
       </div>

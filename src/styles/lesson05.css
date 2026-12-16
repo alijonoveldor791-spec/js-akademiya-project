@@ -1,0 +1,24 @@
+.lesson05-content{font-family:var(--font-sans);color:var(--fg);line-height:1.75;min-width:0}
+.lesson05-content *{box-sizing:border-box;min-width:0;border-width:0;border-style:solid;border-color:var(--border);--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}
+.lesson05-content>section{margin:24px 0;background:var(--panel);border-color:var(--border);box-shadow:none}
+.lesson05-content :is(pre,code){font-family:var(--font-mono)}
+.lesson05-content pre{white-space:pre;max-width:100%;overflow-x:auto;line-height:1.8}
+.lesson05-content table{border-collapse:collapse;width:100%}
+.lesson05-content svg{max-width:100%;height:auto}
+.lesson05-content input:not([type=checkbox]):not([type=range]),.lesson05-content select{max-width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--border-strong)}
+.lesson05-content input[type=range]{width:100%;accent-color:var(--accent-strong)}
+.lesson05-content button{font-family:inherit;cursor:pointer}
+.lesson05-content .text-white,.lesson05-content .text-slate-100,.lesson05-content .text-slate-200{color:var(--fg)}
+.lesson05-content .text-slate-300,.lesson05-content .text-slate-400,.lesson05-content .text-slate-500{color:var(--muted)}
+.lesson05-content [class*="bg-[#12151c]"],.lesson05-content [class*="bg-slate-8"],.lesson05-content [class*="bg-slate-7"]{background-color:var(--panel2)}
+.lesson05-content [class*="bg-[#0b0e14]"],.lesson05-content [class*="bg-[#0d1117]"]{background-color:var(--bg)}
+.lesson05-content .border-borderSubtle{border-color:var(--border)}
+.lesson05-content [id^=coer-]{transition-duration:var(--dur-control)!important}
+.lesson05-content [data-event-click]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.arithmetic-code-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.arithmetic-box{display:grid;grid-template-columns:repeat(4,12px);gap:5px;padding:10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg)}
+.arithmetic-box span{width:12px;height:12px;border:1px solid var(--border-strong);border-radius:3px;background:var(--panel2)}
+.arithmetic-box .filled{background:var(--accent-strong);border-color:var(--accent)}
+.arithmetic-box small{grid-column:1/-1;text-align:center;color:var(--muted)}
+.lesson05-content #evenOddBadge[data-parity=odd]{background:var(--accentbg);color:var(--accent);border-color:var(--accent)}
+@media(max-width:600px){.lesson05-content>section{padding:16px}.lesson05-content h2{font-size:1.3rem}.lesson05-content table{font-size:12px}}

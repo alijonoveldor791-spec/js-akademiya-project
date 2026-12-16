@@ -1,0 +1,8 @@
+teacher-sample.webm
+
+Source: Mozilla / MDN interactive HTML video example.
+https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html
+https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+
+The original file is supplied in MDN's cc0-videos collection.
+Used only as an automated upload/playback test fixture, not as course content.

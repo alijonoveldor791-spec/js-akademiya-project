@@ -1,0 +1,23 @@
+.lesson06-content{font-family:var(--font-sans);color:var(--fg);line-height:1.75;min-width:0}
+.lesson06-content *{box-sizing:border-box;min-width:0;border-width:0;border-style:solid;border-color:var(--border);--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1}
+.lesson06-content>section{margin:24px 0;background:var(--panel);border-color:var(--border);box-shadow:none}
+.lesson06-content :is(pre,code){font-family:var(--font-mono)}
+.lesson06-content pre{white-space:pre;max-width:100%;overflow-x:auto;line-height:1.8}
+.lesson06-content table{border-collapse:collapse;width:100%}
+.lesson06-content svg{max-width:100%;height:auto}
+.lesson06-content input:not([type=checkbox]):not([type=range]),.lesson06-content select{max-width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--border-strong)}
+.lesson06-content input[type=range]{width:100%;accent-color:var(--accent-strong)}
+.lesson06-content button{font-family:inherit;cursor:pointer}
+.lesson06-content .text-white,.lesson06-content .text-slate-100,.lesson06-content .text-slate-200{color:var(--fg)}
+.lesson06-content .text-slate-300,.lesson06-content .text-slate-400,.lesson06-content .text-slate-500{color:var(--muted)}
+.lesson06-content [class*="bg-[#0b101b]"],.lesson06-content [class*="bg-slate-8"],.lesson06-content [class*="bg-slate-7"]{background-color:var(--panel2)}
+.lesson06-content [class*="bg-[#0b0e14]"],.lesson06-content [class*="bg-[#0d1117]"]{background-color:var(--bg)}
+.lesson06-content .border-borderLine{border-color:var(--border)}
+.lesson06-content [id^=coer-]{transition-duration:var(--dur-control)!important}
+.lesson06-content [data-event-click]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lesson06-content .code-editor-shell{margin-bottom:12px}
+.lesson06-content .code-editor-shell .editor,.lesson06-content .code-highlight{font:14px/1.7 var(--font-mono);padding:16px 18px;border:1px solid #3c3c3c;border-radius:12px;white-space:pre-wrap;overflow-wrap:break-word;tab-size:2}
+.lesson06-content .code-editor-shell .editor{background:transparent!important;margin:0;width:100%}
+.lesson06-content .code-highlight{background:#1e1e1e;color:#d4d4d4;overflow:hidden}
+
+@media(max-width:600px){.lesson06-content>section{padding:16px}.lesson06-content h2{font-size:1.3rem}}

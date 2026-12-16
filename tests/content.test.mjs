@@ -19,17 +19,21 @@ import { author } from '../src/config/author.js';
 import { siteConfig } from '../src/config/site.js';
 import { renderNavbar } from '../src/components/layout/Navbar.js';
 import { computeCropMetrics } from '../src/components/ProfileModal.js';
-test('54 unique lessons retain all 48 original IDs and complete learning sections',()=>{
- assert.equal(lessons.length,54);assert.equal(new Set(lessons.map(l=>l.id)).size,54);
- assert.equal(mainLessons.length,48);assert.equal(guides.length,48);assert.equal(knowledge.length,48);assert.equal(annotations.length,48);
+test('53 active lessons retain their original IDs and complete learning sections',()=>{
+ assert.equal(lessons.length,53);assert.equal(new Set(lessons.map(l=>l.id)).size,53);
+ assert.equal(mainLessons.length,47);assert.equal(guides.length,48);assert.equal(knowledge.length,48);assert.equal(annotations.length,48);
  assert.deepEqual(weeks.flatMap(w=>w.lessonIds),lessons.map(l=>l.id));
- for(const l of lessons){assert.equal(l.practices.length,l.week===0?0:l.id==='lesson-04'?6:3);assert.equal(l.quiz.length,l.week===0?0:l.id==='lesson-04'?10:5);if(l.week===0){assert.equal(l.exerciseIds.length,0);assert.equal(l.homework.length,0);}if(l.id!=='setup-01')assert.ok(l.bug.code);assert.ok(l.webUse);assert.equal(l.lineExplanations.length,l.code?l.code.split('\n').length:0);assert.ok(Object.hasOwn(l.video,'duration'));assert.ok(Array.isArray(l.video.subtitles));for(const q of l.quiz){assert.equal(q.options.length,l.id==='lesson-04'?4:3);assert.ok(q.answer>=0&&q.answer<q.options.length);}}
- for(let i=0;i<48;i++){assert.equal(mainLessons[i].id,`lesson-${String(i+1).padStart(2,'0')}`);assert.equal(annotations[i].length,mainLessons[i].code.split('\n').length,`Lesson ${i+1} line explanations`);}
+ for(const l of lessons){assert.equal(l.practices.length,l.week===0?0:l.id==='lesson-04'?15:l.id==='lesson-05'?7:l.id==='lesson-06'?12:l.id==='lesson-07'?16:l.title==='if va else'?5:3);assert.equal(l.quiz.length,l.week===0?0:l.id==='lesson-04'?12:l.id==='lesson-05'?36:l.id==='lesson-06'?10:l.id==='lesson-07'?20:5);if(l.week===0){assert.equal(l.exerciseIds.length,0);assert.equal(l.homework.length,0);}if(l.id!=='setup-01')assert.ok(l.bug.code);assert.ok(l.webUse);assert.equal(l.lineExplanations.length,l.code?l.code.split('\n').length:0);assert.ok(Object.hasOwn(l.video,'duration'));assert.ok(Array.isArray(l.video.subtitles));for(const q of l.quiz){assert.equal(q.options.length,['lesson-04','lesson-05','lesson-06','lesson-07'].includes(l.id)?4:3);assert.ok(q.answer>=0&&q.answer<q.options.length);}}
+ assert.ok(!lessons.some(l=>l.id==='lesson-08'));
+ for(const lesson of mainLessons){const i=lesson.number-1;assert.equal(lesson.id,`lesson-${String(i+1).padStart(2,'0')}`);assert.equal(annotations[i].length,lesson.code.split('\n').length,`Lesson ${i+1} line explanations`);}
 });
-test('45 source exercises are assigned once with independently checked first-case outputs',()=>{
+test('62 exercises are assigned once; lesson 10 contains only IF exercises',()=>{
  const expected={Begin1:20,Begin2:25,Begin3:[12,14],Begin4:Math.PI*10,Begin5:[8,24],Begin7:[Math.PI*10,Math.PI*25],Begin8:5,Begin9:6,Begin12:[5,12],Begin20:5,Begin22:[7,2],Begin23:[3,1,2],Begin29:Math.PI,Begin31:0,Integer1:2,Integer2:2,Integer3:2,Integer6:[4,7],Integer7:11,Integer8:74,Integer9:3,Integer11:14,Integer12:743,Integer15:437,Boolean1:true,Boolean2:true,Boolean3:true,Boolean4:true,Boolean5:true,Boolean6:true,Boolean7:true,Boolean8:true,Boolean9:true,Boolean10:true,For1:[7,7,7],For2:[[2,3,4,5],4],For3:[4,3,2],For4:[1000,2000,3000,4000,5000,6000,7000,8000,9000,10000],For5:[100,200,300,400,500,600,700,800,900,1000],For7:15,For8:120,For9:14,For10:1,For12:1.1,For15:32};
- assert.equal(exercises.length,45);assert.equal(Object.keys(expected).length,45);
- for(const x of exercises){assert.ok(equalResult(x.tests[0].expected,expected[x.id]),x.id);assert.equal(lessons.filter(l=>l.exerciseIds.includes(x.id)).length,1);for(const t of x.tests)assert.ok(validateInput(t.args,x.inputs),x.id);}
+ assert.equal(exercises.length,62);assert.equal(Object.keys(expected).length,45);
+ const conditionalLesson=lessons.find(l=>l.id==='lesson-10');
+ assert.equal(conditionalLesson.exerciseIds.length,30);
+ assert.ok(conditionalLesson.exerciseIds.every(id=>id.startsWith('IF')));
+ for(const x of exercises){if (!x.id.startsWith('IF')&&!x.id.startsWith('Types')) assert.ok(equalResult(x.tests[0].expected,expected[x.id]),x.id);assert.equal(lessons.filter(l=>l.exerciseIds.includes(x.id)).length,1);for(const t of x.tests)assert.ok(validateInput(t.args,x.inputs),x.id);}
 });
 test('checker handles tolerance, arrays, invalid values and declared domains',()=>{
  assert.ok(equalResult(0.1+0.2,0.3));assert.ok(!equalResult('3',3));assert.ok(!equalResult(NaN,0));assert.ok(!equalResult([1,2],[1]));assert.ok(equalResult([[1],true],[[1],true]));
@@ -48,7 +52,7 @@ test('capstone scores correct, wrong, unanswered and zero cases; shuffle preserv
  const q=[{id:'a',answer:0},{id:'b',answer:1},{id:'c',answer:2}];assert.deepEqual(calculateScore(q,{a:0,b:0}),{total:3,correct:1,wrong:1,unanswered:1,percent:33});assert.equal(calculateScore([],{}).percent,0);
  const source=[1,2,3,4];const result=shuffle(source,()=>0);assert.deepEqual(source,[1,2,3,4]);assert.deepEqual([...result].sort(),source);assert.notDeepEqual(result,source);
 });
-test('all 54 lessons have visual diagrams, analogies, glossaries, formatter and tracer work',()=>{
+test('all 53 lessons have visual diagrams, analogies, glossaries, formatter and tracer work',()=>{
  for(const l of lessons){
   const v=LESSON_VISUALS[l.id];
   assert.ok(v,l.id);
@@ -66,7 +70,7 @@ test('all 54 lessons have visual diagrams, analogies, glossaries, formatter and 
  const inline=formatInlineJS('0-modul: let va === hamda && operatori, console.log("ok") <script>alert(1)</script>');
  assert.ok(inline.includes('0-modul:'));
  assert.ok(inline.includes('<code class="inline-js inline-js-kw">let</code>'));
- assert.ok(inline.includes('<code class="inline-js inline-js-op">===</code>'));
+ assert.ok(inline.includes('<code class="inline-js inline-js-op inline-js-equality">===</code>'));
  assert.ok(inline.includes('<code class="inline-js inline-js-op">&amp;&amp;</code>'));
  assert.ok(inline.includes('<code class="inline-js inline-js-fn">console.log(&quot;ok&quot;)</code>'));
  assert.ok(!inline.includes('<script>'));
@@ -84,7 +88,7 @@ test('SPA router parses clean pages, direct lesson paths and hash links without 
  assert.equal(author.fullName,'Eldor Alijonov');assert.equal(author.email,'');assert.deepEqual(author.projects,[]);
  assert.ok(siteConfig.navLinks.length>=5);
 });
-test('compact modules and 6-week/12-week study plans cover all 54 lessons and persist in state',()=>{
+test('compact modules and 6-week/12-week study plans cover all 53 lessons and persist in state',()=>{
  assert.equal(COURSE_MODULES.length,4);
  assert.deepEqual(COURSE_MODULES.flatMap(m=>m.lessonIds),lessons.map(l=>l.id));
  const standardWeeks=getStudyPlanWeeks('standard');

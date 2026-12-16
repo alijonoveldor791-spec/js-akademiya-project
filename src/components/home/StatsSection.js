@@ -1,6 +1,6 @@
 const PLATFORM_STATS = [
   { value: '12 hafta', label: 'o‘quv dasturi' },
-  { value: '48 ta', label: 'asosiy dars' },
+  { value: '47 ta', label: 'asosiy dars' },
   { value: '3 ta', label: 'asosiy amaliy loyiha' },
   { value: '100%', label: 'o‘zbek tilidagi ta’lim' }
 ];

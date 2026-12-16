@@ -1,6 +1,7 @@
 import { escapeHTML as e } from './lessonText.js';
 
 export function getSourceMeta(id) {
+  if (id.startsWith('IF')) return { section: 'Shart operatorlariga oid masalalar', badge: 'IF · Shart operatorlari' };
   if (id.startsWith('Begin')) return { section: 'Begin bo‘limi (Chiziqli algoritmlar)', badge: 'Manba: Katta C++ Kitobi · Begin' };
   if (id.startsWith('Integer')) return { section: 'Integer bo‘limi (Butun sonlar)', badge: 'Manba: Katta C++ Kitobi · Integer' };
   if (id.startsWith('Boolean')) return { section: 'Boolean bo‘limi (Mantiqiy ifodalar)', badge: 'Manba: Katta C++ Kitobi · Boolean' };

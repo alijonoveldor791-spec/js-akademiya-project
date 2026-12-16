@@ -17,7 +17,7 @@
   min-height: 40px;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color var(--dur-hover) var(--ease-smooth), background-color var(--dur-hover) var(--ease-smooth), color var(--dur-hover) var(--ease-smooth), transform var(--dur-hover) var(--ease-smooth);
 }
 
 .ghost-button:hover,
@@ -88,10 +88,49 @@
   background: linear-gradient(90deg, var(--accent-strong), var(--success));
   height: 100%;
   width: 0;
-  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width var(--dur-normal) var(--ease-smooth);
 }
 
 /* Sticky Top Navbar */
+#navbarMount {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.navbar-lesson-tabs {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-subtle);
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--dur-tab) var(--ease-smooth), transform var(--dur-tab) var(--ease-smooth), visibility var(--dur-tab);
+}
+
+.navbar-lesson-tabs.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.navbar-lesson-tabs .tabs {
+  max-width: 1392px;
+  margin: 0 auto;
+  padding: 0 16px;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-lesson-tabs { transition: none; }
+}
+
 .site-navbar {
   position: sticky;
   top: 0;
@@ -136,7 +175,7 @@
   padding: 5px 10px;
   border-radius: 7px;
   border: 1px solid var(--border);
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  transition: color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), background-color var(--dur-fast) var(--ease-smooth);
 }
 
 .nav-back-home:hover {
@@ -182,7 +221,7 @@
   white-space: nowrap;
   flex-shrink: 0;
   padding: 8px 0;
-  transition: color 0.15s ease;
+  transition: color var(--dur-fast) var(--ease-smooth);
 }
 
 .nav-link:hover,
@@ -207,6 +246,8 @@
   gap: 8px;
   flex-shrink: 0;
 }
+
+.nav-auth-links{display:flex;align-items:center;gap:6px}
 
 .nav-actions .ghost-button,
 .nav-actions .primary-button {
@@ -281,7 +322,7 @@
   border-radius: 14px;
   box-shadow: var(--shadow-card);
   overflow: hidden;
-  animation: fadeSlideUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none;
 }
 
 .ui-modal-header {
@@ -328,7 +369,7 @@
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--panel2);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-smooth);
 }
 
 .search-result-item:hover {
@@ -366,7 +407,7 @@
   max-width: 1240px;
   margin: 0 auto;
   padding: 56px 24px 44px;
-  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none;
 }
 
 .home-hero-grid {
@@ -592,12 +633,12 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 22px;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+  transition: transform var(--dur-control) var(--ease-smooth), border-color var(--dur-control) var(--ease-smooth);
 }
 
 .feature-card:hover,
 .week-card:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: var(--accent);
 }
 
@@ -904,7 +945,7 @@
   gap: 12px;
   padding: 10px 12px;
   border-radius: 9px;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-smooth);
 }
 
 .course-lesson-row:hover {
@@ -1052,7 +1093,7 @@
   border-radius: 9px;
   background: var(--panel2);
   border: 1px solid var(--border);
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-smooth);
 }
 
 .dash-week-row:hover {
@@ -1462,6 +1503,15 @@
   border-right: 1px solid var(--border);
   background: var(--panel);
   padding: 20px 14px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.menu-button, .sidebar-close-btn { display: inline-flex; }
+@media (min-width: 1001px) {
+  .layout.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .layout.sidebar-collapsed .sidebar { display: none; }
 }
 
 .sidebar-head {
@@ -1538,7 +1588,7 @@
   font-size: 13px;
   line-height: 1.35;
   color: var(--fg);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
 }
 
 .nav-lesson:hover {
@@ -1604,13 +1654,27 @@
 }
 
 /* Right Outline Panel */
+.learn-main-grid:has(.outline-shell){grid-template-columns:minmax(0,1fr) 52px}
+.learn-main-grid:has(.outline-shell.is-open){grid-template-columns:minmax(0,1fr) 280px}
+.outline-shell{position:sticky;top:128px;min-width:0;display:grid;gap:14px}
+.outline-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px;border:1px solid var(--border-strong);border-radius:16px;color:var(--accent);background:linear-gradient(135deg,var(--panel2),var(--panel));cursor:pointer;box-shadow:var(--shadow-subtle);transition:background var(--dur-select),border-color var(--dur-select),box-shadow var(--dur-select)}
+.outline-toggle:hover{border-color:var(--accent)}
+.outline-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.outline-toggle-icon{display:grid;place-items:center;width:32px;height:32px;flex-shrink:0;background:var(--accentbg);border-radius:10px;font-size:26px;line-height:1;font-weight:500;transition:transform var(--dur-select)}
+.outline-toggle:hover .outline-toggle-icon{transform:none}
+.outline-toggle-label{display:none;font-size:13px;font-weight:700;white-space:nowrap}
+.outline-shell.is-open .outline-toggle-label{display:block}
+.outline-shell:not(.is-open) .lesson-outline{display:none!important}
+.outline-shell.is-open .lesson-outline{display:block;position:static;animation:none}
+@media(prefers-reduced-motion:reduce){.outline-shell *{animation:none!important;transition:none!important}}
 .lesson-outline {
   min-width: 0;
+  position: sticky;
+  top: 128px;
+  align-self: start;
 }
 
 .outline-sticky {
-  position: sticky;
-  top: 84px;
   display: grid;
   gap: 14px;
 }
@@ -1639,7 +1703,7 @@
   border-radius: 7px;
   font-size: 12.5px;
   color: var(--muted);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
 }
 
 .outline-links a:hover {
@@ -1739,7 +1803,7 @@
   min-height: 42px;
   font-size: 13.5px;
   font-weight: 650;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth);
 }
 
 .tab:hover {
@@ -1984,6 +2048,13 @@
   line-height: 1.65;
 }
 
+.lesson-section-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
 .lesson-bottom {
   display: flex;
   flex-direction: column;
@@ -2043,7 +2114,7 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(10px);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+  transition: transform var(--dur-select) var(--ease-smooth), opacity var(--dur-select) var(--ease-smooth);
   z-index: 90;
 }
 
@@ -2140,7 +2211,7 @@ legend {
   border: 1px solid var(--border);
   border-radius: 9px;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-smooth);
 }
 
 .quiz-option:hover,
@@ -2334,15 +2405,15 @@ legend {
 .concept-flow span:not(:nth-child(even)) {
   padding: 12px;
   border-radius: 10px;
-  animation: learnPulse 5s infinite;
+  animation: none;
 }
 
 .concept-flow span:nth-child(3) {
-  animation-delay: 1.5s;
+  animation-delay: 0ms;
 }
 
 .concept-flow span:nth-child(5) {
-  animation-delay: 3s;
+  animation-delay: 0ms;
 }
 
 .concept-flow b {
@@ -2502,6 +2573,24 @@ legend {
 }
 
 .inline-js-op { color: #f59e0b; border-color: #78521a; }
+.inline-js-equality {
+  letter-spacing: 2px;
+  font-variant-ligatures: none;
+}
+
+[data-protected-solution], [data-solution] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.solution-obscured {
+  visibility: hidden !important;
+}
+@media print {
+  #practicePanel [data-protected-solution],
+  #exercisePanel [data-solution] {
+    visibility: hidden !important;
+  }
+}
 .inline-js-kw { color: #569cd6; }
 .inline-js-fn { color: #dcdcaa; }
 .inline-js-lit { color: #4ec9b0; }
@@ -2856,7 +2945,7 @@ legend {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+  transition: transform var(--dur-control) var(--ease-smooth), border-color var(--dur-control) var(--ease-smooth);
 }
 
 .flow-node.flow-active {
@@ -2910,7 +2999,7 @@ legend {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--panel2);
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color var(--dur-select), border-color var(--dur-select);
 }
 
 .dom-stage.dom-stage-active {
@@ -3048,7 +3137,7 @@ legend {
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
 }
 
 .ui-seg-btn:hover {
@@ -3080,11 +3169,11 @@ legend {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 24px;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+  transition: transform var(--dur-control) var(--ease-smooth), border-color var(--dur-control) var(--ease-smooth);
 }
 
 .module-card:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: var(--accent);
 }
 
@@ -3148,7 +3237,7 @@ legend {
   overflow: hidden;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color var(--dur-hover) var(--ease-smooth), transform var(--dur-hover) var(--ease-smooth);
 }
 
 .nav-profile-btn:hover,
@@ -3184,7 +3273,7 @@ legend {
   z-index: 90;
   display: grid;
   gap: 6px;
-  animation: fadeSlideUp 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none;
 }
 
 .nav-profile-menu.hidden {
@@ -3244,7 +3333,7 @@ legend {
   font-weight: 600;
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--dur-fast) var(--ease-smooth);
 }
 
 .nav-profile-edit-btn:hover {
@@ -3273,7 +3362,7 @@ legend {
   gap: 8px;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth), color var(--dur-fast) var(--ease-smooth);
 }
 
 .nav-profile-item:hover {

@@ -1,9 +1,21 @@
+import { renderExerciseHelp } from './ExerciseHelp.js';
 import {renderLesson04} from './Lesson04.js';
+import {renderLesson05} from './Lesson05.js';
+import {renderLesson06} from './Lesson06.js';
+import {renderLesson07} from './Lesson07.js';
+import { renderConditionalLesson } from './ConditionalLesson.js';
 import { escapeHTML, formatInlineJS, renderLessonText } from './lessonText.js';
 import { highlightJavaScript } from './CodeEditor.js';
 import { renderLessonVisualDeck } from './VisualDiagrams.js';
 export { escapeHTML };
 export function renderTheory(container,lesson){
+ if(lesson.id==='lesson-07'){renderLesson07(container);return;}
+ if(lesson.id==='lesson-06'){renderLesson06(container);return;}
+ if(lesson.id==='lesson-05'){renderLesson05(container);return;}
+ if(lesson.title==='if va else'){
+  renderConditionalLesson(container);
+  return;
+ }
  const e=escapeHTML;
  const f=formatInlineJS;
  if(lesson.id==='lesson-04'){
@@ -17,6 +29,7 @@ export function renderTheory(container,lesson){
  }
  const sampleCode = `console.log(${lesson.expectedExample.expression});\n// Natija: ${lesson.expectedExample.result}`;
  container.innerHTML=`<h3>Dars maqsadi</h3><ul>${lesson.objectives.map(x=>`<li>${f(x)}</li>`).join('')}</ul><div class="tip">${f(lesson.principle)}</div>${renderLessonVisualDeck(lesson)}${lesson.reading?`<article class="lesson-reading" aria-label="Mavzu matni">${renderLessonText(lesson.reading,{coloredTypes:true})}</article>`:''}${lesson.guide?`<h3>${e(lesson.guide[0])}</h3><p>${f(lesson.guide[1])}</p><p>${f(lesson.guide[2])}</p><pre class="code-sample"><code>${highlightJavaScript(lesson.guide[3])}</code></pre><p><b>Kutilgan natija:</b></p><pre class="console">${e(lesson.guide[4])}</pre>`:''}<h3>Sintaksis va kutilgan natija</h3><pre class="code-sample"><code>${highlightJavaScript(sampleCode)}</code></pre><details><summary>Namuna kodni qatorma-qator tushunamiz</summary><ol class="line-guide">${lesson.lineExplanations.map(x=>`<li><code>${x.code?highlightJavaScript(x.code):'∅'}</code><p>${f(x.explanation)}</p></li>`).join('')}</ol></details><div class="web-use"><span>VEBDAGI QO‘LLANISH</span><p>${f(lesson.webUse)}</p>${lesson.week>=11?'<a class="source-link" href="/projects/mini-test/index.html" target="_blank" rel="noopener">Yakuniy mini-test loyihasini ochish ↗</a>':''}</div><div class="lesson-summary"><h3>Bugun nimalarni o‘rgandik:</h3><p>${f(lesson.intro)}</p><ul>${lesson.objectives.map(x=>`<li>${f(x)}</li>`).join('')}</ul></div>`;
+ if(lesson.id==='lesson-01')container.insertAdjacentHTML('afterbegin',renderExerciseHelp());
 }
 export function renderCodeNotes(container,lesson){
  container.classList.toggle('hidden',lesson.id!=='setup-01');

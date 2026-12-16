@@ -4,6 +4,7 @@ import { openModal, closeModal } from '../ui/index.js';
 import { openProfileModal } from '../ProfileModal.js';
 import { lessons, exercises } from '../../data/curriculum.js';
 import { navigateTo } from '../../lib/router.js';
+import {teacherProfile,logoutTeacher} from '../../services/teacherService.js';
 
 function getInitials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -26,8 +27,9 @@ export function renderNavbar({ route, state }) {
   const themeLabel = state.theme === 'dark' ? '☀ Yorug‘' : '☾ Tungi';
   const continueTarget = `/learn/${state.lastLesson || 'setup-01'}`;
   const isHome = route.page === 'home';
-  const profile = state?.profile || { fullName: '', goal: '', bio: '', avatar: '' };
-  const avatarSrc = profile.avatar || '';
+  const user=teacherProfile(),teacher=user?.role==='admin'?user:null;
+  const profile = user?{...state?.profile,fullName:user.name,goal:teacher?'O‘qituvchi':'O‘quvchi'}:state?.profile || { fullName: '', goal: '', bio: '', avatar: '' };
+  const avatarSrc = user?.photo || profile.avatar || '';
   const profileName = profile.fullName || '';
   const initials = getInitials(profileName);
   const hasProfile = Boolean(profile.fullName || profile.avatar || profile.goal || profile.bio);
@@ -71,6 +73,7 @@ export function renderNavbar({ route, state }) {
             <span class="nav-search-text">Qidiruv</span>
           </button>
           <button type="button" id="themeToggle" class="ghost-button">${themeLabel}</button>
+          ${!user?'<div class="nav-auth-links"><a href="/auth" data-route="/auth" class="ghost-button nav-auth-link">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button nav-auth-link">Ro‘yxatdan o‘tish</a></div>':''}
           ${
             route.page !== 'learn'
               ? `<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-continue-btn">O‘qishni davom ettirish</a>`
@@ -96,7 +99,9 @@ export function renderNavbar({ route, state }) {
                   <span>${escapeHTML(profile.goal || (hasProfile ? 'JavaScript Akademiya o‘quvchisi' : 'Profil yaratilmagan'))}</span>
                 </div>
               </div>
-              <button type="button" id="navEditProfileBtn" class="nav-profile-edit-btn" role="menuitem">
+              <a href="/teacher" data-route="/teacher" class="nav-profile-item" role="menuitem">${teacher?'O‘qituvchi kabineti':'O‘qituvchi sifatida kirish'}</a>
+              ${!user?'<a href="/auth" data-route="/auth" class="nav-profile-item" role="menuitem">Hisobga kirish</a>':'<button type="button" id="navTeacherLogout" class="nav-profile-item" role="menuitem">Hisobdan chiqish</button>'}
+              <button type="button" id="navEditProfileBtn" class="nav-profile-edit-btn ${teacher?'hidden':''}" role="menuitem">
                 ${hasProfile ? 'Profilni tahrirlash' : 'Profil yaratish'}
               </button>
               <div class="nav-profile-divider"></div>
@@ -137,6 +142,7 @@ export function renderNavbar({ route, state }) {
         }
         <div class="mobile-nav-actions">
           <button type="button" id="mobileSearchBtn" class="ghost-button">Qidiruv</button>
+          ${!user?'<a href="/auth" data-route="/auth" class="ghost-button">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button">Ro‘yxatdan o‘tish</a>':''}
           ${
             route.page !== 'learn'
               ? `<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button">O‘qishni davom ettirish</a>`
@@ -290,6 +296,7 @@ export function bindNavbarEvents(container, { route, state, onToggleTheme, onSav
   }
 
   const editProfileBtn = container.querySelector('#navEditProfileBtn');
+  container.querySelector('#navTeacherLogout')?.addEventListener('click',async()=>{closeProfileMenu();try{await logoutTeacher();navigateTo('/auth');}catch(error){notify(error.message);}});
   if (editProfileBtn) {
     editProfileBtn.addEventListener('click', () => {
       closeProfileMenu();

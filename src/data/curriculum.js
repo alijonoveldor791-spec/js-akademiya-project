@@ -1,12 +1,20 @@
 import {lesson04,finalLines} from './lessons/lesson04.js';
+import {lesson05} from './lessons/lesson05.js';
+import {lesson06} from './lessons/lesson06.js';
+import {lesson07} from './lessons/lesson07.js';
 import original from './lessons.json' with { type: 'json' };
 import originalWeeks from './weeks.json' with { type: 'json' };
-import exerciseBank from './exercises/exercises.json' with { type: 'json' };
+import originalExerciseBank from './exercises/exercises.json' with { type: 'json' };
+import { conditionalExercises } from './exercises/conditionals.js';
+import {dataTypeExercises} from './exercises/dataTypes.js';
+const exerciseBank=[...originalExerciseBank.filter(exercise=>!['lesson-10','lesson-08'].includes(exercise.lessonId)),...conditionalExercises,...dataTypeExercises];
 import { setupLessons } from './lessons/setup.js';
 import { profiles } from './lessons/profiles.js';
 import { knowledge } from './quizzes/knowledge.js';
+import { conditionalQuiz } from './quizzes/conditionals.js';
 import { guides } from './lessons/guides.js';
 import { annotations } from './lessons/annotations.js';
+import { conditionalPractices } from './lessons/conditionalPractice.js';
 
 function explainLine(line) {
  if (!line.trim()) return 'Bo‘sh qator kod bo‘limlarini ko‘z bilan ajratadi; natijaga ta’sir qilmaydi.';
@@ -44,13 +52,17 @@ export const mainLessons=original.map((lesson,i)=>{
   objectives:[`${lesson.title} mavzusining qoidasini misolda tushuntirish`,p[5], 'Oddiy va chegaraviy holatda natijani tekshirish'],
   lineExplanations:lesson.code.split('\n').map((line,j)=>({line:j+1,code:line,explanation:annotations[i]?.[j]||explainLine(line)})),
   practices:[{level:'Oson',task:`Namuna kodni ishga tushiring. Bir qiymatni o‘zgartiring va natijani avval taxmin qiling. ${lesson.practice}`},{level:'O‘rta',task:p[5]},{level:'Murakkab',task:`Mini-loyiha: ${p[6]}. Kirish, hisoblash va chiqish qismlarini ajrating. Kamida uch xil holat bilan tekshiring; o‘tilmagan DOM mavzusi bo‘lsa hozir natijani konsolda chiqaring.`}],
-  bug:{code:p[4],hint:p[1]},quiz:makeQuiz(p,lesson.code,lesson.check,knowledge[i]),exerciseIds:exercises.map(x=>x.id),
+  bug:{code:p[4],hint:p[1]},quiz:lesson.id==='lesson-10'?conditionalQuiz:makeQuiz(p,lesson.code,lesson.check,knowledge[i]),exerciseIds:exercises.map(x=>x.id),
   home:exercises.length?`${exercises.map(x=>x.id).join(', ')} masalalarini mustaqil yeching. Har biri uchun formulani izohlang va kamida uchta kirish bilan tekshiring.`:'Qo‘shimcha amaliy mashq: ushbu dars mini-loyihasini mustaqil tugating va natijalarni qaydlarga yozing.',
   homework:exercises.length?exercises.map(x=>x.id):[],
-  video:{title:'',type:'file',src:'',poster:'',duration:null,subtitles:[],transcript:'',...lesson.video,type:lesson.video?.type==='none'?'file':lesson.video?.type||'file'},
+  video:{title:'',src:'',poster:'',duration:null,subtitles:[],transcript:'',...lesson.video,type:lesson.video?.type==='none'?'file':lesson.video?.type||'file'},
+  ...(lesson.title==='if va else'?{practices:conditionalPractices,practice:'Mashqlarni birga bajaring: avval natijani taxmin qiling, keyin kodni darsdagi laboratoriyada sinang.',check:'Chegara qiymatlarini tekshiring: 299, 300, 499, 500 va 59, 60, 89, 90. Alohida if bloklarida har bir qadamdan keyingi qiymatni yozing.',home:'Quyidagi vazifalarni mustaqil bajaring. Har birida kamida uchta kirishni tekshiring va natijalarni qaydlarga yozing.'}:{}),
   ...(lesson.id==='lesson-04'?{...lesson04,lineExplanations:source.code.split('\n').map((code,j)=>({line:j+1,code,explanation:finalLines[j]}))}:{}),
+  ...(lesson.id==='lesson-05'?lesson05:{}),
+  ...(lesson.id==='lesson-06'?lesson06:{}),
+  ...(lesson.id==='lesson-07'?lesson07:{}),
  };
-});
+}).filter(lesson=>lesson.id!=='lesson-08');
 export const lessons=[...setupLessons.map((l,i)=>({
  ...l,
  schemaVersion:2,
@@ -67,5 +79,5 @@ export const lessons=[...setupLessons.map((l,i)=>({
  expectedExample:{expression:'2 + 3',result:'5'},
  ...(i===0?{...l,exerciseIds:[],homework:[],practice:'',home:'',practices:[],quiz:[]}:{})
 })),...mainLessons];
-export const weeks=[{number:0,title:'Dasturlashga tayyorgarlik',lessonIds:setupLessons.map(x=>x.id)},...originalWeeks];
+export const weeks=[{number:0,title:'Dasturlashga tayyorgarlik',lessonIds:setupLessons.map(x=>x.id)},...originalWeeks.map(week=>({...week,lessonIds:week.lessonIds.filter(id=>id!=='lesson-08')}))];
 export const exercises=exerciseBank;

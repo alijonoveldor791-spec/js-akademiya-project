@@ -1,0 +1,93 @@
+/* Keep the lesson fluid while both learning panels can collapse. */
+.learn-main-grid:has(.outline-shell){
+  max-width:none;
+  width:100%;
+  grid-template-columns:minmax(0,1fr) 0px;
+  column-gap:0;
+  padding-right:68px;
+  transition:grid-template-columns var(--dur-tab) var(--ease-smooth), column-gap var(--dur-tab) var(--ease-smooth);
+}
+.learn-main-grid:has(.outline-shell.is-open){
+  grid-template-columns:minmax(0,1fr) 280px;
+  column-gap:16px;
+  padding-right:10px;
+}
+.outline-shell{
+  grid-template-rows:0fr;
+  gap:0;
+  opacity:1;
+  transition:grid-template-rows var(--dur-tab) var(--ease-smooth);
+}
+.outline-shell.is-open{grid-template-rows:1fr}
+.outline-shell .lesson-outline,
+.outline-shell:not(.is-open) .lesson-outline,
+.outline-shell.is-open .lesson-outline{
+  display:block!important;
+  min-height:0;
+  overflow:hidden;
+  position:static;
+  animation:none;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity var(--dur-control) var(--ease-smooth),transform var(--dur-tab) var(--ease-smooth),visibility var(--dur-tab);
+}
+.outline-shell.is-open .lesson-outline{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+.outline-toggle{
+  position:fixed;
+  right:10px;
+  top:128px;
+  z-index:35;
+  width:48px;
+  height:48px;
+  min-height:48px;
+  padding:7px;
+  justify-content:center;
+}
+.outline-shell.is-open .outline-toggle-label{display:none}
+.outline-shell.is-open .outline-card:first-child{position:relative}
+.outline-shell.is-open .outline-card:first-child h3{padding-right:38px;min-height:32px;display:flex;align-items:center}
+.outline-shell.is-open .outline-card .outline-toggle{
+  position:absolute;
+  top:10px;
+  right:10px;
+  width:32px;
+  height:32px;
+  min-width:32px;
+  min-height:32px;
+  padding:0;
+  border-radius:10px;
+  box-shadow:none;
+}
+.outline-shell.is-open .outline-card .outline-toggle-icon{width:28px;height:28px;font-size:23px}
+.outline-toggle:hover .outline-toggle-icon{transform:none}
+.sidebar{min-width:0}
+@media(min-width:1001px){
+  .layout{transition:grid-template-columns var(--dur-tab) var(--ease-smooth)}
+  .layout.sidebar-collapsed{grid-template-columns:0px minmax(0,1fr)}
+  .layout .sidebar{width:290px;max-width:100%;transition:opacity var(--dur-control) var(--ease-smooth),transform var(--dur-tab) var(--ease-smooth),visibility var(--dur-tab)}
+  .layout.sidebar-collapsed .sidebar{display:block;visibility:hidden;opacity:0;overflow:hidden;padding-inline:0;transform:translateX(-16px);pointer-events:none}
+}
+@media(max-width:1260px){
+  .learn-main-grid:has(.outline-shell),
+  .learn-main-grid:has(.outline-shell.is-open){grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:0}
+  .outline-shell{grid-row:1;position:static;transition:grid-template-rows var(--dur-tab) var(--ease-smooth),margin-bottom var(--dur-tab) var(--ease-smooth)}
+  .outline-shell.is-open{margin-bottom:20px}
+  .outline-shell .lesson-outline{width:100%}
+}
+@media(max-width:600px){
+  body:has(#layout) .nav-actions{gap:4px}
+  body:has(#layout) .nav-back-home{display:none}
+  body:has(#layout) .nav-brand{font-size:12px}
+  body:has(#layout) .nav-actions .ghost-button{padding:6px}
+  .learn-main-grid:has(.outline-shell){padding-right:66px;padding-left:12px}
+  .outline-toggle{width:44px;height:44px;min-width:44px;min-height:44px;padding:5px}
+}
+@media(max-width:480px){body:has(#layout) .nav-brand-name{display:none}}
+@media(prefers-reduced-motion:reduce){
+  .layout,.sidebar,.learn-main-grid,.outline-shell,.outline-shell .lesson-outline{transition:none!important;transform:none!important}
+}

@@ -1,0 +1,569 @@
+{
+  "intro": "<p class=\"text-slate-300 text-sm sm:text-base leading-relaxed mb-6\">\n            Salom, yosh dasturchi! Bugun biz JavaScript-ning tayyor matematik yordamchisi — <code class=\"px-1.5 py-0.5 rounded bg-slate-800 text-sky-300\">Math</code> obyektini o‘rganamiz. Bu darslikda murakkab sikllar yoki hali o‘tilmagan mavzular yo‘q: faqat o‘zimiz bilgan <code class=\"text-emerald-300\">let</code>, <code class=\"text-emerald-300\">const</code>, <code class=\"text-emerald-300\">Number()</code>, <code class=\"text-emerald-300\">prompt()</code> va <code class=\"text-emerald-300\">console.log()</code> yordamida 14 ta jonli laboratoriyada tajriba o‘tkazamiz!\n          </p><svg class=\"hidden md:block absolute right-6 bottom-4 w-64 h-64 opacity-85 pointer-events-none\" viewBox=\"0 0 240 240\" fill=\"none\">\n          <circle cx=\"120\" cy=\"120\" r=\"96\" stroke=\"#38bdf8\" stroke-opacity=\"0.2\" stroke-width=\"2\" stroke-dasharray=\"6 6\"></circle>\n          <circle cx=\"120\" cy=\"120\" r=\"64\" stroke=\"#818cf8\" stroke-opacity=\"0.3\" stroke-width=\"2\"></circle>\n          <line x1=\"20\" y1=\"120\" x2=\"220\" y2=\"120\" stroke=\"#475569\" stroke-width=\"1.5\"></line>\n          <line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"220\" stroke=\"#475569\" stroke-width=\"1.5\"></line>\n          <path d=\"M120 120 L175 75\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\"></path>\n          <circle cx=\"175\" cy=\"75\" r=\"6\" fill=\"#38bdf8\"></circle>\n          <text x=\"148\" y=\"64\" fill=\"#bae6fd\" font-family=\"JetBrains Mono\" font-size=\"13\" font-weight=\"700\">π ≈ 3.14</text>\n          <text x=\"42\" y=\"95\" fill=\"#a5b4fc\" font-family=\"JetBrains Mono\" font-size=\"12\">√25 = 5</text>\n          <text x=\"136\" y=\"158\" fill=\"#6ee7b7\" font-family=\"JetBrains Mono\" font-size=\"12\">sin(30°)=0.5</text>\n        </svg>",
+  "theory": "\n\n      <!-- HERO BANNER -->\n      \n\n      <!-- ========================================================= -->\n      <!-- SECTION 1: MATH NIMA VA U NIMA UCHUN KERAK? -->\n      <!-- ========================================================= -->\n      <section id=\"sec-1\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">01</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Math nima va u nima uchun kerak?</h2>\n        </div>\n\n        <p class=\"text-slate-300 leading-relaxed\">\n          Tasavvur qil, sen quyidagi real dasturlarni yaratmoqchisan. Har birida oddiy qo‘shish yoki ko‘paytirish yetarli emas — ularga tayyor matematik formulalar kerak bo‘ladi:\n        </p>\n\n        <!-- 4 Illustrated Real-World Cards -->\n        <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-4\">\n          <!-- Card 1: Scientific Calculator -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-start gap-4 hover:border-sky-500/40 transition\">\n            <div class=\"w-16 h-16 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center shrink-0\">\n              <svg class=\"w-10 h-10\" viewBox=\"0 0 48 48\" fill=\"none\">\n                <rect x=\"8\" y=\"4\" width=\"32\" height=\"40\" rx=\"6\" fill=\"#0f172a\" stroke=\"#38bdf8\" stroke-width=\"2\"></rect>\n                <rect x=\"13\" y=\"9\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#0284c7\" fill-opacity=\"0.35\"></rect>\n                <text x=\"15\" y=\"16\" fill=\"#7dd3fc\" font-family=\"JetBrains Mono\" font-size=\"7\" font-weight=\"bold\">sin cos √</text>\n                <circle cx=\"16\" cy=\"24\" r=\"2\" fill=\"#38bdf8\"></circle><circle cx=\"24\" cy=\"24\" r=\"2\" fill=\"#38bdf8\"></circle><circle cx=\"32\" cy=\"24\" r=\"2\" fill=\"#818cf8\"></circle>\n                <circle cx=\"16\" cy=\"31\" r=\"2\" fill=\"#38bdf8\"></circle><circle cx=\"24\" cy=\"31\" r=\"2\" fill=\"#38bdf8\"></circle><circle cx=\"32\" cy=\"31\" r=\"2\" fill=\"#818cf8\"></circle>\n                <rect x=\"14\" y=\"36\" width=\"20\" height=\"4\" rx=\"2\" fill=\"#10b981\"></rect>\n              </svg>\n            </div>\n            <div>\n              <span class=\"text-[11px] font-mono text-sky-400\">sin cos tan log ln</span>\n              <h3 class=\"font-bold text-white text-base mt-0.5\">Ilmiy kalkulyator</h3>\n              <p class=\"text-xs sm:text-sm text-slate-400 mt-1\">Ildiz chiqarish, darajaga ko‘tarish, sinus va logarifm kabi murakkab hisoblarni bir soniyada bajaradi.</p>\n            </div>\n          </div>\n\n          <!-- Card 2: Computer Game 3D Dices -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-start gap-4 hover:border-fuchsia-500/40 transition\">\n            <div class=\"w-16 h-16 rounded-2xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center shrink-0\">\n              <svg class=\"w-10 h-10\" viewBox=\"0 0 48 48\" fill=\"none\">\n                <rect x=\"6\" y=\"14\" width=\"20\" height=\"20\" rx=\"4\" transform=\"rotate(-12 6 14)\" fill=\"#1e1b4b\" stroke=\"#38bdf8\" stroke-width=\"2\"></rect>\n                <circle cx=\"14\" cy=\"20\" r=\"1.8\" fill=\"#38bdf8\"></circle><circle cx=\"20\" cy=\"24\" r=\"1.8\" fill=\"#38bdf8\"></circle>\n                <rect x=\"22\" y=\"16\" width=\"20\" height=\"20\" rx=\"4\" transform=\"rotate(10 22 16)\" fill=\"#2e1065\" stroke=\"#e879f9\" stroke-width=\"2\"></rect>\n                <circle cx=\"28\" cy=\"23\" r=\"1.8\" fill=\"#f0abfc\"></circle><circle cx=\"32\" cy=\"27\" r=\"1.8\" fill=\"#f0abfc\"></circle><circle cx=\"36\" cy=\"31\" r=\"1.8\" fill=\"#f0abfc\"></circle>\n              </svg>\n            </div>\n            <div>\n              <span class=\"text-[11px] font-mono text-fuchsia-400\">Random &amp; 3D Harakat</span>\n              <h3 class=\"font-bold text-white text-base mt-0.5\">Kompyuter o‘yini</h3>\n              <p class=\"text-xs sm:text-sm text-slate-400 mt-1\">O‘yin kubigini tashlash, tasodifiy dushman paydo bo‘lishi va qahramonning nishonga burilishini boshqaradi.</p>\n            </div>\n          </div>\n\n          <!-- Card 3: Geometric Calculator -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-start gap-4 hover:border-emerald-500/40 transition\">\n            <div class=\"w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0\">\n              <svg class=\"w-10 h-10\" viewBox=\"0 0 48 48\" fill=\"none\">\n                <circle cx=\"20\" cy=\"26\" r=\"12\" stroke=\"#10b981\" stroke-width=\"2\" fill=\"#064e3b\" fill-opacity=\"0.35\"></circle>\n                <polygon points=\"26,10 42,36 16,36\" stroke=\"#38bdf8\" stroke-width=\"2\" fill=\"none\"></polygon>\n                <line x1=\"20\" y1=\"26\" x2=\"32\" y2=\"26\" stroke=\"#fbbf24\" stroke-width=\"2\"></line>\n              </svg>\n            </div>\n            <div>\n              <span class=\"text-[11px] font-mono text-emerald-400\">S = πr² • L = 2πr</span>\n              <h3 class=\"font-bold text-white text-base mt-0.5\">Geometrik kalkulyator</h3>\n              <p class=\"text-xs sm:text-sm text-slate-400 mt-1\">Doira yuzasi, aylana uzunligi, uchburchak gipotenuzasi va nuqtalar orasidagi masofalarni o‘lchaydi.</p>\n            </div>\n          </div>\n\n          <!-- Card 4: School Grading Platform -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-start gap-4 hover:border-amber-500/40 transition\">\n            <div class=\"w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0\">\n              <svg class=\"w-10 h-10\" viewBox=\"0 0 48 48\" fill=\"none\">\n                <rect x=\"8\" y=\"26\" width=\"6\" height=\"14\" rx=\"2\" fill=\"#f43f5e\"></rect>\n                <rect x=\"17\" y=\"18\" width=\"6\" height=\"22\" rx=\"2\" fill=\"#38bdf8\"></rect>\n                <rect x=\"26\" y=\"10\" width=\"6\" height=\"30\" rx=\"2\" fill=\"#10b981\"></rect>\n                <rect x=\"35\" y=\"21\" width=\"6\" height=\"19\" rx=\"2\" fill=\"#fbbf24\"></rect>\n              </svg>\n            </div>\n            <div>\n              <span class=\"text-[11px] font-mono text-amber-400\">Math.max() &amp; Math.min()</span>\n              <h3 class=\"font-bold text-white text-base mt-0.5\">Baholash tizimi</h3>\n              <p class=\"text-xs sm:text-sm text-slate-400 mt-1\">Sinfdagi eng yuqori va eng past ballarni bir zumda aniqlaydi va o‘rtacha ballni yaxlitlaydi.</p>\n            </div>\n          </div>\n        </div>\n\n        <!-- Definition + Interactive Anatomy Diagram -->\n        <div class=\"rounded-2xl bg-gradient-to-r from-sky-950/60 to-slate-900 border border-sky-500/30 p-6 space-y-5\">\n          <div class=\"flex items-start gap-3\">\n            <span class=\"text-2xl\">💡</span>\n            <p class=\"text-slate-200 text-sm sm:text-base leading-relaxed\">\n              <strong class=\"text-sky-300\">Math</strong> — JavaScript tarkibiga oldindan kiritilgan matematik konstantalar (o‘zgarmas sonlar) va metodlar (tayyor hisoblash buyruqlari) to‘plami. Uni alohida o‘rnatish, <code class=\"text-sky-300\">npm</code> orqali yuklash yoki <code class=\"text-sky-300\">import</code> qilish shart emas — darhol ishlataverasiz!\n            </p>\n          </div>\n\n          <!-- Anatomy of Math.sqrt(son) -->\n          <div class=\"bg-slate-950/90 rounded-2xl border border-slate-800 p-5\">\n            <div class=\"text-xs font-bold uppercase tracking-wider text-slate-400 mb-3\">Math metodining tuzilishi (sxema)</div>\n            <div class=\"grid grid-cols-1 lg:grid-cols-2 gap-6 items-center\">\n              <pre class=\"bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm text-slate-200 overflow-x-auto\"><code><span class=\"text-sky-400\">let</span> son = <span class=\"text-amber-300\">25</span>;\n<span class=\"text-sky-400\">let</span> natija = <span class=\"text-emerald-400 font-bold\">Math</span>.<span class=\"text-fuchsia-400 font-bold\">sqrt</span>(<span class=\"text-amber-300 font-bold\">son</span>);\n\nconsole.log(natija); <span class=\"text-slate-500\">// 5</span></code></pre>\n\n              <!-- Visual Anatomy SVG -->\n              <svg class=\"w-full h-36\" viewBox=\"0 0 380 130\" fill=\"none\">\n                <!-- Code box -->\n                <rect x=\"20\" y=\"14\" width=\"340\" height=\"44\" rx=\"10\" fill=\"#0f172a\" stroke=\"#334155\" stroke-width=\"1.5\"></rect>\n                <text x=\"52\" y=\"42\" fill=\"#34d399\" font-family=\"JetBrains Mono\" font-size=\"20\" font-weight=\"700\">Math</text>\n                <text x=\"102\" y=\"42\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"20\">.</text>\n                <text x=\"115\" y=\"42\" fill=\"#e879f9\" font-family=\"JetBrains Mono\" font-size=\"20\" font-weight=\"700\">sqrt</text>\n                <text x=\"165\" y=\"42\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"20\">(</text>\n                <text x=\"179\" y=\"42\" fill=\"#fbbf24\" font-family=\"JetBrains Mono\" font-size=\"20\" font-weight=\"700\">son</text>\n                <text x=\"217\" y=\"42\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"20\">)  →  </text>\n                <text x=\"292\" y=\"42\" fill=\"#38bdf8\" font-family=\"JetBrains Mono\" font-size=\"20\" font-weight=\"700\">5</text>\n\n                <!-- Pointers -->\n                <line x1=\"76\" y1=\"58\" x2=\"60\" y2=\"88\" stroke=\"#34d399\" stroke-width=\"2\"></line>\n                <rect x=\"15\" y=\"88\" width=\"90\" height=\"28\" rx=\"7\" fill=\"#064e3b\"></rect>\n                <text x=\"60\" y=\"106\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"11\" font-weight=\"700\">Obyekt (Math)</text>\n\n                <line x1=\"140\" y1=\"58\" x2=\"145\" y2=\"88\" stroke=\"#e879f9\" stroke-width=\"2\"></line>\n                <rect x=\"112\" y=\"88\" width=\"76\" height=\"28\" rx=\"7\" fill=\"#4a044e\"></rect>\n                <text x=\"150\" y=\"106\" text-anchor=\"middle\" fill=\"#f0abfc\" font-size=\"11\" font-weight=\"700\">Metod ()</text>\n\n                <line x1=\"198\" y1=\"58\" x2=\"225\" y2=\"88\" stroke=\"#fbbf24\" stroke-width=\"2\"></line>\n                <rect x=\"195\" y=\"88\" width=\"74\" height=\"28\" rx=\"7\" fill=\"#451a03\"></rect>\n                <text x=\"232\" y=\"106\" text-anchor=\"middle\" fill=\"#fcd34d\" font-size=\"11\" font-weight=\"700\">Argument</text>\n\n                <line x1=\"300\" y1=\"58\" x2=\"315\" y2=\"88\" stroke=\"#38bdf8\" stroke-width=\"2\"></line>\n                <rect x=\"276\" y=\"88\" width=\"82\" height=\"28\" rx=\"7\" fill=\"#0c4a6e\"></rect>\n                <text x=\"317\" y=\"106\" text-anchor=\"middle\" fill=\"#7dd3fc\" font-size=\"11\" font-weight=\"700\">Natija (5)</text>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 2: O'RGANISH XARITASI -->\n      <!-- ========================================================= -->\n      <section id=\"sec-2\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">02</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Math mavzusining o‘rganish xaritasi</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          W3Schools ma’lumotnomasidagi <strong class=\"text-white\">34 ta metod</strong>, <strong class=\"text-white\">2 ta qo‘shimcha metod</strong> (jami 36 ta) va <strong class=\"text-white\">8 ta konstantani</strong> adashmasdan o‘rganish uchun ularni mantiqiy guruhlarga ajratdik. Istalgan guruhni bosib tarkibini ko‘ring:\n        </p>\n\n        <div id=\"mindMapGrid\" class=\"grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3\"></div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 3: MATEMATIK KONSTANTALAR + LAB-01 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-3\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">03</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Matematik konstantalar</h2>\n        </div>\n\n        <div class=\"p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3\">\n          <span class=\"text-xl\">⚠️</span>\n          <p class=\"text-sm text-amber-200\">\n            <strong>Muhim qoida:</strong> Konstanta — o‘zgarmas matematik qiymat. Konstantani ishlatishda metod kabi qavs <code class=\"bg-slate-900 px-1.5 py-0.5 rounded text-rose-400\">Math.PI()</code> qo‘yilmaydi! To‘g‘risi: <code class=\"bg-slate-900 px-1.5 py-0.5 rounded text-emerald-400\">Math.PI</code>.\n          </p>\n        </div>\n\n        <!-- 8 Constants Table -->\n        <div class=\"overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900\">\n          <table class=\"w-full text-left text-sm\">\n            <thead class=\"bg-slate-950 text-slate-400 text-xs uppercase\">\n              <tr>\n                <th class=\"py-3 px-4\">Konstanta</th>\n                <th class=\"py-3 px-4\">Qiymati (taxminan)</th>\n                <th class=\"py-3 px-4\">Ma’nosi</th>\n              </tr>\n            </thead>\n            <tbody class=\"divide-y divide-slate-800 text-slate-200\">\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.PI</td><td class=\"py-2.5 px-4 font-mono\">3.141593</td><td class=\"py-2.5 px-4\">Pi soni (aylana uzunligining diametrga nisbati)</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.E</td><td class=\"py-2.5 px-4 font-mono\">2.718282</td><td class=\"py-2.5 px-4\">Eyler soni (natural logarifm asosi)</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.SQRT2</td><td class=\"py-2.5 px-4 font-mono\">1.414214</td><td class=\"py-2.5 px-4\">2 ning kvadrat ildizi (√2)</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.SQRT1_2</td><td class=\"py-2.5 px-4 font-mono\">0.707107</td><td class=\"py-2.5 px-4\">0.5 (1/2) ning kvadrat ildizi</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.LN2</td><td class=\"py-2.5 px-4 font-mono\">0.693147</td><td class=\"py-2.5 px-4\">2 ning natural logarifmi</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.LN10</td><td class=\"py-2.5 px-4 font-mono\">2.302585</td><td class=\"py-2.5 px-4\">10 ning natural logarifmi</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.LOG2E</td><td class=\"py-2.5 px-4 font-mono\">1.442695</td><td class=\"py-2.5 px-4\">e sonining 2 asosli logarifmi</td></tr>\n              <tr><td class=\"py-2.5 px-4 font-mono text-sky-400 font-semibold\">Math.LOG10E</td><td class=\"py-2.5 px-4 font-mono\">0.434294</td><td class=\"py-2.5 px-4\">e sonining 10 asosli logarifmi</td></tr>\n            </tbody>\n          </table>\n        </div>\n\n        <!-- LAB-01 -->\n        <div class=\"rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-sky-500/30 p-6 shadow-xl space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono text-xs font-bold\">LAB-01</span>\n            <h3 class=\"text-lg font-bold text-white\">Doira yuzasi va aylana uzunligi</h3>\n          </div>\n\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-6 items-center\">\n            <div class=\"space-y-4\">\n              <div>\n                <div class=\"flex justify-between text-sm mb-2\">\n                  <span class=\"text-slate-300\">Radius (r):</span>\n                  <span id=\"lab01RadiusVal\" class=\"font-mono font-bold text-sky-400\">5 cm</span>\n                </div>\n                <input id=\"lab01Slider\" type=\"range\" min=\"1\" max=\"20\" value=\"5\" class=\"w-full\" aria-label=\"lab01Slider\">\n              </div>\n\n              <div class=\"grid grid-cols-2 gap-3\">\n                <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800\">\n                  <div class=\"text-xs text-slate-400\">Doira yuzi — πr²</div>\n                  <div id=\"lab01Area\" class=\"text-xl font-mono font-extrabold text-emerald-400 mt-1\">78.54 cm²</div>\n                </div>\n                <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800\">\n                  <div class=\"text-xs text-slate-400\">Aylana uzunligi — 2πr</div>\n                  <div id=\"lab01Circum\" class=\"text-xl font-mono font-extrabold text-sky-400 mt-1\">31.42 cm</div>\n                </div>\n              </div>\n\n              <pre class=\"bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 overflow-x-auto\"><code id=\"lab01Code\">let r = 5;\nlet S = Math.PI * r ** 2;\nlet L = 2 * Math.PI * r;\nconsole.log(S.toFixed(2)); // \"78.54\"\nconsole.log(L.toFixed(2)); // \"31.42\"</code></pre>\n              <p class=\"text-xs text-slate-400\">\n                ℹ️ <code class=\"text-amber-300\">toFixed(2)</code> natijani ikki kasr xonasi bilan matn ko‘rinishida qaytaradi. U <code class=\"text-sky-300\">Math</code> metodi emas, <code class=\"text-emerald-300\">Number</code> metodidir.\n              </p>\n            </div>\n\n            <!-- Live SVG Circle Visual -->\n            <div class=\"flex flex-col items-center justify-center bg-slate-950/80 rounded-2xl border border-slate-800 p-4\">\n              <svg class=\"w-56 h-56\" viewBox=\"0 0 220 220\">\n                <circle cx=\"110\" cy=\"110\" r=\"95\" fill=\"none\" stroke=\"#1e293b\" stroke-dasharray=\"4 4\"></circle>\n                <circle id=\"lab01SvgCircle\" cx=\"110\" cy=\"110\" r=\"35\" fill=\"#0ea5e9\" fill-opacity=\"0.2\" stroke=\"#38bdf8\" stroke-width=\"3\"></circle>\n                <line id=\"lab01SvgRadius\" x1=\"110\" y1=\"110\" x2=\"145\" y2=\"110\" stroke=\"#fbbf24\" stroke-width=\"2.5\"></line>\n                <circle cx=\"110\" cy=\"110\" r=\"4\" fill=\"#fbbf24\"></circle>\n                <text id=\"lab01SvgText\" x=\"115\" y=\"102\" fill=\"#fde047\" font-family=\"JetBrains Mono\" font-size=\"11\" font-weight=\"bold\">r = 5</text>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 4: SONLARNI YAXLITLASH + LAB-02 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-4\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">04</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Sonlarni yaxlitlash (4 ta metod)</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-sky-400\">4.1. Math.round(x)</h3>\n            <p class=\"text-sm text-slate-300\">Oddiy matematika qoidasi bo‘yicha <strong>eng yaqin butun songa</strong> yaxlitlaydi (0.5 va undan kattasi yuqoriga).</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.round(4.2); // 4\nMath.round(4.5); // 5\nMath.round(4.8); // 5</code></pre>\n          </div>\n\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-emerald-400\">4.2. Math.ceil(x) — Shiftga qarab</h3>\n            <p class=\"text-sm text-slate-300\">Sonni har doim <strong>yuqoridagi</strong> butun songa yaxlitlaydi. Masalan: 125 o‘quvchiga 30 o‘rinli avtobuslar:</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>let avtobus = Math.ceil(125 / 30); // 5 ta avtobus</code></pre>\n          </div>\n\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-amber-400\">4.3. Math.floor(x) — Polga qarab</h3>\n            <p class=\"text-sm text-slate-300\">Sonni har doim <strong>pastdagi</strong> butun songa yaxlitlaydi. Masalan: 100 000 so‘mga 15 000 so‘mlik daftar:</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>let daftar = Math.floor(100000 / 15000); // 6 ta daftar</code></pre>\n          </div>\n\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-fuchsia-400\">4.4. Math.trunc(x) — Kasrni kesib tashlash</h3>\n            <p class=\"text-sm text-slate-300\">Nuqtadan keyingi <strong>kasr qismini shunchaki olib tashlaydi</strong> (manfiy sonlarda <code class=\"text-amber-300\">floor</code> dan farq qiladi!).</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.trunc(4.9);  // 4\nMath.trunc(-4.9); // -4 (floor esa -5 beradi)</code></pre>\n          </div>\n        </div>\n\n        <!-- LAB-02 -->\n        <div class=\"rounded-3xl bg-gradient-to-br from-slate-900 to-slate-950 border border-emerald-500/30 p-6 space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold\">LAB-02</span>\n            <h3 class=\"text-lg font-bold text-white\">Yaxlitlash laboratoriyasi</h3>\n          </div>\n\n          <div class=\"flex flex-wrap items-center gap-3\">\n            <span class=\"text-sm text-slate-300\">Tanlangan son:</span>\n            <span id=\"lab02NumDisplay\" class=\"px-3 py-1 rounded-xl bg-slate-800 font-mono font-bold text-lg text-white\">4.7</span>\n            <div class=\"flex flex-wrap gap-1.5 ml-auto\">\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(4.2)\">4.2</button>\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(4.5)\">4.5</button>\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(4.9)\">4.9</button>\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(-4.2)\">-4.2</button>\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(-4.5)\">-4.5</button>\n              <button class=\"px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white font-mono text-xs font-semibold transition\" data-event-click=\"setLab02(-4.9)\">-4.9</button>\n            </div>\n          </div>\n\n          <input id=\"lab02Slider\" type=\"range\" min=\"-6\" max=\"6\" step=\"0.1\" value=\"4.7\" class=\"w-full\" aria-label=\"lab02Slider\">\n\n          <div class=\"grid grid-cols-2 sm:grid-cols-4 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800 text-center\">\n              <div id=\"lab02RoundLabel\" class=\"text-xs font-mono text-sky-400\">Math.round(4.7)</div>\n              <div id=\"lab02RoundVal\" class=\"text-2xl font-mono font-extrabold text-white mt-1\">5</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800 text-center\">\n              <div id=\"lab02CeilLabel\" class=\"text-xs font-mono text-emerald-400\">Math.ceil(4.7)</div>\n              <div id=\"lab02CeilVal\" class=\"text-2xl font-mono font-extrabold text-white mt-1\">5</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800 text-center\">\n              <div id=\"lab02FloorLabel\" class=\"text-xs font-mono text-amber-400\">Math.floor(4.7)</div>\n              <div id=\"lab02FloorVal\" class=\"text-2xl font-mono font-extrabold text-white mt-1\">4</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-900 border border-slate-800 text-center\">\n              <div id=\"lab02TruncLabel\" class=\"text-xs font-mono text-fuchsia-400\">Math.trunc(4.7)</div>\n              <div id=\"lab02TruncVal\" class=\"text-2xl font-mono font-extrabold text-white mt-1\">4</div>\n            </div>\n          </div>\n\n          <!-- Reference Table -->\n          <div class=\"overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/90\">\n            <table class=\"w-full text-center text-xs sm:text-sm font-mono\">\n              <thead class=\"bg-slate-950 text-slate-400\">\n                <tr>\n                  <th class=\"py-2.5 px-3\">Son</th>\n                  <th class=\"py-2.5 px-3 text-sky-400\">round</th>\n                  <th class=\"py-2.5 px-3 text-emerald-400\">ceil</th>\n                  <th class=\"py-2.5 px-3 text-amber-400\">floor</th>\n                  <th class=\"py-2.5 px-3 text-fuchsia-400\">trunc</th>\n                </tr>\n              </thead>\n              <tbody class=\"divide-y divide-slate-800 text-slate-200\">\n                <tr><td class=\"py-2\">5.2</td><td>5</td><td>6</td><td>5</td><td>5</td></tr>\n                <tr><td class=\"py-2\">5.5</td><td>6</td><td>6</td><td>5</td><td>5</td></tr>\n                <tr><td class=\"py-2\">5.9</td><td>6</td><td>6</td><td>5</td><td>5</td></tr>\n                <tr class=\"bg-rose-950/20\"><td class=\"py-2 text-rose-300\">-5.2</td><td>-5</td><td>-5</td><td class=\"text-amber-300 font-bold\">-6</td><td>-5</td></tr>\n                <tr class=\"bg-rose-950/20\"><td class=\"py-2 text-rose-300\">-5.5</td><td>-5</td><td>-5</td><td class=\"text-amber-300 font-bold\">-6</td><td>-5</td></tr>\n                <tr class=\"bg-rose-950/20\"><td class=\"py-2 text-rose-300\">-5.9</td><td>-6</td><td>-5</td><td class=\"text-amber-300 font-bold\">-6</td><td>-5</td></tr>\n              </tbody>\n            </table>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 5: SONNING MODULI VA ISHORASI + LAB-03 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-5\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">05</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Sonning moduli va ishorasi</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-sky-400\">Math.abs(x) — Modul</h3>\n            <p class=\"text-sm text-slate-300\">Sonning son o‘qidagi <strong>0 dan uzoqligini</strong> (masofani) hisoblaydi. Masofa esa hech qachon manfiy bo‘lmaydi!</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.abs(-7); // 7\nMath.abs(7);  // 7</code></pre>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-amber-400\">Math.sign(x) — Ishora</h3>\n            <p class=\"text-sm text-slate-300\">Son manfiy bo‘lsa <code class=\"text-rose-400\">-1</code>, nol bo‘lsa <code class=\"text-slate-300\">0</code>, musbat bo‘lsa <code class=\"text-emerald-400\">1</code> qaytaradi.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.sign(-25); // -1\nMath.sign(0);   // 0\nMath.sign(25);  // 1</code></pre>\n          </div>\n        </div>\n\n        <!-- LAB-03 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-slate-800 p-6 space-y-4\">\n          <div class=\"flex items-center justify-between\">\n            <span class=\"px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-bold\">LAB-03</span>\n            <h3 class=\"text-lg font-bold text-white\">Modul va ishora laboratoriyasi</h3>\n          </div>\n          <div class=\"flex items-center justify-between\">\n            <span class=\"text-sm text-slate-300\">Sonni tanlang:</span>\n            <span id=\"lab03Val\" class=\"font-mono text-xl font-extrabold text-sky-400\">-15</span>\n          </div>\n          <input id=\"lab03Slider\" type=\"range\" min=\"-50\" max=\"50\" value=\"-15\" class=\"w-full\" aria-label=\"lab03Slider\">\n          <div class=\"grid grid-cols-2 gap-4\">\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center\">\n              <div id=\"lab03AbsLabel\" class=\"text-xs font-mono text-slate-400\">Math.abs(-15)</div>\n              <div id=\"lab03AbsVal\" class=\"text-2xl font-mono font-extrabold text-emerald-400 mt-1\">15</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800 text-center\">\n              <div id=\"lab03SignLabel\" class=\"text-xs font-mono text-slate-400\">Math.sign(-15)</div>\n              <div id=\"lab03SignVal\" class=\"text-2xl font-mono font-extrabold text-rose-400 mt-1\">-1</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 6: DARAJA VA ILDIZLAR + LAB-04 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-6\" data-lesson=\"07.1\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">06</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Daraja va ildizlar</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-sky-400\">Math.pow(x, y)</h3>\n            <p class=\"text-xs sm:text-sm text-slate-300\">Birinchi sonni ikkinchi son darajasiga ko‘taradi (3⁴ = 81). <code class=\"text-amber-300\">**</code> operatori bilan bir xil.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.pow(3, 4);  // 81\nMath.pow(2, -1); // 0.5</code></pre>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-emerald-400\">Math.sqrt(x)</h3>\n            <p class=\"text-xs sm:text-sm text-slate-300\">Kvadrat ildizni hisoblaydi. Manfiy son berilsa <code class=\"text-rose-400\">NaN</code> qaytaradi.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.sqrt(64); // 8\nMath.sqrt(-9); // NaN</code></pre>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-fuchsia-400\">Math.cbrt(x)</h3>\n            <p class=\"text-xs sm:text-sm text-slate-300\">Kub ildizni hisoblaydi. Manfiy sondan ham kub ildiz chiqadi!</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.cbrt(27); // 3\nMath.cbrt(-8); // -2</code></pre>\n          </div>\n        </div>\n\n        <!-- LAB-04 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-indigo-500/30 p-6 space-y-4\">\n          <div class=\"flex items-center justify-between\">\n            <span class=\"px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold\">LAB-04</span>\n            <h3 class=\"text-lg font-bold text-white\">Daraja va ildizlar kalkulyatori</h3>\n          </div>\n          <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-4\">\n            <label class=\"block\">\n              <span class=\"text-xs text-slate-400\">Son (x):</span>\n              <input id=\"lab04Base\" type=\"number\" value=\"9\" class=\"mt-1 w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:border-sky-400 outline-none\" aria-label=\"Son (x):\">\n            </label>\n            <label class=\"block\">\n              <span class=\"text-xs text-slate-400\">Daraja (y):</span>\n              <input id=\"lab04Exp\" type=\"number\" value=\"2\" class=\"mt-1 w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono focus:border-sky-400 outline-none\" aria-label=\"Daraja (y):\">\n            </label>\n          </div>\n          <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div id=\"lab04PowLabel\" class=\"text-xs font-mono text-sky-400\">Math.pow(9, 2)</div>\n              <div id=\"lab04PowVal\" class=\"text-xl font-mono font-extrabold text-white mt-1\">81</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div id=\"lab04SqrtLabel\" class=\"text-xs font-mono text-emerald-400\">Math.sqrt(9)</div>\n              <div id=\"lab04SqrtVal\" class=\"text-xl font-mono font-extrabold text-white mt-1\">3</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div id=\"lab04CbrtLabel\" class=\"text-xs font-mono text-fuchsia-400\">Math.cbrt(9)</div>\n              <div id=\"lab04CbrtVal\" class=\"text-xl font-mono font-extrabold text-white mt-1\">2.080084</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 7: MIN & MAX + LAB-05 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-7\" data-lesson=\"07.2\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center text-sm\">07</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Eng katta va eng kichik sonlarni aniqlash</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          <code class=\"text-emerald-400\">Math.max()</code> uzatilgan sonlar ichidan eng kattasini, <code class=\"text-rose-400\">Math.min()</code> esa eng kichigini qaytaradi. Agar hech qanday argument berilmasa: <code class=\"text-slate-200\">Math.max() → -Infinity</code>, <code class=\"text-slate-200\">Math.min() → Infinity</code> qaytaradi.\n        </p>\n\n        <!-- LAB-05 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-emerald-500/30 p-6 space-y-5\">\n          <div class=\"flex items-center justify-between\">\n            <span class=\"px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold\">LAB-05</span>\n            <h3 class=\"text-lg font-bold text-white\">Elektron baholash tizimi</h3>\n          </div>\n\n          <div class=\"grid grid-cols-2 sm:grid-cols-5 gap-3\">\n            <label class=\"bg-slate-950 p-3 rounded-2xl border border-slate-800\">\n              <span class=\"text-xs text-slate-400 block mb-1\">Ali</span>\n              <input id=\"gradeAli\" type=\"number\" min=\"0\" max=\"100\" value=\"65\" class=\"grade-input w-full bg-slate-900 px-2.5 py-1.5 rounded-lg font-mono text-white border border-slate-700\" aria-label=\"Ali\">\n            </label>\n            <label class=\"bg-slate-950 p-3 rounded-2xl border border-slate-800\">\n              <span class=\"text-xs text-slate-400 block mb-1\">Vali</span>\n              <input id=\"gradeVali\" type=\"number\" min=\"0\" max=\"100\" value=\"85\" class=\"grade-input w-full bg-slate-900 px-2.5 py-1.5 rounded-lg font-mono text-white border border-slate-700\" aria-label=\"Vali\">\n            </label>\n            <label class=\"bg-slate-950 p-3 rounded-2xl border border-slate-800\">\n              <span class=\"text-xs text-slate-400 block mb-1\">Hasan</span>\n              <input id=\"gradeHasan\" type=\"number\" min=\"0\" max=\"100\" value=\"42\" class=\"grade-input w-full bg-slate-900 px-2.5 py-1.5 rounded-lg font-mono text-white border border-slate-700\" aria-label=\"Hasan\">\n            </label>\n            <label class=\"bg-slate-950 p-3 rounded-2xl border border-slate-800\">\n              <span class=\"text-xs text-slate-400 block mb-1\">Husan</span>\n              <input id=\"gradeHusan\" type=\"number\" min=\"0\" max=\"100\" value=\"95\" class=\"grade-input w-full bg-slate-900 px-2.5 py-1.5 rounded-lg font-mono text-white border border-slate-700\" aria-label=\"Husan\">\n            </label>\n            <label class=\"bg-slate-950 p-3 rounded-2xl border border-slate-800 col-span-2 sm:col-span-1\">\n              <span class=\"text-xs text-slate-400 block mb-1\">Olim</span>\n              <input id=\"gradeOlim\" type=\"number\" min=\"0\" max=\"100\" value=\"72\" class=\"grade-input w-full bg-slate-900 px-2.5 py-1.5 rounded-lg font-mono text-white border border-slate-700\" aria-label=\"Olim\">\n            </label>\n          </div>\n\n          <div class=\"grid grid-cols-3 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-rose-950/30 border border-rose-500/30 text-center\">\n              <div class=\"text-xs text-rose-300\">Minimum</div>\n              <div id=\"lab05Min\" class=\"text-2xl font-mono font-extrabold text-rose-400 mt-1\">42</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 text-center\">\n              <div class=\"text-xs text-emerald-300\">Maksimum</div>\n              <div id=\"lab05Max\" class=\"text-2xl font-mono font-extrabold text-emerald-400 mt-1\">95</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-sky-950/30 border border-sky-500/30 text-center\">\n              <div class=\"text-xs text-sky-300\">O‘rtacha</div>\n              <div id=\"lab05Avg\" class=\"text-2xl font-mono font-extrabold text-sky-400 mt-1\">71.8</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 8: MATH.RANDOM() + LAB-06 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-8\" data-lesson=\"07.2\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center text-sm\">08</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Math.random() — tasodifiy sonlar</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          <code class=\"text-sky-400\">Math.random()</code> har chaqirilganda <code class=\"text-emerald-300\">0</code> (kiradi) va <code class=\"text-rose-300\">1</code> (kirmaydi) oralig‘ida tasodifiy kasr son qaytaradi. Butun son olish uchun uni <code class=\"text-amber-300\">Math.floor()</code> bilan birga ishlatamiz:\n        </p>\n\n        <div class=\"overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900\">\n          <table class=\"w-full text-left text-xs sm:text-sm\">\n            <thead class=\"bg-slate-950 text-slate-400 uppercase\">\n              <tr>\n                <th class=\"py-3 px-4\">Kerakli oraliq</th>\n                <th class=\"py-3 px-4\">JavaScript kodi</th>\n              </tr>\n            </thead>\n            <tbody class=\"divide-y divide-slate-800 font-mono text-slate-200\">\n              <tr><td class=\"py-2.5 px-4\">0 – 9</td><td class=\"py-2.5 px-4 text-sky-300\">Math.floor(Math.random() * 10)</td></tr>\n              <tr><td class=\"py-2.5 px-4\">1 – 10</td><td class=\"py-2.5 px-4 text-sky-300\">Math.floor(Math.random() * 10) + 1</td></tr>\n              <tr><td class=\"py-2.5 px-4\">1 – 100</td><td class=\"py-2.5 px-4 text-sky-300\">Math.floor(Math.random() * 100) + 1</td></tr>\n              <tr><td class=\"py-2.5 px-4\">20 – 50 (Umumiy formula)</td><td class=\"py-2.5 px-4 text-emerald-300\">Math.floor(Math.random() * (max - min + 1)) + min</td></tr>\n            </tbody>\n          </table>\n        </div>\n\n        <!-- LAB-06: Virtual o'yin kubigi -->\n        <div class=\"rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/30 to-slate-900 border border-fuchsia-500/30 p-6 space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 font-mono text-xs font-bold\">LAB-06</span>\n            <h3 class=\"text-lg font-bold text-white\">Virtual o‘yin kubigi</h3>\n          </div>\n\n          <div class=\"flex flex-col sm:flex-row items-center gap-6\">\n            <div class=\"flex flex-col items-center gap-3\">\n              <div id=\"diceBox\" class=\"w-28 h-28 rounded-3xl bg-gradient-to-br from-sky-500 to-fuchsia-600 p-1 shadow-xl shadow-fuchsia-500/20\">\n                <div class=\"w-full h-full rounded-[20px] bg-slate-950 flex items-center justify-center\">\n                  <svg id=\"diceSvg\" class=\"w-20 h-20\" viewBox=\"0 0 80 80\"></svg>\n                </div>\n              </div>\n              <div class=\"text-sm font-bold text-white\">Natija: <span id=\"diceResultText\" class=\"text-fuchsia-400 font-mono text-lg\">1</span></div>\n            </div>\n\n            <div class=\"flex-1 w-full space-y-4\">\n              <div class=\"flex flex-wrap items-center gap-3\">\n                <button class=\"px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:opacity-90 text-white font-bold text-sm shadow-lg transition\" data-event-click=\"rollDice(1)\">\n                  🎲 Kubikni tashlash\n                </button>\n                <button class=\"px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition\" data-event-click=\"rollDice(10)\">\n                  10 marta tashlash\n                </button>\n                <button class=\"px-4 py-2.5 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-400 text-sm border border-slate-800 transition\" data-event-click=\"resetDice()\">\n                  Qayta boshlash\n                </button>\n              </div>\n              <div class=\"text-xs text-slate-400\">Urinishlar soni: <strong id=\"diceTotalCount\" class=\"text-white font-mono\">0</strong></div>\n\n              <!-- 1..6 Counters -->\n              <div id=\"diceStatsGrid\" class=\"grid grid-cols-6 gap-2\"></div>\n            </div>\n          </div>\n          <p class=\"text-xs text-amber-300/90\">🔒 Eslatma: <code class=\"font-mono\">Math.random()</code> bank parollari yoki maxfiy xavfsizlik kalitlarini yaratish uchun mos emas.</p>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 9: TRIGONOMETRIK METODLAR + LAB-07 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-9\" data-lesson=\"07.3\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400 font-bold flex items-center justify-center text-sm\">09</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Trigonometrik metodlar</h2>\n        </div>\n\n        <div class=\"p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sm text-sky-200\">\n          📐 <strong>Muhim:</strong> JavaScript burchaklarni gradusda emas, <strong>radianda</strong> qabul qiladi! Gradusni radianga aylantirish formulasi:\n          <code class=\"block mt-2 bg-slate-950 px-3 py-2 rounded-xl font-mono text-emerald-300\">let radian = gradus * Math.PI / 180;</code>\n        </div>\n\n        <!-- LAB-07: Trigonometrik aylana -->\n        <div class=\"rounded-3xl bg-slate-900 border border-sky-500/30 p-6 space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono text-xs font-bold\">LAB-07</span>\n            <h3 class=\"text-lg font-bold text-white\">Trigonometrik aylana</h3>\n          </div>\n\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-6 items-center\">\n            <div class=\"space-y-4\">\n              <div class=\"flex justify-between items-center\">\n                <span class=\"text-sm text-slate-300\">Burchak:</span>\n                <span id=\"lab07DegText\" class=\"font-mono text-xl font-extrabold text-sky-400\">30°</span>\n              </div>\n              <input id=\"lab07Slider\" type=\"range\" min=\"0\" max=\"360\" value=\"30\" class=\"w-full\" aria-label=\"lab07Slider\">\n\n              <div class=\"flex flex-wrap gap-1.5\">\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(0)\">0°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(30)\">30°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(45)\">45°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(60)\">60°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(90)\">90°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(180)\">180°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(270)\">270°</button>\n                <button class=\"px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs transition\" data-event-click=\"setLab07(360)\">360°</button>\n              </div>\n\n              <div class=\"grid grid-cols-3 gap-2.5\">\n                <div class=\"p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center\">\n                  <div class=\"text-xs font-mono text-emerald-400\">sin()</div>\n                  <div id=\"lab07Sin\" class=\"text-base sm:text-lg font-mono font-bold text-white mt-1\">0.5000</div>\n                </div>\n                <div class=\"p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center\">\n                  <div class=\"text-xs font-mono text-sky-400\">cos()</div>\n                  <div id=\"lab07Cos\" class=\"text-base sm:text-lg font-mono font-bold text-white mt-1\">0.8660</div>\n                </div>\n                <div class=\"p-3 rounded-2xl bg-slate-950 border border-slate-800 text-center\">\n                  <div class=\"text-xs font-mono text-amber-400\">tan()</div>\n                  <div id=\"lab07Tan\" class=\"text-base sm:text-lg font-mono font-bold text-white mt-1\">0.5774</div>\n                </div>\n              </div>\n            </div>\n\n            <!-- Interactive SVG Unit Circle -->\n            <div class=\"flex justify-center bg-slate-950 rounded-2xl border border-slate-800 p-4\">\n              <svg class=\"w-60 h-60\" viewBox=\"0 0 240 240\">\n                <line x1=\"15\" y1=\"120\" x2=\"225\" y2=\"120\" stroke=\"#334155\" stroke-width=\"1.5\"></line>\n                <line x1=\"120\" y1=\"15\" x2=\"120\" y2=\"225\" stroke=\"#334155\" stroke-width=\"1.5\"></line>\n                <circle cx=\"120\" cy=\"120\" r=\"85\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\"></circle>\n                <!-- Cos projection -->\n                <line id=\"trigCosLine\" x1=\"120\" y1=\"120\" x2=\"193.6\" y2=\"120\" stroke=\"#38bdf8\" stroke-width=\"3\"></line>\n                <!-- Sin projection -->\n                <line id=\"trigSinLine\" x1=\"193.6\" y1=\"120\" x2=\"193.6\" y2=\"77.5\" stroke=\"#10b981\" stroke-width=\"3\"></line>\n                <!-- Radius vector -->\n                <line id=\"trigHypLine\" x1=\"120\" y1=\"120\" x2=\"193.6\" y2=\"77.5\" stroke=\"#f472b6\" stroke-width=\"2.5\"></line>\n                <circle id=\"trigDot\" cx=\"193.6\" cy=\"77.5\" r=\"6\" fill=\"#f472b6\"></circle>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 10: TESKARI TRIGONOMETRIK METODLAR + LAB-08 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-10\" data-lesson=\"07.3\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400 font-bold flex items-center justify-center text-sm\">10</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Teskari trigonometrik metodlar</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          Agar <code class=\"text-sky-300\">sin</code> va <code class=\"text-sky-300\">cos</code> burchak orqali qiymat topsa, teskari metodlar (<code class=\"text-fuchsia-300\">asin</code>, <code class=\"text-fuchsia-300\">acos</code>, <code class=\"text-fuchsia-300\">atan</code>, <code class=\"text-fuchsia-300\">atan2</code>) qiymat orqali burchakni (radianda) qaytaradi. Gradusga o‘tkazish uchun <code class=\"text-emerald-300\">* 180 / Math.PI</code> ga ko‘paytiramiz.\n        </p>\n\n        <!-- LAB-08: O'yin qahramonini nishonga yo'naltirish -->\n        <div class=\"rounded-3xl bg-slate-900 border border-fuchsia-500/30 p-6 space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 font-mono text-xs font-bold\">LAB-08</span>\n            <h3 class=\"text-lg font-bold text-white\">O‘yin qahramonini nishonga yo‘naltirish</h3>\n          </div>\n\n          <div class=\"grid grid-cols-1 md:grid-cols-2 gap-6 items-center\">\n            <div class=\"space-y-4\">\n              <div class=\"grid grid-cols-2 gap-3\">\n                <label class=\"block\">\n                  <span class=\"text-xs text-slate-400\">Nishon X koordinatasi:</span>\n                  <input id=\"lab08X\" type=\"number\" min=\"-10\" max=\"10\" value=\"3\" class=\"mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"Nishon X koordinatasi:\">\n                </label>\n                <label class=\"block\">\n                  <span class=\"text-xs text-slate-400\">Nishon Y koordinatasi:</span>\n                  <input id=\"lab08Y\" type=\"number\" min=\"-10\" max=\"10\" value=\"4\" class=\"mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"Nishon Y koordinatasi:\">\n                </label>\n              </div>\n              <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n                <div class=\"text-xs text-slate-400\">Yo‘nalish burchagi:</div>\n                <div id=\"lab08Angle\" class=\"text-2xl font-mono font-extrabold text-fuchsia-400 mt-1\">53.13°</div>\n                <div id=\"lab08Formula\" class=\"text-xs font-mono text-slate-400 mt-2\">Math.atan2(4, 3) * 180 / Math.PI</div>\n              </div>\n            </div>\n\n            <!-- Interactive Target SVG -->\n            <div class=\"flex justify-center bg-slate-950 rounded-2xl border border-slate-800 p-4\">\n              <svg class=\"w-56 h-56\" viewBox=\"0 0 220 220\">\n                <line x1=\"10\" y1=\"110\" x2=\"210\" y2=\"110\" stroke=\"#334155\"></line>\n                <line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"210\" stroke=\"#334155\"></line>\n                <line id=\"aimLine\" x1=\"110\" y1=\"110\" x2=\"137\" y2=\"74\" stroke=\"#e879f9\" stroke-width=\"2.5\" stroke-dasharray=\"4 3\"></line>\n                <!-- Hero at origin -->\n                <circle cx=\"110\" cy=\"110\" r=\"10\" fill=\"#0ea5e9\"></circle>\n                <text x=\"110\" y=\"114\" text-anchor=\"middle\" font-size=\"11\">🚀</text>\n                <!-- Target -->\n                <circle id=\"aimTarget\" cx=\"137\" cy=\"74\" r=\"9\" fill=\"#f43f5e\" fill-opacity=\"0.3\" stroke=\"#f43f5e\" stroke-width=\"2\"></circle>\n                <circle id=\"aimTargetCore\" cx=\"137\" cy=\"74\" r=\"3\" fill=\"#f43f5e\"></circle>\n              </svg>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 11: LOGARIFMIK METODLAR + LAB-09 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-11\" data-lesson=\"07.3\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400 font-bold flex items-center justify-center text-sm\">11</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Logarifmik metodlar</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          Logarifm — darajaga ko‘tarishning teskari amali: <code class=\"text-sky-300\">2³ = 8</code> bo‘lsa, <code class=\"text-emerald-300\">Math.log2(8) = 3</code> (ya’ni 8 ni hosil qilish uchun 2 ni nechanchi darajaga ko‘tarish kerak?).\n        </p>\n\n        <!-- LAB-09 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-sky-500/30 p-6 space-y-4\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono text-xs font-bold\">LAB-09</span>\n            <h3 class=\"text-lg font-bold text-white\">Logarifm laboratoriyasi</h3>\n          </div>\n\n          <div class=\"flex flex-wrap items-center gap-2\">\n            <input id=\"lab09Input\" type=\"number\" value=\"100\" class=\"w-32 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"lab09Input\">\n            <div class=\"flex flex-wrap gap-1.5\">\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(0)\">0</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(1)\">1</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(2)\">2</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(8)\">8</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(10)\">10</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(100)\">100</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 font-mono text-xs\" data-event-click=\"setLab09(1024)\">1024</button>\n              <button class=\"px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white font-mono text-xs\" data-event-click=\"setLab09(-1)\">-1</button>\n            </div>\n          </div>\n\n          <div class=\"grid grid-cols-2 sm:grid-cols-4 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs font-mono text-sky-400\">Math.log()</div>\n              <div id=\"lab09Log\" class=\"text-lg font-mono font-bold text-white mt-1\">4.60517</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs font-mono text-emerald-400\">Math.log2()</div>\n              <div id=\"lab09Log2\" class=\"text-lg font-mono font-bold text-white mt-1\">6.643856</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs font-mono text-amber-400\">Math.log10()</div>\n              <div id=\"lab09Log10\" class=\"text-lg font-mono font-bold text-white mt-1\">2</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs font-mono text-fuchsia-400\">Math.log1p()</div>\n              <div id=\"lab09Log1p\" class=\"text-lg font-mono font-bold text-white mt-1\">4.615121</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 12: EKSPONENSIAL METODLAR -->\n      <!-- ========================================================= -->\n      <section id=\"sec-12\" data-lesson=\"07.3\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400 font-bold flex items-center justify-center text-sm\">12</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Eksponensial metodlar</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-sky-400\">Math.exp(x)</h3>\n            <p class=\"text-sm text-slate-300\">Eyler sonini (<code class=\"text-sky-300\">e ≈ 2.71828</code>) berilgan <code class=\"text-amber-300\">x</code> darajaga ko‘taradi (<code class=\"text-white\">eˣ</code>).</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.exp(0); // 1\nMath.exp(1); // 2.718282\nMath.exp(2); // 7.389056</code></pre>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-emerald-400\">Math.expm1(x)</h3>\n            <p class=\"text-sm text-slate-300\"><code class=\"text-white\">eˣ - 1</code> qiymatini juda kichik sonlarda ham o‘ta aniq hisoblaydi.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.expm1(0); // 0\nMath.expm1(1); // 1.718282</code></pre>\n          </div>\n        </div>\n\n        <!-- Exponential curve SVG -->\n        <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800\">\n          <div class=\"text-xs text-slate-400 mb-2\">Eksponensial o‘sish grafigi: y = eˣ (-3 dan 3 gacha)</div>\n          <svg class=\"w-full h-44\" viewBox=\"0 0 420 150\">\n            <line x1=\"30\" y1=\"125\" x2=\"395\" y2=\"125\" stroke=\"#475569\" stroke-width=\"1.5\"></line>\n            <line x1=\"210\" y1=\"15\" x2=\"210\" y2=\"135\" stroke=\"#475569\" stroke-width=\"1.5\"></line>\n            <path d=\"M 30 124 Q 160 123, 210 119 T 310 85 T 375 18\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"></path>\n            <circle cx=\"210\" cy=\"119\" r=\"4\" fill=\"#fbbf24\"></circle>\n            <text x=\"218\" y=\"114\" fill=\"#fde047\" font-family=\"JetBrains Mono\" font-size=\"10\">(0, 1)</text>\n            <circle cx=\"270\" cy=\"108\" r=\"4\" fill=\"#34d399\"></circle>\n            <text x=\"278\" y=\"106\" fill=\"#6ee7b7\" font-family=\"JetBrains Mono\" font-size=\"10\">(1, 2.72)</text>\n            <text x=\"35\" y=\"140\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"10\">-3</text>\n            <text x=\"206\" y=\"140\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"10\">0</text>\n            <text x=\"370\" y=\"140\" fill=\"#94a3b8\" font-family=\"JetBrains Mono\" font-size=\"10\">+3</text>\n          </svg>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 13: GIPERBOLIK METODLAR + LAB-10 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-13\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold flex items-center justify-center text-sm\">13</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Giperbolik metodlar</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          Bu bo‘lim yuqori matematika, fizika va <strong>sun’iy intellekt (neyron tarmoqlar)</strong> ga qiziquvchilar uchun. Masalan, <code class=\"text-sky-300\">Math.tanh()</code> har qanday katta yoki kichik sonni <code class=\"text-emerald-300\">-1</code> va <code class=\"text-emerald-300\">1</code> oralig‘iga siqib beradi.\n        </p>\n\n        <!-- LAB-10 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-amber-500/30 p-6 space-y-4\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-mono text-xs font-bold\">LAB-10</span>\n            <h3 class=\"text-lg font-bold text-white\">Giperbolik funksiyalar grafiklari</h3>\n          </div>\n\n          <div class=\"flex flex-wrap items-center gap-2\">\n            <button data-hyp-btn=\"sinh\" class=\"hyp-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-mono text-xs font-bold\" data-event-click=\"setLab10Func('sinh')\">sinh</button>\n            <button data-hyp-btn=\"cosh\" class=\"hyp-btn px-3 py-1.5 rounded-xl bg-slate-800 text-slate-300 font-mono text-xs font-bold\" data-event-click=\"setLab10Func('cosh')\">cosh</button>\n            <button data-hyp-btn=\"tanh\" class=\"hyp-btn px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-mono text-xs font-bold\" data-event-click=\"setLab10Func('tanh')\">tanh</button>\n            <div class=\"ml-auto font-mono text-sm text-slate-300\">x = <span id=\"lab10XVal\" class=\"text-amber-300 font-bold\">1.0</span></div>\n          </div>\n\n          <input id=\"lab10Slider\" type=\"range\" min=\"-3\" max=\"3\" step=\"0.1\" value=\"1\" class=\"w-full\" aria-label=\"lab10Slider\">\n\n          <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-between\">\n            <span id=\"lab10CodeLabel\" class=\"font-mono text-sm text-sky-300\">Math.tanh(1.0)</span>\n            <span id=\"lab10ResultVal\" class=\"font-mono text-2xl font-extrabold text-amber-400\">0.761594</span>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 14: KOMPYUTER XOTIRASI VA SON ANIQLIGI + LAB-11 & LAB-12 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-14\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold flex items-center justify-center text-sm\">14</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Kompyuter xotirasi va son aniqligi metodlari</h2>\n        </div>\n\n        <!-- LAB-11: Math.clz32() -->\n        <div class=\"rounded-3xl bg-slate-900 border border-sky-500/30 p-6 space-y-4\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono text-xs font-bold\">LAB-11</span>\n            <h3 class=\"text-lg font-bold text-white\">Ikkilik sonlar laboratoriyasi — Math.clz32()</h3>\n          </div>\n          <p class=\"text-xs sm:text-sm text-slate-300\">\n            <code class=\"text-sky-400\">Math.clz32(x)</code> 32 bitli ikkilik sonning boshidagi ketma-ket nol bitlarini sanaydi. Ko‘k rang — birinchi <code class=\"text-emerald-400\">1</code> bitigacha bo‘lgan nollar.\n          </p>\n\n          <div class=\"flex flex-wrap items-center gap-4\">\n            <label class=\"flex items-center gap-2 text-sm text-slate-300\">\n              <span>O‘nlik son:</span>\n              <input id=\"lab11Input\" type=\"number\" min=\"0\" max=\"4294967295\" value=\"5\" class=\"w-32 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"O‘nlik son:\">\n            </label>\n            <div class=\"px-4 py-2 rounded-xl bg-sky-950/60 border border-sky-500/30 font-mono text-sm\">\n              <span id=\"lab11Label\" class=\"text-sky-300\">Math.clz32(5) = </span>\n              <strong id=\"lab11Count\" class=\"text-white text-lg\">29</strong>\n            </div>\n          </div>\n\n          <div id=\"lab11BitsGrid\" class=\"grid grid-cols-8 sm:grid-cols-16 gap-1 font-mono text-xs\"></div>\n        </div>\n\n        <!-- LAB-12: Math.fround() & Math.f16round() -->\n        <div class=\"rounded-3xl bg-slate-900 border border-fuchsia-500/30 p-6 space-y-4\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <span class=\"px-3 py-1 rounded-full bg-fuchsia-500/20 text-fuchsia-300 font-mono text-xs font-bold\">LAB-12</span>\n            <h3 class=\"text-lg font-bold text-white\">Sonlarning saqlanish aniqligi (64-bit / 32-bit / 16-bit)</h3>\n          </div>\n          <input id=\"lab12Input\" type=\"number\" step=\"0.01\" value=\"0.1\" class=\"w-44 px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"lab12Input\">\n          <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-3\">\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs text-slate-400\">Number — 64 bit</div>\n              <div id=\"lab12Bit64\" class=\"text-sm font-mono font-bold text-emerald-400 mt-1 break-all\">0.1</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs text-slate-400\">Math.fround() — 32 bit</div>\n              <div id=\"lab12Bit32\" class=\"text-sm font-mono font-bold text-sky-400 mt-1 break-all\">0.10000000149011612</div>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-xs text-slate-400\">Math.f16round() — 16 bit</div>\n              <div id=\"lab12Bit16\" class=\"text-sm font-mono font-bold text-fuchsia-400 mt-1 break-all\">0.0999755859375</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 15: QO'SHIMCHA STANDART METODLAR + LAB-13 -->\n      <!-- ========================================================= -->\n      <section id=\"sec-15\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-bold flex items-center justify-center text-sm\">15</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Qo‘shimcha standart metodlar</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-2 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-emerald-400\">Math.hypot(a, b)</h3>\n            <p class=\"text-sm text-slate-300\">Pifagor teoremasi (<code class=\"text-white\">c = √(a² + b²)</code>) bo‘yicha to‘g‘ri burchakli uchburchak gipotenuzasini topadi.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.hypot(3, 4);  // 5\nMath.hypot(5, 12); // 13</code></pre>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <h3 class=\"font-mono font-bold text-sky-400\">Math.imul(a, b)</h3>\n            <p class=\"text-sm text-slate-300\">Ikki sonni 32 bitli butun son arifmetikasi asosida tezkor ko‘paytiradi.</p>\n            <pre class=\"bg-slate-950 p-3 rounded-xl text-xs text-slate-300\"><code>Math.imul(5, 6);  // 30\nMath.imul(-5, 6); // -30</code></pre>\n          </div>\n        </div>\n\n        <!-- LAB-13 -->\n        <div class=\"rounded-3xl bg-slate-900 border border-emerald-500/30 p-6 space-y-4\">\n          <div class=\"flex items-center justify-between\">\n            <span class=\"px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs font-bold\">LAB-13</span>\n            <h3 class=\"text-lg font-bold text-white\">Masofani hisoblash (Pifagor laboratoriyasi)</h3>\n          </div>\n          <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-4 items-center\">\n            <label class=\"block\">\n              <span class=\"text-xs text-slate-400\">Birinchi katet (a, m):</span>\n              <input id=\"lab13A\" type=\"number\" min=\"0\" value=\"4\" class=\"mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"Birinchi katet (a, m):\">\n            </label>\n            <label class=\"block\">\n              <span class=\"text-xs text-slate-400\">Ikkinchi katet (b, m):</span>\n              <input id=\"lab13B\" type=\"number\" min=\"0\" value=\"3\" class=\"mt-1 w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 font-mono text-white\" aria-label=\"Ikkinchi katet (b, m):\">\n            </label>\n            <div class=\"p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/30 text-center\">\n              <div id=\"lab13Label\" class=\"text-xs font-mono text-emerald-300\">Math.hypot(4, 3)</div>\n              <div id=\"lab13Res\" class=\"text-2xl font-mono font-extrabold text-white mt-1\">5.0000 m</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 16: UNIVERSAL MATH LABORATORIYASI (36 METOD) -->\n      <!-- ========================================================= -->\n      <section id=\"sec-16\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">16</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Universal Math laboratoriyasi (Barcha 36 metod)</h2>\n        </div>\n\n        <div class=\"rounded-3xl bg-gradient-to-br from-slate-900 via-sky-950/25 to-slate-900 border border-sky-500/40 p-6 space-y-5 shadow-2xl\">\n          <div class=\"flex items-center justify-between\">\n            <span class=\"px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 font-mono text-xs font-bold\">LAB-14 • MATH RESEARCH LAB</span>\n            <span class=\"text-xs text-slate-400\">36 ta metodning istalganini sinab ko‘ring</span>\n          </div>\n\n          <div class=\"grid grid-cols-1 md:grid-cols-3 gap-4\">\n            <label class=\"block\">\n              <span class=\"text-xs text-slate-400\">Metodni tanlang:</span>\n              <select id=\"universalMethodSelect\" class=\"mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-sm text-sky-300 outline-none\" aria-label=\"Metodni tanlang:\"></select>\n            </label>\n            <label id=\"univArg1Wrap\" class=\"block\">\n              <span class=\"text-xs text-slate-400\">Birinchi argument:</span>\n              <input id=\"univArg1\" type=\"number\" step=\"any\" value=\"5\" class=\"mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-sm text-white outline-none\" aria-label=\"Birinchi argument:\">\n            </label>\n            <label id=\"univArg2Wrap\" class=\"block\">\n              <span class=\"text-xs text-slate-400\">Ikkinchi argument:</span>\n              <input id=\"univArg2\" type=\"number\" step=\"any\" value=\"2\" class=\"mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono text-sm text-white outline-none\" aria-label=\"Ikkinchi argument:\">\n            </label>\n          </div>\n\n          <p id=\"univMethodDesc\" class=\"text-xs sm:text-sm text-slate-300 bg-slate-950/70 p-3 rounded-xl border border-slate-800\"></p>\n\n          <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-4\">\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-slate-800\">\n              <div class=\"text-[11px] uppercase tracking-wider text-slate-400 mb-1\">JavaScript kodi</div>\n              <code id=\"univCodeOutput\" class=\"font-mono text-sm text-emerald-400 font-bold\">Math.pow(5, 2);</code>\n            </div>\n            <div class=\"p-4 rounded-2xl bg-slate-950 border border-sky-500/30\">\n              <div class=\"text-[11px] uppercase tracking-wider text-sky-400 mb-1\">Natija</div>\n              <div id=\"univResultOutput\" class=\"font-mono text-xl text-white font-extrabold\">25</div>\n            </div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 17: OLDINGI MAVZULAR BILAN BOG'LANGAN AMALIY DASTURLAR -->\n      <!-- ========================================================= -->\n      <section id=\"sec-17\" data-lesson=\"07.2\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center text-sm\">17</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Oldingi mavzular bilan bog‘langan amaliy dasturlar</h2>\n        </div>\n\n        <p class=\"text-slate-300 text-sm sm:text-base\">\n          Bu mashqlarni bajarishda hali o‘tilmagan sikllar, murakkab funksiyalar va massiv metodlarini bilish talab qilinmaydi — faqat o‘rgangan bilimlarimiz ishlatiladi:\n        </p>\n\n        <div class=\"grid grid-cols-1 md:grid-cols-2 gap-5\">\n          <!-- Practice 1 -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3\">\n            <div class=\"flex items-center justify-between\">\n              <h3 class=\"font-bold text-white\">Amaliyot 1. Geometrik kalkulyator</h3>\n              <button class=\"px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold\" data-event-click=\"runPractice1()\">▶ Sinab ko‘rish</button>\n            </div>\n            <pre class=\"bg-slate-950 p-3.5 rounded-xl text-xs text-slate-300 overflow-x-auto\"><code>let radius = Number(prompt(\"Radiusni kiriting:\"));\nconst PI = Math.PI;\n\nlet yuza = PI * radius ** 2;\nlet uzunlik = 2 * PI * radius;\n\nconsole.log(\"Doira yuzi: \" + yuza.toFixed(2));\nconsole.log(\"Aylana uzunligi: \" + uzunlik.toFixed(2));</code></pre>\n            <div id=\"prac1Out\" class=\"hidden p-3 rounded-xl bg-slate-950 border border-sky-500/30 font-mono text-xs text-emerald-300\"></div>\n          </div>\n\n          <!-- Practice 2 -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3\">\n            <div class=\"flex items-center justify-between\">\n              <h3 class=\"font-bold text-white\">Amaliyot 2. Aqlli do‘kon</h3>\n              <button class=\"px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold\" data-event-click=\"runPractice2()\">▶ Sinab ko‘rish</button>\n            </div>\n            <pre class=\"bg-slate-950 p-3.5 rounded-xl text-xs text-slate-300 overflow-x-auto\"><code>let pul = Number(prompt(\"Pulingiz qancha?\"));\nlet narx = Number(prompt(\"Mahsulot narxi?\"));\n\nlet soni = Math.floor(pul / narx);\nlet qoldiq = pul - soni * narx;\n\nconsole.log(\"Mahsulot soni: \" + soni);\nconsole.log(\"Qolgan pul: \" + qoldiq);</code></pre>\n            <div id=\"prac2Out\" class=\"hidden p-3 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-xs text-emerald-300\"></div>\n          </div>\n\n          <!-- Practice 3 -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3\">\n            <div class=\"flex items-center justify-between\">\n              <h3 class=\"font-bold text-white\">Amaliyot 3. Tasodifiy misollar generatori</h3>\n              <button class=\"px-3 py-1 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-white text-xs font-bold\" data-event-click=\"runPractice3()\">▶ Sinab ko‘rish</button>\n            </div>\n            <pre class=\"bg-slate-950 p-3.5 rounded-xl text-xs text-slate-300 overflow-x-auto\"><code>let a = Math.floor(Math.random() * 10) + 1;\nlet b = Math.floor(Math.random() * 10) + 1;\n\nlet javob = Number(prompt(a + \" × \" + b + \" = ?\"));\n\nconsole.log(\"Sizning javobingiz: \" + javob);\nconsole.log(\"To'g'ri javob: \" + a * b);</code></pre>\n            <div id=\"prac3Out\" class=\"hidden p-3 rounded-xl bg-slate-950 border border-fuchsia-500/30 font-mono text-xs text-fuchsia-300\"></div>\n          </div>\n\n          <!-- Practice 4 -->\n          <div class=\"rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3\">\n            <div class=\"flex items-center justify-between\">\n              <h3 class=\"font-bold text-white\">Amaliyot 4. O‘quvchilar natijalari</h3>\n              <button class=\"px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold\" data-event-click=\"runPractice4()\">▶ Sinab ko‘rish</button>\n            </div>\n            <pre class=\"bg-slate-950 p-3.5 rounded-xl text-xs text-slate-300 overflow-x-auto\"><code>let a = Number(prompt(\"Birinchi ball\"));\nlet b = Number(prompt(\"Ikkinchi ball\"));\nlet c = Number(prompt(\"Uchinchi ball\"));\n\nlet max = Math.max(a, b, c);\nlet min = Math.min(a, b, c);\nlet ortacha = Math.round((a + b + c) / 3);</code></pre>\n            <div id=\"prac4Out\" class=\"hidden p-3 rounded-xl bg-slate-950 border border-amber-500/30 font-mono text-xs text-amber-300\"></div>\n          </div>\n        </div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 18: XATOLARNI TOPISH VA TUZATISH (8 TA XATO) -->\n      <!-- ========================================================= -->\n      <section id=\"sec-18\" data-lesson=\"07.2\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-bold flex items-center justify-center text-sm\">18</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Xatolarni topish va tuzatish (8 ta mashq)</h2>\n        </div>\n\n        <div id=\"bugsGrid\" class=\"grid grid-cols-1 md:grid-cols-2 gap-4\"></div>\n      </section>\n\n      <!-- ========================================================= -->\n      <!-- SECTION 19: MUSTAQIL AMALIY TOPSHIRIQLAR (16 TA TOPSHIRIQ) -->\n      <!-- ========================================================= -->\n      \n\n      <!-- ========================================================= -->\n      <!-- SECTION 20: YAKUNIY NAZORAT TESTI (20 TA SAVOL) -->\n      <!-- ========================================================= -->\n      \n\n      <!-- ========================================================= -->\n      <!-- SECTION 21: MUSTAQIL IJODIY LOYIHALAR (4 TA) -->\n      <!-- ========================================================= -->\n      \n\n      <!-- ========================================================= -->\n      <!-- SECTION 22: O'ZLASHTIRISH CHEKLISTI -->\n      <!-- ========================================================= -->\n      \n\n      <!-- ========================================================= -->\n      <!-- SECTION 23: FOYDALANILGAN MANBALAR & DARSLIK PASPORTI -->\n      <!-- ========================================================= -->\n      \n    ",
+  "practice": "<section id=\"sec-19\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 font-bold flex items-center justify-center text-sm\">19</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Mustaqil amaliy topshiriqlar (16 ta)</h2>\n        </div>\n\n        <div class=\"rounded-3xl bg-slate-900 border border-indigo-500/30 p-6 space-y-5\">\n          <div class=\"flex flex-wrap items-center justify-between gap-2\">\n            <div class=\"flex items-center gap-2\">\n              <span id=\"taskCounterBadge\" class=\"px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-mono text-xs font-bold\">Topshiriq 1/16</span>\n              <span id=\"taskDiffBadge\" class=\"px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold\">Oson</span>\n            </div>\n            <div class=\"flex gap-1.5\">\n              <button class=\"px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white\" data-event-click=\"prevTask()\">← Oldingi</button>\n              <button class=\"px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white\" data-event-click=\"nextTask()\">Keyingi →</button>\n            </div>\n          </div>\n\n          <p id=\"taskPromptText\" class=\"text-base sm:text-lg font-bold text-white\">-85 sonining modulini toping.</p>\n\n          <div class=\"space-y-3\">\n            <input id=\"taskUserAnswer\" type=\"text\" placeholder=\"JavaScript kodingiz yoki javobingizni yozing...\" class=\"w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 font-mono text-sm text-white focus:border-indigo-400 outline-none\" aria-label=\"taskUserAnswer\">\n            <div class=\"flex flex-wrap gap-3\">\n              <button class=\"px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs sm:text-sm transition\" data-event-click=\"checkTaskAnswer()\">\n                ✓ Javobni tekshirish\n              </button>\n              <button class=\"px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700 transition\" data-event-click=\"toggleTaskSolution()\">\n                💡 Namunaviy yechim\n              </button>\n            </div>\n          </div>\n\n          <div id=\"taskFeedbackBox\" class=\"hidden p-3.5 rounded-xl text-sm font-medium\"></div>\n          <pre id=\"taskSolutionBox\" class=\"hidden p-4 rounded-xl bg-slate-950 border border-emerald-500/30 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto\"></pre>\n        </div>\n      </section>\n<section id=\"sec-21\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-400 font-bold flex items-center justify-center text-sm\">21</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Mustaqil ijodiy loyihalar</h2>\n        </div>\n\n        <div class=\"grid grid-cols-1 sm:grid-cols-2 gap-4\">\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <span class=\"font-mono text-xs text-sky-400 font-bold\">LOYIHA 01</span>\n            <h3 class=\"font-bold text-white text-base\">Smart Calculator</h3>\n            <p class=\"text-xs sm:text-sm text-slate-400\">Ikki sonni qabul qiladigan, daraja (<code class=\"text-sky-300\">pow</code>), ildiz (<code class=\"text-sky-300\">sqrt</code>), modul (<code class=\"text-sky-300\">abs</code>) va yaxlitlash amallarini bajaradigan kalkulyator yarat.</p>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <span class=\"font-mono text-xs text-emerald-400 font-bold\">LOYIHA 02</span>\n            <h3 class=\"font-bold text-white text-base\">Smart Geometry</h3>\n            <p class=\"text-xs sm:text-sm text-slate-400\">Doira yuzasi, aylana uzunligi, kub hajmi (<code class=\"text-emerald-300\">Math.pow(a, 3)</code>) va kvadrat tomonini (<code class=\"text-emerald-300\">Math.sqrt(S)</code>) hisoblovchi dastur yarat.</p>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <span class=\"font-mono text-xs text-fuchsia-400 font-bold\">LOYIHA 03</span>\n            <h3 class=\"font-bold text-white text-base\">Random Game</h3>\n            <p class=\"text-xs sm:text-sm text-slate-400\">Ikkita virtual kubik natijasini yaratib, ularning yig‘indisi va eng katta qiymatini (<code class=\"text-fuchsia-300\">Math.max</code>) konsolga chiqar.</p>\n          </div>\n          <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-2\">\n            <span class=\"font-mono text-xs text-amber-400 font-bold\">LOYIHA 04</span>\n            <h3 class=\"font-bold text-white text-base\">Smart Grade</h3>\n            <p class=\"text-xs sm:text-sm text-slate-400\">Beshta o‘quvchining ballarini qabul qiluvchi, eng yuqori, eng past va o‘rtacha ballni hisoblovchi dastur yarat.</p>\n          </div>\n        </div>\n      </section>",
+  "notes": "<section id=\"sec-22\" data-lesson=\"07.4\" class=\"lesson-section space-y-6\">\n        <div class=\"flex items-center justify-between\">\n          <div class=\"flex items-center gap-3\">\n            <span class=\"w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold flex items-center justify-center text-sm\">22</span>\n            <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">O‘zlashtirish cheklisti</h2>\n          </div>\n          <span id=\"checklistPercent\" class=\"font-mono text-lg font-extrabold text-emerald-400\">0%</span>\n        </div>\n\n        <div class=\"w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800\">\n          <div id=\"checklistBar\" class=\"h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-300\" style=\"width: 0%\"></div>\n        </div>\n\n        <div id=\"checklistContainer\" class=\"grid grid-cols-1 md:grid-cols-2 gap-2.5\"></div>\n      </section>\n<section id=\"sec-23\" data-lesson=\"07.4\" class=\"lesson-section space-y-6 pb-12\">\n        <div class=\"flex items-center gap-3\">\n          <span class=\"w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-bold flex items-center justify-center text-sm\">23</span>\n          <h2 class=\"text-xl sm:text-2xl font-extrabold text-white\">Foydalanilgan manbalar</h2>\n        </div>\n\n        <div class=\"p-5 rounded-2xl bg-slate-900 border border-slate-800 text-sm text-slate-300 space-y-1\">\n          <div>• W3Schools — JavaScript Math Reference</div>\n          <div>• W3Schools — JavaScript Math Object</div>\n          <div>• W3Schools — JavaScript Random</div>\n          <div>• MDN Web Docs — Math Object</div>\n        </div>\n\n        <!-- DARS-PRO Passport Metrics -->\n        \n      </section>",
+  "tasks": [
+    {
+      "diff": "Oson",
+      "prompt": "-85 sonining modulini toping.",
+      "expected": "85",
+      "sol": "console.log(Math.abs(-85)); // 85"
+    },
+    {
+      "diff": "Oson",
+      "prompt": "144 sonining kvadrat ildizini hisoblang.",
+      "expected": "12",
+      "sol": "console.log(Math.sqrt(144)); // 12"
+    },
+    {
+      "diff": "Oson",
+      "prompt": "2 ning 10-darajasini Math.pow() yordamida toping.",
+      "expected": "1024",
+      "sol": "console.log(Math.pow(2, 10)); // 1024"
+    },
+    {
+      "diff": "Oson",
+      "prompt": "7.1 sonini yuqoridagi butun songa (ceil) yaxlitlang.",
+      "expected": "8",
+      "sol": "console.log(Math.ceil(7.1)); // 8"
+    },
+    {
+      "diff": "O‘rta",
+      "prompt": "18, 45, 9, 63, 27 sonlari orasidan eng kichigini toping.",
+      "expected": "9",
+      "sol": "console.log(Math.min(18, 45, 9, 63, 27)); // 9"
+    },
+    {
+      "diff": "O‘rta",
+      "prompt": "-9.8 sonini Math.trunc() bilan yaxlitlang.",
+      "expected": "-9",
+      "sol": "console.log(Math.trunc(-9.8)); // -9"
+    },
+    {
+      "diff": "O‘rta",
+      "prompt": "64 sonining kub ildizini hisoblang.",
+      "expected": "4",
+      "sol": "console.log(Math.cbrt(64)); // 4"
+    },
+    {
+      "diff": "O‘rta",
+      "prompt": "230 nafar yo‘lovchi uchun 45 o‘rinli nechta avtobus kerak?",
+      "expected": "6",
+      "sol": "console.log(Math.ceil(230 / 45)); // 6"
+    },
+    {
+      "diff": "Qiyin",
+      "prompt": "1 dan 50 gacha tasodifiy butun son yaratuvchi kod yozing.",
+      "expected": "Math.floor(Math.random() * 50) + 1",
+      "sol": "let son = Math.floor(Math.random() * 50) + 1;"
+    },
+    {
+      "diff": "Qiyin",
+      "prompt": "Katetlari 6 va 8 bo‘lgan to‘g‘ri burchakli uchburchak gipotenuzasini toping.",
+      "expected": "10",
+      "sol": "console.log(Math.hypot(6, 8)); // 10"
+    },
+    {
+      "diff": "Qiyin",
+      "prompt": "Radiusi 10 ga teng doira yuzasini 2 kasr xonasi aniqlikda toping.",
+      "expected": "314.16",
+      "sol": "console.log((Math.PI * 10 ** 2).toFixed(2)); // \"314.16\""
+    },
+    {
+      "diff": "Qiyin",
+      "prompt": "60 gradusning kosinusini (cos) hisoblang.",
+      "expected": "0.5",
+      "sol": "console.log(Math.cos(60 * Math.PI / 180)); // 0.5"
+    },
+    {
+      "diff": "Murakkab",
+      "prompt": "1024 sonining 2 asosli logarifmini toping.",
+      "expected": "10",
+      "sol": "console.log(Math.log2(1024)); // 10"
+    },
+    {
+      "diff": "Murakkab",
+      "prompt": "Koordinatasi (5, 5) bo‘lgan nuqtaga yo‘nalish burchagini gradusda toping.",
+      "expected": "45",
+      "sol": "console.log(Math.atan2(5, 5) * 180 / Math.PI); // 45"
+    },
+    {
+      "diff": "Murakkab",
+      "prompt": "16 sonining 32 bitli xotiradagi bosh nol bitlari sonini (clz32) toping.",
+      "expected": "27",
+      "sol": "console.log(Math.clz32(16)); // 27"
+    },
+    {
+      "diff": "Murakkab",
+      "prompt": "10 dan 25 gacha (ikkisi ham kiradi) tasodifiy butun son yaratish formulasini yozing.",
+      "expected": "Math.floor(Math.random() * 16) + 10",
+      "sol": "let r = Math.floor(Math.random() * (25 - 10 + 1)) + 10;"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "math-1",
+      "type": "Oson",
+      "question": "Math.PI qanday qiymatni ifodalaydi?",
+      "options": [
+        "Eyler soni",
+        "Pi soni",
+        "Kvadrat ildiz",
+        "Tasodifiy son"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-2",
+      "type": "Oson",
+      "question": "Math.sqrt(81) nimaga teng?",
+      "options": [
+        "8",
+        "9",
+        "18",
+        "7"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-3",
+      "type": "Oson",
+      "question": "Math.abs(-12) qanday qiymat qaytaradi?",
+      "options": [
+        "-12",
+        "0",
+        "12",
+        "NaN"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-4",
+      "type": "Oson",
+      "question": "Math.max(10, 25, 19) natijasi nima?",
+      "options": [
+        "10",
+        "19",
+        "25",
+        "54"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-5",
+      "type": "O‘rta",
+      "question": "Math.ceil(4.1) nimaga teng?",
+      "options": [
+        "4",
+        "4.5",
+        "5",
+        "0"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-6",
+      "type": "O‘rta",
+      "question": "Math.floor(-4.2) natijasi qanday?",
+      "options": [
+        "-4",
+        "-5",
+        "4",
+        "-4.2"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-7",
+      "type": "O‘rta",
+      "question": "Math.trunc(-7.9) qanday qiymat qaytaradi?",
+      "options": [
+        "-8",
+        "-7",
+        "7",
+        "8"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-8",
+      "type": "O‘rta",
+      "question": "Math.pow(3, 3) natijasi nechaga teng?",
+      "options": [
+        "6",
+        "9",
+        "27",
+        "81"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-9",
+      "type": "O‘rta",
+      "question": "Math.cbrt(-27) nimaga teng?",
+      "options": [
+        "NaN",
+        "3",
+        "-3",
+        "-9"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-10",
+      "type": "O‘rta",
+      "question": "Math.sign(0) qanday natija qaytaradi?",
+      "options": [
+        "1",
+        "-1",
+        "0",
+        "undefined"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-11",
+      "type": "Qiyin",
+      "question": "Math.random() qaysi oraliqda son qaytaradi?",
+      "options": [
+        "1 dan 10 gacha",
+        "0 dan 1 gacha (1 kirmaydi)",
+        "-1 dan 1 gacha",
+        "0 dan 100 gacha"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-12",
+      "type": "Qiyin",
+      "question": "1 dan 6 gacha butun tasodifiy son olish uchun qaysi kod to‘g‘ri?",
+      "options": [
+        "Math.random() * 6",
+        "Math.floor(Math.random() * 6) + 1",
+        "Math.round(Math.random() * 6)",
+        "Math.ceil(Math.random() * 5)"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-13",
+      "type": "Qiyin",
+      "question": "JavaScript trigonometrik metodlari burchakni qaysi birlikda qabul qiladi?",
+      "options": [
+        "Gradus",
+        "Radian",
+        "Foiz",
+        "Metr"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-14",
+      "type": "Qiyin",
+      "question": "Math.log10(1000) nimaga teng?",
+      "options": [
+        "2",
+        "3",
+        "10",
+        "100"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-15",
+      "type": "Qiyin",
+      "question": "Math.hypot(3, 4) qanday qiymat qaytaradi?",
+      "options": [
+        "7",
+        "12",
+        "5",
+        "25"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-16",
+      "type": "Qiyin",
+      "question": "Hech qanday argumentsiz Math.max() chaqirilsa nima qaytadi?",
+      "options": [
+        "0",
+        "Infinity",
+        "-Infinity",
+        "NaN"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-17",
+      "type": "Juda qiyin",
+      "question": "Math.clz32(0) nechaga teng?",
+      "options": [
+        "0",
+        "31",
+        "32",
+        "1"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-18",
+      "type": "Juda qiyin",
+      "question": "Neyron tarmoqlarda qiymatlarni -1 va 1 oralig‘iga siquvchi giperbolik metod qaysi?",
+      "options": [
+        "Math.sinh()",
+        "Math.cosh()",
+        "Math.tanh()",
+        "Math.acosh()"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "math-19",
+      "type": "Juda qiyin",
+      "question": "Math.atan2(y, x) metodida birinchi argument qaysi koordinata?",
+      "options": [
+        "x koordinata",
+        "y koordinata",
+        "radius",
+        "gradus"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "math-20",
+      "type": "Juda qiyin",
+      "question": "Math.fround(0.1) necha bitli suzuvchi nuqta formatiga yaxlitlaydi?",
+      "options": [
+        "16 bit",
+        "32 bit",
+        "64 bit",
+        "128 bit"
+      ],
+      "answer": 1
+    }
+  ],
+  "methods": [
+    {
+      "name": "pow",
+      "args": 2,
+      "d1": 5,
+      "d2": 2,
+      "desc": "x sonini y darajaga ko‘taradi."
+    },
+    {
+      "name": "sqrt",
+      "args": 1,
+      "d1": 25,
+      "desc": "Sonning kvadrat ildizini qaytaradi."
+    },
+    {
+      "name": "cbrt",
+      "args": 1,
+      "d1": 27,
+      "desc": "Sonning kub ildizini qaytaradi."
+    },
+    {
+      "name": "round",
+      "args": 1,
+      "d1": 4.6,
+      "desc": "Eng yaqin butun songa yaxlitlaydi."
+    },
+    {
+      "name": "ceil",
+      "args": 1,
+      "d1": 4.1,
+      "desc": "Yuqoridagi butun songa yaxlitlaydi."
+    },
+    {
+      "name": "floor",
+      "args": 1,
+      "d1": 4.9,
+      "desc": "Pastdagi butun songa yaxlitlaydi."
+    },
+    {
+      "name": "trunc",
+      "args": 1,
+      "d1": -4.9,
+      "desc": "Kasr qismini olib tashlaydi."
+    },
+    {
+      "name": "abs",
+      "args": 1,
+      "d1": -18,
+      "desc": "Sonning modulini (musbat qiymatini) qaytaradi."
+    },
+    {
+      "name": "sign",
+      "args": 1,
+      "d1": -9,
+      "desc": "Son ishorasini (-1, 0 yoki 1) qaytaradi."
+    },
+    {
+      "name": "max",
+      "args": 2,
+      "d1": 42,
+      "d2": 95,
+      "desc": "Berilgan sonlar ichidan eng kattasini topadi."
+    },
+    {
+      "name": "min",
+      "args": 2,
+      "d1": 42,
+      "d2": 95,
+      "desc": "Berilgan sonlar ichidan eng kichigini topadi."
+    },
+    {
+      "name": "random",
+      "args": 0,
+      "desc": "0 va 1 oralig‘ida tasodifiy son qaytaradi."
+    },
+    {
+      "name": "sin",
+      "args": 1,
+      "d1": 0.5236,
+      "desc": "Radian burchakning sinusini hisoblaydi."
+    },
+    {
+      "name": "cos",
+      "args": 1,
+      "d1": 1.0472,
+      "desc": "Radian burchakning kosinusini hisoblaydi."
+    },
+    {
+      "name": "tan",
+      "args": 1,
+      "d1": 0.7854,
+      "desc": "Radian burchakning tangensini hisoblaydi."
+    },
+    {
+      "name": "asin",
+      "args": 1,
+      "d1": 0.5,
+      "desc": "Arksinusni (radianda) qaytaradi."
+    },
+    {
+      "name": "acos",
+      "args": 1,
+      "d1": 0.5,
+      "desc": "Arkkosinusni (radianda) qaytaradi."
+    },
+    {
+      "name": "atan",
+      "args": 1,
+      "d1": 1,
+      "desc": "Arktangensni (radianda) qaytaradi."
+    },
+    {
+      "name": "atan2",
+      "args": 2,
+      "d1": 4,
+      "d2": 3,
+      "desc": "(y, x) koordinata yo‘nalish burchagini radianda qaytaradi."
+    },
+    {
+      "name": "log",
+      "args": 1,
+      "d1": 2.71828,
+      "desc": "e asosli natural logarifmni hisoblaydi."
+    },
+    {
+      "name": "log2",
+      "args": 1,
+      "d1": 8,
+      "desc": "2 asosli logarifmni hisoblaydi."
+    },
+    {
+      "name": "log10",
+      "args": 1,
+      "d1": 1000,
+      "desc": "10 asosli logarifmni hisoblaydi."
+    },
+    {
+      "name": "log1p",
+      "args": 1,
+      "d1": 1,
+      "desc": "ln(1 + x) qiymatini hisoblaydi."
+    },
+    {
+      "name": "exp",
+      "args": 1,
+      "d1": 1,
+      "desc": "e sonini x darajaga ko‘taradi."
+    },
+    {
+      "name": "expm1",
+      "args": 1,
+      "d1": 1,
+      "desc": "eˣ - 1 qiymatini hisoblaydi."
+    },
+    {
+      "name": "sinh",
+      "args": 1,
+      "d1": 1,
+      "desc": "Giperbolik sinusni hisoblaydi."
+    },
+    {
+      "name": "cosh",
+      "args": 1,
+      "d1": 1,
+      "desc": "Giperbolik kosinusni hisoblaydi."
+    },
+    {
+      "name": "tanh",
+      "args": 1,
+      "d1": 1,
+      "desc": "Giperbolik tangensni hisoblaydi."
+    },
+    {
+      "name": "asinh",
+      "args": 1,
+      "d1": 1,
+      "desc": "Teskari giperbolik sinusni hisoblaydi."
+    },
+    {
+      "name": "acosh",
+      "args": 1,
+      "d1": 2,
+      "desc": "Teskari giperbolik kosinusni hisoblaydi."
+    },
+    {
+      "name": "atanh",
+      "args": 1,
+      "d1": 0.5,
+      "desc": "Teskari giperbolik tangensni hisoblaydi."
+    },
+    {
+      "name": "clz32",
+      "args": 1,
+      "d1": 5,
+      "desc": "32 bitli son boshidagi nol bitlar sonini qaytaradi."
+    },
+    {
+      "name": "fround",
+      "args": 1,
+      "d1": 0.1,
+      "desc": "32 bitli float aniqligiga yaxlitlaydi."
+    },
+    {
+      "name": "f16round",
+      "args": 1,
+      "d1": 0.1,
+      "desc": "16 bitli float aniqligiga yaxlitlaydi."
+    },
+    {
+      "name": "hypot",
+      "args": 2,
+      "d1": 3,
+      "d2": 4,
+      "desc": "Katetlar bo‘yicha gipotenuzani hisoblaydi."
+    },
+    {
+      "name": "imul",
+      "args": 2,
+      "d1": 5,
+      "d2": 6,
+      "desc": "32 bitli butun son ko‘paytmasini hisoblaydi."
+    }
+  ]
+}

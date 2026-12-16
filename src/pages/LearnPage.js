@@ -1,4 +1,11 @@
-import { bindLesson04 } from '../components/Lesson04.js';
+import { bindLesson04, renderLesson04Notes, lesson04PracticeProgress } from '../components/Lesson04.js';
+import {bindLesson05} from '../components/Lesson05.js';
+import {mountLesson06} from '../components/Lesson06.js';
+import {mountLesson07} from '../components/Lesson07.js';
+import {motionScrollBehavior} from '../lib/motion.js';
+import { bindSolutionProtection } from '../components/solutionProtection.js';
+import { renderConditionalTask } from '../components/ConditionalPractice.js';
+import { conditionalHomework } from '../data/lessons/conditionalPractice.js';
 import { formatInlineJS, renderLessonText, highlightJavaScript } from '../components/lessonText.js';
 import { attachCodeEditor, formatJavaScript } from '../components/CodeEditor.js';
 import { exercises } from '../data/curriculum.js';
@@ -7,8 +14,9 @@ import { renderQuiz } from '../components/Quiz.js';
 import { renderExercises } from '../components/ExerciseCard.js';
 import { renderLessonProgress } from '../components/ProgressTracker.js';
 import { recordFor, completionAllowed, mastery } from '../services/progressService.js';
-import { lessons, getLesson, getLessonIndex, lessonURL, lessonFromHash } from '../lib/course.js';
-import { renderVideo } from '../components/video.js';
+import { lessons, getLesson, getLessonIndex, lessonFromHash } from '../lib/course.js';
+import { renderLessonVideo,stopVideo } from '../components/video.js';
+import {mountMaterialDownloads} from '../services/materialExport.js';
 import { runCode, stopCode } from '../components/codeRunner.js';
 import { renderSimulatorMount, renderLabTracer, stopSimulatorTimers } from '../components/InteractiveSimulators.js';
 import { renderDiagramSVG } from '../components/VisualDiagrams.js';
@@ -27,7 +35,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
   container.innerHTML = `
     <div class="learn-subbar">
       <div class="learn-subbar-inner">
-        <button type="button" id="menu" class="icon-button menu-button" aria-label="Mundarijani ochish">☰ Mundarija</button>
+        <button type="button" id="menu" class="icon-button menu-button" aria-label="Mundarijani ochish yoki yopish" aria-controls="sidebar" aria-expanded="false">☰ Mundarija</button>
         <span id="breadcrumb" class="breadcrumb"></span>
       </div>
     </div>
@@ -85,7 +93,6 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
                 <pre id="output" class="console">▶ Kodni ishga tushiring</pre>
                 <div id="preview"></div>
                 <div id="codeNotes"></div>
-                <small class="muted">Kod alohida Worker’da bajariladi; 15 soniyada to‘xtaydi. DOM o‘quv adapteri asosiy elementlar va hodisalarni qo‘llaydi. To‘liq brauzer APIlari uchun VS Code loyihangizdan foydalaning.</small>
               </section>
             </div>
 
@@ -110,7 +117,6 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
               <section class="panel">
                 <div class="section-heading"><span class="section-num">05</span><h2>Video dars</h2></div>
                 <div id="videoMount" class="video-mount"></div>
-                <p class="muted">Video ulash bo‘yicha yo‘riqnoma: <code>docs/VIDEO_QOSHISH.md</code>. Darsni videosiz ham mustaqil o‘rganish mumkin.</p>
                 <div id="videoMaterials"></div>
               </section>
             </div>
@@ -120,7 +126,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
                 <div class="section-heading"><span class="section-num">06</span><h2>Shaxsiy qaydlarim</h2></div>
                 <p class="muted">O‘rganilgan mavzular, xatolar va uy vazifasi haqidagi fikrlarni yozing.</p>
                 <textarea id="notes" class="notes" placeholder="Bugun nimalarni o‘rgandim?..."></textarea>
-                <small class="muted">Qaydlar brauzeringizda localStorage orqali saqlanadi. Ularni yuqoridagi tugma bilan faylga eksport qiling.</small>
+                <small class="muted">Qaydlaringiz avtomatik saqlanadi.</small>
               </section>
             </div>
 
@@ -129,6 +135,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
             <div class="lesson-bottom">
               <label class="complete"><input type="checkbox" id="complete" /><span>Bu darsni tushundim va amaliyotini bajardim</span></label>
+              <nav id="lessonSectionButtons" class="lesson-section-buttons" aria-label="Joriy dars bo‘limlari"></nav>
               <div class="nav-buttons">
                 <button type="button" id="prev" class="ghost-button">← Oldingi dars</button>
                 <span id="counter" class="muted"></span>
@@ -137,7 +144,13 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
             </div>
           </main>
 
-          <aside class="lesson-outline" id="lessonRightPanel" aria-label="Dars tarkibi va konspekt"></aside>
+          <div class="outline-shell" id="outlineShell">
+            <button type="button" class="outline-toggle" id="outlineToggle" aria-controls="lessonRightPanel" aria-expanded="false" aria-label="Dars panelini ochish" title="Dars panelini ochish">
+              <span class="outline-toggle-icon" aria-hidden="true">+</span>
+              <span class="outline-toggle-label">Dars yordamchisi</span>
+            </button>
+            <aside class="lesson-outline" id="lessonRightPanel" aria-label="Dars tarkibi va konspekt"></aside>
+          </div>
         </div>
 
         ${renderFooter()}
@@ -146,10 +159,13 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
   `;
 
   const $ = id => container.querySelector('#' + id);
+  const unbindSolutionProtection = bindSolutionProtection(container);
 
   function renderRightPanel() {
     const panel = $('lessonRightPanel');
     if (!panel) return;
+    const toggle=$('outlineToggle');
+    if(toggle)$('outlineShell').prepend(toggle);
     const isSetup01 = lesson.id === 'setup-01';
     const isLesson04 = lesson.id === 'lesson-04';
     const pct = mastery(state, lesson);
@@ -201,19 +217,20 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       </div>
     `;
 
+    if(outlineOpen&&toggle)panel.querySelector('.outline-card').prepend(toggle);
     panel.querySelectorAll('[data-scroll-target]').forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
         selectTab('lesson');
         const target = $(link.dataset.scrollTarget);
-        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target?.scrollIntoView({ behavior: motionScrollBehavior(), block: 'start' });
       });
     });
 
     panel.querySelectorAll('[data-jump-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         selectTab(btn.dataset.jumpTab);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionScrollBehavior() });
       });
     });
   }
@@ -244,9 +261,48 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     </div>`;
   }
 
+  function updateDockVisibility() {
+    const header = document.querySelector('.site-navbar');
+    const dock = header?.querySelector('.navbar-lesson-tabs');
+    if (!dock) return;
+    const visible = container.querySelector('.tabs').getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom;
+    dock.classList.toggle('is-visible', visible);
+    dock.inert = !visible;
+    dock.setAttribute('aria-hidden', String(!visible));
+  }
+
+  function syncNavbarTabs() {
+    const header = document.querySelector('.site-navbar');
+    if (!header) return;
+    let dock = header.querySelector('.navbar-lesson-tabs');
+    if (!dock) {
+      dock = document.createElement('nav');
+      dock.className = 'navbar-lesson-tabs';
+      dock.setAttribute('aria-label', 'Joriy dars bo‘limlari');
+      header.append(dock);
+      dock.addEventListener('click', event => {
+        const button = event.target.closest('[data-dock-tab]');
+        if (!button) return;
+        selectTab(button.dataset.dockTab);
+        const target = $(currentTab + 'Panel');
+        const offset = header.getBoundingClientRect().height + dock.getBoundingClientRect().height + 16;
+        window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), behavior: motionScrollBehavior() });
+      });
+    }
+    dock.innerHTML = `<div class="tabs">${[...container.querySelectorAll('.tabs [data-tab]')]
+      .filter(button => !button.classList.contains('hidden'))
+      .map(button => `<button type="button" class="tab ${button.dataset.tab === currentTab ? 'active' : ''}" data-dock-tab="${button.dataset.tab}" aria-pressed="${button.dataset.tab === currentTab}">${escapeHTML(button.textContent)}</button>`).join('')}</div>`;
+    updateDockVisibility();
+  }
+
   function selectTab(tab) {
+    if(tab!=='video')stopVideo($('videoMount'));
     if (lesson.week === 0 && ['practice', 'exercise', 'quiz'].includes(tab)) tab = 'lesson';
     currentTab = tab;
+    $('lessonSectionButtons').innerHTML = [...container.querySelectorAll('.tabs [data-tab]')]
+      .filter(button => !button.classList.contains('hidden'))
+      .map(button => `<button type="button" class="${button.dataset.tab === tab ? 'primary-button' : 'ghost-button'}" data-section-tab="${button.dataset.tab}" aria-current="${button.dataset.tab === tab ? 'true' : 'false'}">${escapeHTML(button.textContent)}</button>`)
+      .join('');
     container.querySelectorAll('.tab').forEach(x => {
       x.classList.toggle('active', x.dataset.tab === tab);
       x.setAttribute('aria-selected', String(x.dataset.tab === tab));
@@ -256,7 +312,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     }
     if (tab === 'video') {
       const id = lesson.id;
-      renderVideo($('videoMount'), lesson.video, state.videoProgress[id], progress => {
+      renderLessonVideo($('videoMount'), lesson, state.videoProgress[id], progress => {
         state.videoProgress[id] = progress;
         persist();
       });
@@ -269,6 +325,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     if (tab === 'exercise') $('exercisePanel').classList.remove('hidden');
     if (tab === 'quiz') $('quizPanel').classList.remove('hidden');
     state.positions[lesson.id] = { ...state.positions[lesson.id], tab };
+    syncNavbarTabs();
     persist();
   }
 
@@ -288,6 +345,8 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
   }
 
   function renderLesson(overrideLessonId, overrideTab) {
+    stopVideo($('videoMount'),true);
+    container.querySelectorAll('.material-downloads').forEach(element=>element.remove());
     stopCode();
     stopSimulatorTimers();
     $('preview').replaceChildren();
@@ -307,19 +366,20 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     $('editor').closest('section.panel').classList.toggle('hidden', lesson.id === 'setup-01');
     $('layout').classList.toggle('lesson04', lesson.id === 'lesson-04');
     $('bugMount').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
-    container.querySelector('[data-tab="quiz"]').textContent = lesson.id === 'lesson-04' ? 'Bilimni tekshirish' : 'Mini-test';
-    container.querySelector('#videoPanel p.muted').hidden = lesson.id === 'lesson-04';
+    container.querySelector('[data-tab="quiz"]').textContent = ['lesson-04','lesson-05','lesson-06','lesson-07'].includes(lesson.id) ? 'Bilimni tekshirish' : 'Mini-test';
     container.querySelector('.hero-tags span:nth-child(2)').classList.toggle('hidden', lesson.id === 'setup-01');
     container.querySelector('.hero-tags span:nth-child(3)').classList.toggle('hidden', lesson.week === 0);
 
     $('eyebrow').textContent = `${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.number}-dars / ~${lesson.durationMinutes} daqiqa`;
     $('title').textContent = lesson.title;
     $('topicTitle').textContent = 'Mavzu: ' + lesson.title;
+    mountMaterialDownloads($('topicTitle').parentElement,lesson,'lesson',notify);
+    mountMaterialDownloads($('practiceTasks').closest('section').querySelector('.section-heading'),lesson,'homework',notify);
     $('lead').innerHTML = formatInlineJS(lesson.concept);
     $('breadcrumb').textContent = `Kurs / ${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.number}-dars`;
-    $('concept').innerHTML = ['setup-01', 'lesson-04'].includes(lesson.id) ? '' : formatInlineJS(lesson.concept);
-    $('explain').innerHTML = ['setup-01', 'lesson-04'].includes(lesson.id) || lesson.reading ? '' : formatInlineJS(lesson.explain);
-    $('tip').hidden = lesson.id === 'lesson-04';
+    $('concept').innerHTML = ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id) ? '' : formatInlineJS(lesson.concept);
+    $('explain').innerHTML = ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id) || lesson.reading ? '' : formatInlineJS(lesson.explain);
+    $('tip').hidden = ['lesson-04','lesson-05','lesson-06','lesson-07'].includes(lesson.id);
     $('tip').innerHTML = lesson.id === 'setup-01' ? '' : formatInlineJS(lesson.tip || 'Koddagi har bir operatorni tushunib, natijani oldindan taxmin qilishga harakat qiling.');
 
     $('fileName').textContent = lesson.id + '.js';
@@ -336,6 +396,12 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     $('check').innerHTML = formatInlineJS(lesson.check);
     $('home').innerHTML = formatInlineJS(lesson.home);
     $('notes').value = state.notes[lesson.id] ?? '';
+    $('lesson06Notes')?.remove();
+    $('lesson07Notes')?.remove();
+    let notesReference=$('lesson04Notes');
+    if(!notesReference){notesReference=document.createElement('div');notesReference.id='lesson04Notes';$('notesPanel').append(notesReference);}
+    notesReference.replaceChildren();
+    if(lesson.id==='lesson-04')renderLesson04Notes(notesReference,state,persist);
     $('complete').checked = state.completed.includes(lesson.id);
     const completeLabel = $('complete').nextElementSibling;
     if (completeLabel) {
@@ -353,6 +419,12 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     }
 
     renderTheory($('theoryExtras'), lesson);
+    if(lesson.id==='lesson-05'){
+      bindLesson05($('theoryExtras'),{notify,editCode:code=>{
+        $('editor').value=code;state.drafts[lesson.id]=code;persist();$('editor').focus();
+        $('editor').scrollIntoView({block:'center',behavior:motionScrollBehavior()});
+      }});
+    }
     if (lesson.id === 'lesson-04') {
       bindLesson04($('theoryExtras'), {
         notify,
@@ -361,7 +433,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
           state.drafts[lesson.id] = code;
           persist();
           $('editor').focus();
-          $('editor').scrollIntoView({ block: 'center', behavior: 'smooth' });
+          $('editor').scrollIntoView({ block: 'center', behavior: motionScrollBehavior() });
         }
       });
     }
@@ -381,7 +453,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       $('practiceTasks').innerHTML = lesson.practices
         .map(
           (p, i) =>
-            '<label class="practice-task"><input type="checkbox" data-practice="' +
+            p.solution ? renderConditionalTask(p,i,record.practice.includes(i)) : '<label class="practice-task"><input type="checkbox" data-practice="' +
             i +
             '" ' +
             (record.practice.includes(i) ? 'checked' : '') +
@@ -402,10 +474,17 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
         };
       });
 
+      if(lesson.id==='lesson-04')lesson04PracticeProgress($('practiceTasks'),record);
       $('homeworkList').textContent = lesson.homework.length
         ? 'Shu dars uchun tekshirilgan masalalar: ' + lesson.homework.join(', ') + '. Masalalar bo‘limida yeching.'
         : 'Qo‘shimcha amaliy mashq: mini-loyihani tugating, uchta sinov natijasini qaydlarga yozing.';
-      $('homeworkList').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
+      $('homeworkList').classList.toggle('hidden', ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id));
+      if (lesson.title === 'if va else') {
+        $('practiceTasks').closest('section').querySelector('h2').textContent = 'Birga bajariladigan amaliyot';
+        $('homeworkList').innerHTML = conditionalHomework.map(task=>renderConditionalTask(task)).join('');
+      } else {
+        $('practiceTasks').closest('section').querySelector('h2').textContent = 'Mustaqil amaliy mashq';
+      }
 
       renderExercises(
         $('exercisePanel'),
@@ -435,6 +514,8 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       $('bugMount').replaceChildren();
     }
 
+    if(lesson.id==='lesson-06')mountLesson06(container,{state,record:recordFor(state,lesson.id),persist,onLearningChange:refreshLearning,notify});
+    if(lesson.id==='lesson-07')mountLesson07(container,{state,record:recordFor(state,lesson.id),persist,onLearningChange:refreshLearning,notify});
     refreshLearning();
 
     const preferredTab = overrideTab || state.positions[lesson.id]?.tab;
@@ -446,10 +527,10 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     updateSidebarProgress({ state, totalLessons: lessons.length });
     selectTab(currentTab);
 
-    sidebarOpen = false;
-    $('layout').classList.remove('sidebar-open');
+    if(window.innerWidth<=1000)setSidebarOpen(false);
+    else $('menu').setAttribute('aria-expanded',String(!$('layout').classList.contains('sidebar-collapsed')));
     requestAnimationFrame(() =>
-      window.scrollTo({ top: Number(state.positions[lesson.id]?.scroll) || 0, behavior: 'instant' })
+      window.scrollTo({ top: overrideTab === 'lesson' ? 0 : Number(state.positions[lesson.id]?.scroll) || 0, behavior: 'instant' })
     );
   }
 
@@ -459,30 +540,47 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     renderSidebarNav({ navEl: $('nav'), currentLessonId: lesson.id, state, query });
   });
 
+  function setSidebarOpen(open){
+    sidebarOpen=open;
+    if(window.innerWidth>1000){
+      $('layout').classList.toggle('sidebar-collapsed',!open);
+      $('layout').classList.remove('sidebar-open');
+    }else{
+      $('layout').classList.toggle('sidebar-open',open);
+    }
+    $('menu').setAttribute('aria-expanded',String(open));
+  }
   $('menu').addEventListener('click', () => {
-    sidebarOpen = !sidebarOpen;
-    $('layout').classList.toggle('sidebar-open', sidebarOpen);
+    const open=window.innerWidth>1000?!$('layout').classList.contains('sidebar-collapsed'):sidebarOpen;
+    setSidebarOpen(!open);
   });
 
   $('sidebarCloseBtn')?.addEventListener('click', () => {
-    sidebarOpen = false;
-    $('layout').classList.remove('sidebar-open');
+    setSidebarOpen(false);
+    $('menu').focus();
+  });
+  container.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&$('menu').getAttribute('aria-expanded')==='true'){
+      setSidebarOpen(false);$('menu').focus();
+    }
   });
 
   const onToggleKonspekt = () => {
-    const panel = $('lessonRightPanel');
-    if (!panel) return;
-    if (window.innerWidth <= 1260) {
-      outlineOpen = !outlineOpen;
-      panel.classList.toggle('is-mobile-open', outlineOpen);
-      if (outlineOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      panel.classList.add('is-highlighted');
-      clearTimeout(onToggleKonspekt.timer);
-      onToggleKonspekt.timer = setTimeout(() => panel.classList.remove('is-highlighted'), 1200);
-    }
+    outlineOpen = !outlineOpen;
+    $('outlineShell').classList.toggle('is-open',outlineOpen);
+    const button=$('outlineToggle');
+    button.setAttribute('aria-expanded',String(outlineOpen));
+    button.setAttribute('aria-label',outlineOpen?'Dars panelini yopish':'Dars panelini ochish');
+    button.title=button.getAttribute('aria-label');
+    button.querySelector('.outline-toggle-icon').textContent=outlineOpen?'−':'+';
+    if(outlineOpen)$('lessonRightPanel').querySelector('.outline-card').prepend(button);
+    else $('outlineShell').prepend(button);
+    button.focus({preventScroll:true});
   };
+  $('outlineToggle').addEventListener('click',onToggleKonspekt);
+  $('outlineShell').addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&outlineOpen){onToggleKonspekt();$('outlineToggle').focus();}
+  });
   window.addEventListener('akademiya:toggle-konspekt', onToggleKonspekt);
 
   container.querySelectorAll('.tab').forEach(btn =>
@@ -568,12 +666,18 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     notify('Kod bajarilishi to‘xtatildi');
   });
 
+  $('lessonSectionButtons').addEventListener('click', event => {
+    const button = event.target.closest('[data-section-tab]');
+    if (!button) return;
+    selectTab(button.dataset.sectionTab);
+    container.querySelector('.tabs').scrollIntoView({ behavior: motionScrollBehavior(), block: 'start' });
+  });
+
   $('prev').addEventListener('click', () => {
     const i = getLessonIndex(lesson.id);
     if (i > 0) {
       const prevId = lessons[i - 1].id;
-      if (location.hash.startsWith('#/')) location.hash = lessonURL(prevId);
-      else onNavigate(`/learn/${prevId}`);
+      onNavigate(`/learn/${prevId}?tab=lesson`);
     }
   });
 
@@ -581,13 +685,17 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     const i = getLessonIndex(lesson.id);
     if (i < lessons.length - 1) {
       const nextId = lessons[i + 1].id;
-      if (location.hash.startsWith('#/')) location.hash = lessonURL(nextId);
-      else onNavigate(`/learn/${nextId}`);
+      onNavigate(`/learn/${nextId}?tab=lesson`);
     }
   });
 
   let scrollTimer;
+  let dockFrame;
   const onScroll = () => {
+    if (!dockFrame) dockFrame = requestAnimationFrame(() => {
+      dockFrame = null;
+      updateDockVisibility();
+    });
     const id = lesson.id;
     const top = window.scrollY;
     clearTimeout(scrollTimer);
@@ -602,16 +710,24 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     stopCode();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateDockVisibility);
   window.addEventListener('pagehide', onPageHide);
 
   attachCodeEditor($('editor'));
   renderLesson(lesson.id, currentTab);
 
   return {
+    refreshNavigation:syncNavbarTabs,
     updateLesson(newLessonId, newTab) {
       renderLesson(newLessonId, newTab);
     },
     destroy() {
+      stopVideo($('videoMount'),true);
+      cancelAnimationFrame(dockFrame);
+      clearTimeout(scrollTimer);
+      document.querySelector('.navbar-lesson-tabs')?.remove();
+      window.removeEventListener('resize', updateDockVisibility);
+      unbindSolutionProtection();
       stopCode();
       stopSimulatorTimers();
       window.removeEventListener('scroll', onScroll);

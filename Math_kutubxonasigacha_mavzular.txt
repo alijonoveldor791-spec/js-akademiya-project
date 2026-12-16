@@ -1,0 +1,194 @@
+JAVASCRIPT AKADEMIYA
+MATH KUTUBXONASIGACHA BO‘LGAN MAVZULAR VA O‘RGATILADIGAN BILIMLAR
+
+Ushbu ro‘yxat loyihaning joriy darslari asosida tuzildi.
+Qamrov: 0-moduldagi 6 ta tayyorgarlik darsi va 01–07-mavzular.
+“Math kutubxonasi” mavzusi ham ro‘yxatga kiritilgan.
+
+============================================================
+0-MODUL. DASTURLASHGA TAYYORGARLIK
+============================================================
+
+0.1. Dasturchi bo‘lish uchun nimalar kerak?
+O‘rgatiladi:
+- Dasturlashni boshlash uchun kerakli qurilma va vositalar.
+- Muntazam mashq qilish, sabr, savol berish va xatodan o‘rganish.
+- Haftalik o‘qish vaqti va shaxsiy maqsadni belgilash.
+Amaliyot: vositalarni tekshirish va bir haftalik o‘qish rejasini yozish.
+
+0.2. Windows 10/11: Visual Studio Code o‘rnatish
+O‘rgatiladi:
+- VS Code muharririni rasmiy saytdan yuklash va o‘rnatish.
+- Loyiha papkasini yaratish va Open Folder orqali ochish.
+- script.js faylini yaratish va Ctrl+S bilan saqlash.
+- Terminal → New Terminal orqali terminalni ochish.
+Amaliyot: birinchi loyiha papkasi va JavaScript faylini tayyorlash.
+
+0.3. Node.js va npm o‘rnatish
+O‘rgatiladi:
+- Node.js JavaScriptni brauzerdan tashqarida bajarishi.
+- npm tayyor dastur paketlari bilan ishlashga xizmat qilishi.
+- Node.js LTS versiyasini o‘rnatish.
+- node -v, npm -v yoki npm.cmd -v bilan o‘rnatishni tekshirish.
+- Terminal buyruqlari ishlamagan holatda sababni aniqlash.
+Amaliyot: Node.js va npm versiyalarini terminalda tekshirish.
+
+0.4. Chrome va Developer Tools
+O‘rgatiladi:
+- Chrome dasturchi asboblarini ochish.
+- Console’da kod yozish, natija va xatolarni ko‘rish.
+- ReferenceError xatosining sababini tushunish.
+- Elements va Sources bo‘limlarining vazifalari.
+Amaliyot: 2 + 3 ifodasini bajarish va sahifa tuzilishini tekshirish.
+
+0.5. VS Code kengaytmalari
+O‘rgatiladi:
+- Extensions bo‘limidan foydalanish.
+- Prettier, ESLint va Live Server vazifalari.
+- Formatter va linter o‘rtasidagi farq.
+- Oddiy HTML sahifa serveri bilan Vite serverini farqlash.
+- Kengaytmalar boshlash uchun majburiy emasligini tushunish.
+Amaliyot: kerakli kengaytmalarni tanish va ixtiyoriy sozlash.
+
+0.6. Birinchi JavaScript loyihasi — Muhit tayyor!
+O‘rgatiladi:
+- index.html, style.css va script.js fayllarining vazifalari.
+- JavaScript va CSS fayllarini HTML sahifaga ulash.
+- node script.js orqali kodni terminalda bajarish.
+- Kodni brauzerda ishga tushirish va Console’da natijani ko‘rish.
+- Node.js va brauzer muhitlarini farqlash.
+Amaliyot: “Salom, JavaScript!” xabarini terminal va brauzerda chiqarish.
+
+============================================================
+ASOSIY MAVZULAR
+============================================================
+
+01. JavaScript nima? Birinchi kod
+O‘rgatiladi:
+- JavaScriptning veb-sahifadagi mantiq va interaktivlikdagi o‘rni.
+- HTML — tuzilish, CSS — ko‘rinish, JavaScript — harakat ekanligi.
+- console.log() yordamida konsolga ma’lumot chiqarish.
+- Buyruqlarning ketma-ket bajarilishi.
+- Matnni qo‘shtirnoq ichida yozish, argument va metod haqida boshlang‘ich tushuncha.
+- Natijani oldindan taxmin qilish va kodni o‘zgartirib tekshirish.
+Amaliyot: ism va o‘qish maqsadini alohida xabarlarda chiqarish.
+
+02. console.log, alert va prompt
+O‘rgatiladi:
+- Ma’lumot kiritish va chiqarish o‘rtasidagi farq.
+- console.log() natijani konsolga yozishi.
+- alert() xabar oynasini ochishi.
+- prompt() foydalanuvchidan matn qabul qilishi.
+- prompt() bekor qilinganda null qaytishi.
+- Kiritilgan ismni saqlash va salomlashuv matniga birlashtirish.
+- Bo‘sh kiritish holatini hisobga olish.
+Amaliyot: ism bilan salomlashish va ism kiritilmasa “mehmon” deb murojaat qilish.
+
+03. let, const va o‘zgaruvchilar
+O‘rgatiladi:
+- O‘zgaruvchi — nomlangan qiymat saqlanadigan joy ekanligi.
+- let va const yordamida o‘zgaruvchi e’lon qilish.
+- Qiymat tayinlash va qayta tayinlash.
+- let qiymatini yangilash va const bog‘lanishini qayta tayinlab bo‘lmasligi.
+- Mazmunli nom tanlash va nomlash qoidalari.
+- JavaScript katta-kichik harflarni farqlashi.
+- = belgisi qiymat tayinlashini tushunish.
+- Ifoda natijasi bilan o‘zgaruvchini yangilash.
+Amaliyot: ism, yosh va sinfni saqlash; yoshni oshirish; sodda geometrik
+hisob-kitoblar va qiymatlarni almashtirish masalalarini yechish.
+
+04. Ma’lumot turlari. String, number, boolean, null, undefined
+O‘rgatiladi:
+- Ma’lumot va o‘zgaruvchiga qiymat saqlash tushunchasi.
+- JavaScriptdagi 8 ta asosiy tur: String, Number, Boolean, Undefined,
+  Null, BigInt, Symbol va Object.
+- Primitiv turlar va Object o‘rtasidagi dastlabki farq.
+- String yozish va matnlarni birlashtirish.
+- Number bilan hisoblash va sonni matndan farqlash.
+- Boolean qiymatlari: true va false.
+- null — ataylab belgilangan bo‘sh qiymat ekanligi.
+- undefined — hali qiymat berilmagan holat ekanligi.
+- typeof orqali qiymat turini aniqlash.
+- typeof null natijasining tarixiy xususiyati.
+- Object ichida kalit–qiymat juftliklarini saqlash.
+- Array va indekslarning 0 dan boshlanishi.
+- Function, Date, Set va Map haqida tanishtiruvchi ma’lumotlar.
+Laboratoriyalar: o‘zgaruvchi qutisi, string birlashtirish, kalkulyator,
+Number va String taqqoslash, elektron davomat, null/undefined simulyatsiyasi,
+avtomobil obyekti, massiv indekslari, typeof va Aqlli Do‘kon.
+Mustahkamlash: 15 ta amaliy topshiriq, 12 ta test va algoritmik mashqlar.
+
+05. Arifmetik operatorlar
+O‘rgatiladi:
+- Operator, operand va ifoda tushunchalari.
+- Unar va ikkita operand bilan ishlaydigan operatorlarni farqlash.
+- Qo‘shish (+), ayirish (-), ko‘paytirish (*), bo‘lish (/).
+- Qoldiq (%) va darajaga ko‘tarish (**) operatorlari.
+- Matn va son + bilan qo‘shilganda birlashtirish yuz berishi.
+- Increment (++), decrement (--), prefix va postfix farqi.
+- +=, -=, *= va /= kabi biriktirilgan tayinlash operatorlari.
+- Amallar ustuvorligi va qavslardan foydalanish.
+- ** operatorining o‘ngdan chapga guruhlanishi.
+- Avtomatik tur o‘zgarishi: matnlar, Boolean, null va undefined bilan amallar.
+- NaN natijasi va BigInt bilan Number aralashgandagi TypeError.
+- Juft/toq son, o‘rtacha baho, chegirma, kvadrat yuzi va kub hajmini hisoblash.
+Laboratoriyalar: savatcha, operatorlar jadvali, matn–son tajribasi,
+sog‘liq indikatori, ko‘paytirish matritsasi, maosh, o‘rtacha baho,
+qoldiq qutilari, juft/toq tekshiruvi, geometriya, prefix/postfix,
+biriktirilgan tayinlash va amallar tartibi.
+Mustahkamlash: 7 ta amaliy topshiriq va 36 ta test.
+
+06. Kiritilgan matnni songa aylantirish
+O‘rgatiladi:
+- Nima uchun kiritilgan matnni hisoblashdan oldin songa aylantirish kerakligi.
+- String va Number o‘rtasidagi farq.
+- Number(), parseInt(), parseFloat() va unary plus (+).
+- To‘liq matnni songa aylantirish va matn boshidan son ajratish farqi.
+- Kasr qismini saqlash va parseInt() yaxlitlamasligi.
+- parseInt() da radix — sanoq tizimi asosini berish.
+- Ikkilik, o‘nlik va boshqa sanoq tizimlaridan o‘tkazish.
+- Bo‘sh matn, bo‘sh joy, o‘lchov birligi va ilmiy yozuv bilan ishlash.
+- prompt() qaytaradigan matn yoki null qiymatini tekshirish.
+- HTML input.value matn bo‘lishi va valueAsNumber bilan son olish.
+- NaN, isNaN() va Number.isNaN() o‘rtasidagi farq.
+- trim(), Number.isFinite() va oraliq shartlari orqali validatsiya.
+- Avtomatik va aniq tur o‘zgartirishni farqlash.
+- Vergul bilan yozilgan kasrni nuqtali ko‘rinishga keltirish.
+- Bo‘sh, noto‘g‘ri, cheksiz va chegaradan tashqari qiymatlarni aniqlash.
+Laboratoriyalar: dastlabki kalkulyator xatosi, Number konvertori,
+sanoq tizimlari, yoqilg‘i sarfi, universal konvertor, prompt simulyatori,
+HTML input tekshiruvi, aqlli ball tekshiruvchi va operatorlar tajribasi.
+Loyihalar: Smart Calculator va Smart Market.
+Mustahkamlash: 7 ta xatolar misoli, kodi tekshiriladigan 12 ta amaliy
+topshiriq, 10 ta test, atamalar lug‘ati va ko‘nikmalar cheklisti.
+
+07. Math kutubxonasi
+O‘rgatiladi:
+- Math JavaScriptning ichki matematik imkoniyatlari to‘plami ekanligi.
+- Math’dan foydalanish uchun alohida import talab qilinmasligi.
+- Math.PI — pi doimiysi.
+- Math.sqrt() — kvadrat ildiz.
+- Math.pow() — darajaga ko‘tarish.
+- Math.abs() — sonning moduli.
+- Math.round() — eng yaqin butun songa yaxlitlash.
+- Math.floor() — pastga, Math.ceil() — yuqoriga yaxlitlash.
+- Math.random() — tasodifiy son olish haqida boshlang‘ich tushuncha.
+- Radius orqali doira yuzasi va aylana uzunligini hisoblash.
+- toFixed() bilan natijani ko‘rsatish uchun formatlash.
+- toFixed() matn qaytarishi va hisoblashni erta yaxlitlamaslik.
+- Kiritilgan radius, natija aniqligi va chegaraviy holatlarni tekshirish.
+Amaliyot: geometrik kalkulyator yaratish, natijani ikki kasr xonasi bilan
+chiqarish, geometrik va koordinatalarga oid masalalarni yechish.
+
+============================================================
+UMUMIY NATIJA
+============================================================
+
+Ushbu mavzular doirasida o‘quvchi quyidagilarni mashq qiladi:
+- Dasturlash muhitini tayyorlash va JavaScript kodini ishga tushirish.
+- Ma’lumot qabul qilish, saqlash va konsolga chiqarish.
+- O‘zgaruvchi, qiymat, ma’lumot turi, operator va ifodani farqlash.
+- Sonli hisob-kitoblar va sodda hayotiy masalalar uchun dastur yozish.
+- Matnli qiymatlarni songa aylantirish va kiritishni tekshirish.
+- Xato natijalarni aniqlash, kodni tuzatish va qayta sinash.
+- Math imkoniyatlari orqali matematik va geometrik hisoblarni bajarish.

@@ -54,7 +54,7 @@ function highlightProseSegment(segment) {
   const kind = classifyInlineToken(token);
   if (!kind) continue;
   out += escapeHTML(segment.slice(cursor, match.index));
-  out += `<code class="inline-js inline-js-${kind}">${escapeHTML(token)}</code>`;
+  out += `<code class="inline-js inline-js-${kind}${token === '===' ? ' inline-js-equality' : ''}">${escapeHTML(token)}</code>`;
   cursor = match.index + token.length;
  }
  return out + escapeHTML(segment.slice(cursor));

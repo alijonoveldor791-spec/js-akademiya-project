@@ -9,9 +9,9 @@ export const courses = [
     subtitle: '0-modul + 12 haftalik tizimli o‘quv dasturi',
     level: 'Boshlang‘ich daraja',
     weeksCount: 12,
-    lessonsCount: 48,
+    lessonsCount: 47,
     setupLessonsCount: 6,
-    exercisesCount: 45,
+    exercisesCount: 62,
     projectsCount: 3,
     estimatedDuration: '12 hafta · haftasiga 4–6 soat',
     language: 'O‘zbek tili',
@@ -23,7 +23,7 @@ export const courses = [
       'Dasturlash muhitini o‘rnatishdan boshlab o‘zgaruvchilar, algoritmik masalalar, DOM boshqaruvi, ES6+, asinxron JavaScript va 3 ta amaliy loyihagacha bo‘lgan to‘liq o‘quv kursi.',
     outcomes: [
       'VS Code, Node.js va Chrome DevTools bilan ishlash',
-      '45 ta algoritmik masalani JavaScriptda yechish',
+      '62 ta algoritmik masalani JavaScriptda yechish',
       'Interaktiv DOM sahifalar va localStorage ilovalar yaratish',
       'ES6+, API, JSON va yakuniy test ilovasini qurish'
     ]

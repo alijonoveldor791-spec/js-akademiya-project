@@ -5,7 +5,7 @@ export function recordFor(state,id){
  const record=state.records[id];if(!Array.isArray(record.practice))record.practice=[];
  const lesson=lessons.find(item=>item.id===id);
  // Only the rewritten lesson's old assessment is retired; notes and code stay intact.
- if(id==='setup-01'&&record.contentVersion!==lesson.schemaVersion){
+ if(['setup-01','lesson-04','lesson-05','lesson-06','lesson-07'].includes(id)&&record.contentVersion!==lesson.schemaVersion){
   record.practice=[];record.quiz=null;record.quizHistory=[];record.attempts=0;record.completedAt=null;
   record.contentVersion=lesson.schemaVersion;
   state.completed=state.completed.filter(item=>item!==id);state.setupChecks[id]=[];

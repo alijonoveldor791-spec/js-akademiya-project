@@ -11,13 +11,13 @@ export function renderSidebarShell() {
       <div class="progress-card">
         <div class="between"><b>O‘quv natijangiz</b><span id="progressPercent">0%</span></div>
         <div class="progress-track"><div id="progressFill"></div></div>
-        <span id="progressText">0 / 54 dars</span>
+        <span id="progressText">0 / 53 dars</span>
         <p id="globalExerciseProgress"></p>
       </div>
       <label class="search-label" for="search">Darslarni izlash</label>
       <input id="search" type="search" placeholder="Mavzuni qidiring..." autocomplete="off" />
       <nav id="nav" aria-label="Darslar mundarijasi"></nav>
-      <div class="sidebar-footer">JavaScript amaliy mashqlari · 0-modul + 48 asosiy dars.</div>
+      <div class="sidebar-footer">JavaScript amaliy mashqlari · 0-modul + 47 asosiy dars.</div>
     </aside>
   `;
 }

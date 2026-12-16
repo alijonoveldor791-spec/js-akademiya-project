@@ -3,7 +3,7 @@ import { highlightJavaScript } from '../lessonText.js';
 const HERO_SNIPPET = `const student = {
   course: "JavaScript",
   level: "Beginner",
-  lessons: 48
+  lessons: 47
 };
 
 console.log("Dasturlashni boshladik!");`;
@@ -26,7 +26,7 @@ export function renderHeroSection() {
           <div class="home-kicker">JavaScript Akademiya · Mustaqil ta’lim platformasi</div>
           <h1>JavaScript dasturlashni noldan o‘rganing!</h1>
           <p class="home-hero-lead">
-            48 ta tizimli dars, interaktiv kod laboratoriyasi, algoritmik masalalar va haqiqiy veb-loyihalar yordamida dasturlashni mustaqil o‘rganing.
+            47 ta tizimli dars, interaktiv kod laboratoriyasi, algoritmik masalalar va haqiqiy veb-loyihalar yordamida dasturlashni mustaqil o‘rganing.
           </p>
           <div class="home-hero-actions">
             <a href="/learn/setup-01" data-route="/learn/setup-01" class="primary-button hero-cta-primary">O‘rganishni boshlash →</a>

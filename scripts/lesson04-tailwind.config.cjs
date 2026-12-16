@@ -1,0 +1,1 @@
+module.exports={content:['./src/data/lessons/lesson04-content.json','./src/components/Lesson04Labs.js'],important:'.lesson04-content',corePlugins:{preflight:false},theme:{extend:{fontFamily:{sans:['var(--font-sans)'],mono:['var(--font-mono)']}}}};

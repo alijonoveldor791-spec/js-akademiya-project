@@ -70,7 +70,7 @@ export const PACE_OPTIONS = {
     weeksCount: 6,
     lessonsPerWeek: 8,
     hoursPerWeek: '~12 soat/hafta',
-    description: 'Haftasiga 8 ta dars (~12 soat). Kuniga 1–2 soat ajratib 48 ta darsni 6 haftada yakunlash rejasi.'
+    description: 'Haftasiga 8 ta dars (~12 soat). Kuniga 1–2 soat ajratib 47 ta darsni 6 haftada yakunlash rejasi.'
   }
 };
 

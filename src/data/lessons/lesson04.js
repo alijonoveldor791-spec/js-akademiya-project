@@ -1,3 +1,4 @@
+import content from './lesson04-content.json' with {type:'json'};
 const example = (code, lines, result) => ({code, lines, result});
 
 export const typeSections = [
@@ -82,7 +83,7 @@ const quizItems=[
  ['typeof null qanday natija qaytaradi?',['null','undefined','object','number'],2,'Tarixiy xususiyat sabab typeof null natijasi object.']
 ];
 export const lesson04 = {
- schemaVersion:3, code:finalCode,
+ schemaVersion:4, code:finalCode,
  concept:'Ism, narx va davomat: har bir qiymatning o‘z turi bor. Keling, ularni birga sinab ko‘ramiz.',
  practices:[
   {level:'1 · Matn',task:'Ism va familiyangizni alohida String o‘zgaruvchilarga saqlang. Ularni bo‘sh joy bilan birlashtirib konsolga chiqaring.'},
@@ -95,5 +96,8 @@ export const lesson04 = {
  practice:'Quyidagi mashqlarni ketma-ket bajaring. Har birini tekshirgach, yoniga belgi qo‘ying. Kod yozish uchun Dars bo‘limidagi muharrirdan ham foydalanishingiz mumkin.',
  home:'Oila a’zongiz yoki do‘stingiz uchun ism, yosh, o‘quvchi holati, telefon va manzil o‘zgaruvchilarini yarating. Har birining qiymati va turini konsolga chiqaring.',
  check:'"16" va 16 ning turi nimasi bilan farq qiladi? null va undefined o‘rtasidagi farqni o‘z misolingizda ayting.',
- quiz:quizItems.map(([question,options,answer,explanation],i)=>({id:`type-${i+1}`,type:'Ma’lumot turlari',question,options,answer,explanation}))
+ quiz:content.quiz
 };
+
+lesson04.practices=content.tasks;
+lesson04.practice='Har bir topshiriqni alohida JavaScript faylida bajar. Bajarib bo‘lganingdan keyin belgi qo‘y.';

@@ -1,0 +1,26 @@
+.teacher-page{max-width:1240px;margin:0 auto;padding:36px 24px 64px}
+.teacher-page h1{font-size:clamp(24px,4vw,34px);margin:12px 0}
+.teacher-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}
+.teacher-login{max-width:480px;margin:32px auto;padding:28px}
+.material-bundle-label{font-size:.75rem;color:var(--muted);flex-basis:100%}
+.material-downloads{flex-wrap:wrap}
+.teacher-login form,.teacher-login label,.teacher-search{display:grid;gap:10px}
+.teacher-login form{gap:18px;margin-top:24px}
+.teacher-login input,.teacher-search input{background:var(--bg);color:var(--fg);border:1px solid var(--border-strong);border-radius:10px;padding:12px;font:inherit;width:100%;min-width:0}
+.teacher-error{color:#fb7185;min-height:22px;margin:0}
+.teacher-search{margin:20px 0;max-width:440px;font-size:13px;color:var(--muted)}
+.teacher-lesson-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:22px 0;border-top:1px solid var(--border)}
+.teacher-lesson-row h3{font-size:16px;margin:6px 0}
+.teacher-row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;max-width:540px}
+.teacher-download-group{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.teacher-upload-progress{color:var(--accent);font-size:13px;margin-top:10px}
+.material-downloads{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
+.material-download{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:6px 8px;font-size:11px}
+.material-download svg{width:16px;height:16px;flex-shrink:0}
+.material-format-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.material-format-select{min-height:34px;max-width:160px;padding:6px 28px 6px 9px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.section-heading:has(.material-downloads){flex-wrap:wrap;gap:10px}
+.teacher-page .panel{padding:24px}
+@media(max-width:900px){.teacher-lesson-row{grid-template-columns:minmax(0,1fr)}.teacher-row-actions{justify-content:flex-start;max-width:none}}
+@media(max-width:600px){.teacher-page{padding:20px 12px}.teacher-heading{align-items:flex-start;flex-direction:column}.teacher-page .panel{padding:16px}.material-downloads{margin-left:0}.teacher-download-group{flex-wrap:wrap}.teacher-login{margin:0 auto}}
+@media(max-width:480px){body:has(.teacher-page) .nav-brand-name{display:none}body:has(.teacher-page) .nav-actions{gap:4px}body:has(.teacher-page) .nav-actions .ghost-button{padding:6px}}

@@ -1,97 +1,41 @@
 import {test,expect} from '@playwright/test';
-import {typeSections,finalCode,finalLines,lesson04} from '../src/data/lessons/lesson04.js';
-import {lessons} from '../src/data/curriculum.js';
-
-const current=lessons.find(x=>x.id==='lesson-04');
-const key='js-akademiya-progress-v1';
-
-test('lesson 04 experiments, editable examples, Dark+ palette and clipboard work',async({page,context})=>{
+import {lesson04} from '../src/data/lessons/lesson04.js';
+import {dataTypeExercises} from '../src/data/exercises/dataTypes.js';
+const base='';
+test('all ten labs work, source markup stays safe, and navigation remains usable',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- await context.grantPermissions(['clipboard-read','clipboard-write']);
- await page.goto('/#/lesson-04');
- await expect(page.locator('.lesson04-welcome')).toHaveText('Salom, dasturchilar!');
- await expect(page.locator('#bugMount')).toBeHidden();
- await expect(page.locator('#theoryExtras')).not.toContainText('Dars maqsadi');
- await expect(page.locator('#tip')).toBeHidden();
- await page.locator('#typeName').fill('Aziza');await page.locator('#typeSurname').fill('Aliyeva');
- await expect(page.locator('#nameResult')).toHaveText('Aziza Aliyeva');
- await page.locator('#typeName').fill('<img src=x onerror=alert(1)>');
- await expect(page.locator('#nameCode img')).toHaveCount(0);
- await expect(page.locator('#sumResult')).toHaveText('15');
- await page.locator('#typeMode').selectOption('string');await expect(page.locator('#sumResult')).toHaveText('105');
- await page.locator('#typeA').fill('12');await expect(page.locator('#sumResult')).toHaveText('125');
- await page.locator('#typeMode').selectOption('number');await expect(page.locator('#sumResult')).toHaveText('17');
- await page.locator('#typeA').fill('');await expect(page.locator('#sumResult')).toContainText('kiriting');
- await page.locator('#attendanceToggle').click();await expect(page.locator('#attendanceResult')).toHaveText('false');
- await expect(page.locator('#attendanceToggle')).toHaveAttribute('aria-pressed','false');
- await page.locator('[data-copy-sample="0"]').click();
- expect((await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n')).toBe(typeSections[0].examples[0].code);
- await page.locator('[data-edit-sample="1"]').click();
- await expect(page.locator('#editor')).toHaveValue(typeSections[0].examples[1].code);
- await page.locator('#runCode').click();await expect(page.locator('#output')).toHaveText('Ali Karimov\n');
- const palette={keyword:'rgb(86, 156, 214)',string:'rgb(206, 145, 120)',number:'rgb(181, 206, 168)',variable:'rgb(156, 220, 254)',function:'rgb(220, 220, 170)',comment:'rgb(106, 153, 85)'};
- await page.locator('#editor').fill('let ism = "Ali";\nlet yosh = 16;\nconsole.log(ism); // izoh');
- for(const [token,color] of Object.entries(palette))await expect(page.locator(`#editor`).locator('..').locator(`.token-${token}`).first()).toHaveCSS('color',color);
- await expect(page.locator('#editor').locator('..').locator('pre')).toHaveCSS('background-color','rgb(30, 30, 30)');
- await page.reload();await expect(page.locator('#editor')).toHaveValue('let ism = "Ali";\nlet yosh = 16;\nconsole.log(ism); // izoh');
- await page.locator('#themeToggle').click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');
- await expect(page.locator('#editor').locator('..').locator('.token-string').first()).toHaveCSS('color',palette.string);
- await page.locator('#next').click();await expect(page.locator('#layout')).not.toHaveClass(/lesson04/);
- await expect(page.locator('#bugMount')).toBeVisible();
- expect(errors).toEqual([]);
+ await page.goto(base+'/learn/lesson-04');
+ await expect(page.locator('.lesson04-reading section')).toHaveCount(10);
+ await page.locator('#varBoxInput').fill('Aziza');await expect(page.locator('#varBoxConsole')).toHaveText('Aziza');
+ await page.locator('#strFirstName').fill('Aziza');await page.locator('#strLastName').fill('Aliyeva');await page.locator('#strAddSpace').check();await expect(page.locator('#strConsoleOut')).toContainText('Aziza Aliyeva');
+ await page.locator('#strAddSpace').uncheck();await expect(page.locator('#strConsoleOut')).toContainText('AzizaAliyeva');
+ await page.locator('#togglePhoneAnswerBtn').click();await expect(page.locator('#phoneAnswerBox')).toBeVisible();
+ await page.locator('#calcNum1').fill('12');await page.locator('#calcNum2').fill('3');await page.locator('[data-op="*"]').click();await expect(page.locator('#calcConsoleOut')).toHaveText('36');
+ await page.locator('[data-op="/"]').click();await page.locator('#calcNum2').fill('0');await expect(page.locator('#calcConsoleOut')).toContainText('Infinity');
+ await page.locator('#diffVal1').fill('10');await page.locator('#diffVal2').fill('5');await expect(page.locator('#diffNumRes')).toHaveText('15');await expect(page.locator('#diffStrRes')).toHaveText('"105"');
+ await page.locator('#boolAttended').uncheck();await expect(page.locator('#boolOut1')).toHaveText('false');
+ await page.locator('.null-tab-btn[data-state="string"]').click();await expect(page.locator('#nullCodeLine')).toContainText('+998901234567');
+ await page.locator('#carNameInput').fill('Malibu');await expect(page.locator('#carObjectOutput')).toContainText('Malibu');
+ await page.locator('.arr-fruit-btn[data-idx="2"]').click();await expect(page.locator('#arrConsoleOut')).toContainText('Uzum');
+ await page.locator('#typeofSelect').selectOption('4');await page.locator('#typeofRevealBtn').click();await expect(page.locator('#typeofResultVal')).toHaveText('"object"');
+ await page.locator('#shopName').fill('<img src=x onerror=alert(1)>');await page.locator('#shopPrice').fill('100000');await page.locator('#shopQty').fill('2');await page.locator('#shopDiscount').fill('10');await page.locator('#shopReceiptBtn').click();await expect(page.locator('#receiptBody')).toContainText('180');await expect(page.locator('#receiptBody img')).toHaveCount(0);
+ await page.locator('[data-edit-code]').first().click();await expect(page.locator('#editor')).not.toHaveValue('');
+ await page.goto(base+'/learn/lesson-03');await expect(page.locator('.lesson04-content')).toHaveCount(0);expect(errors).toEqual([]);
 });
-
-test('10-question quiz waits for submit, explains mistakes, retries, and persists 6 practices and completion',async({page})=>{
- await page.addInitScript(({key,ids})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({completed:['setup-03'],exerciseResults:Object.fromEntries(ids.map(id=>[id,{passed:true}]))}));},{key,ids:current.exerciseIds});
- await page.goto('/#/lesson-04');await page.locator('[data-tab="quiz"]').click();
- await expect(page.locator('#quizPanel fieldset')).toHaveCount(10);
- for(let i=0;i<10;i++){
-  await expect(page.locator(`#quizPanel input[name=q${i}]`)).toHaveCount(4);
-  await page.locator(`#quizPanel input[name=q${i}][value="${i===0?(lesson04.quiz[i].answer+1)%4:lesson04.quiz[i].answer}"]`).check();
- }
- await expect(page.locator('.quiz-summary')).toBeEmpty();
- await expect(page.locator('[data-feedback="0"]')).toBeEmpty();
- await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();
- await expect(page.locator('.quiz-summary')).toContainText('9/10');
- await expect(page.locator('.quiz-summary')).toContainText('Noto‘g‘ri: 1');
- await expect(page.locator('[data-feedback="0"]')).toContainText('Qo‘shtirnoq');
- await page.reload();await expect(page.locator('.quiz-summary')).toContainText('9/10');
- await page.getByRole('button',{name:'Testni qayta ishlash'}).click();
- await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);await expect(page.locator('.quiz-summary')).toBeEmpty();
- for(let i=0;i<10;i++)await page.locator(`#quizPanel input[name=q${i}][value="${lesson04.quiz[i].answer}"]`).check();
- await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();
- await expect(page.locator('.quiz-summary')).toContainText('10/10');
- await page.locator('[data-tab="practice"]').click();
- for(const input of await page.locator('#practiceTasks input').all())await input.check();
- await page.reload();await expect(page.locator('#practiceTasks input:checked')).toHaveCount(6);
- await expect(page.locator('#complete')).toBeEnabled();await page.locator('#complete').check();
- await page.reload();await expect(page.locator('#complete')).toBeChecked();
- await expect(page.locator('#lessonProgress')).toContainText('100%');
+test('12-question assessment and all 15 practice tasks persist and retry correctly',async({page})=>{
+ await page.goto(base+'/learn/lesson-04?tab=quiz');await expect(page.locator('#quizPanel fieldset')).toHaveCount(12);
+ for(let i=0;i<12;i++)await page.locator('#quizPanel input[name=q'+i+'][value="'+(i===0?0:lesson04.quiz[i].answer)+'"]').check();
+ await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();await expect(page.locator('.quiz-summary')).toContainText('11/12');await expect(page.locator('[data-feedback="0"]')).toContainText('8');
+ await page.reload();await expect(page.locator('.quiz-summary')).toContainText('11/12');await page.getByRole('button',{name:'Testni qayta ishlash'}).click();await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.locator('[data-tab="practice"]').click();await expect(page.locator('#practiceTasks input')).toHaveCount(15);for(const input of await page.locator('#practiceTasks input').all())await input.check();await expect(page.locator('.lesson04-task-progress')).toContainText('15/15');
+ await page.reload();await expect(page.locator('#practiceTasks input:checked')).toHaveCount(15);
+ await page.locator('[data-tab="notes"]').click();await page.locator('#notes').fill('Mening qaydim');await page.locator('.skill-checkbox').first().check();await page.reload();await expect(page.locator('#notes')).toHaveValue('Mening qaydim');await expect(page.locator('.skill-checkbox').first()).toBeChecked();
 });
-
-test('all teaching examples match actual JavaScript output and line descriptions',async({page})=>{
- await page.goto('/#/lesson-04');
- const examples=[...typeSections.flatMap(s=>s.examples),{code:finalCode,lines:finalLines,result:'string\nnumber\nboolean\nobject\nundefined'}];
- for(const example of examples)expect(example.lines).toHaveLength(example.code.split('\n').length);
- const results=await page.evaluate(async examples=>{
-  const {createExecution}=await import('/src/components/codeRunner.js');const results=[];
-  for(const x of examples){
-   const output=await new Promise(resolve=>{const lines=[];let execution;execution=createExecution({source:x.code,timeout:3000,onMessage:m=>{if(m.type==='log')lines.push(m.text);if(['ready','error','timeout'].includes(m.type)){resolve(m.type==='ready'?lines.join('\n'):m.text);execution.stop();}}});});
-   results.push(output);
-  }return results;
- },examples);
- expect(results).toEqual(examples.map(x=>x.result));
+test('algorithm reference solutions pass the exercise checker',async({page})=>{
+ await page.goto(base+'/learn/lesson-04?tab=exercise');
+ for(const exercise of dataTypeExercises){const card=page.locator('[data-exercise="'+exercise.id+'"]');await card.locator('textarea').fill(exercise.solution);await card.locator('[data-action="check"]').click();await expect(card.locator('.console')).toContainText('Barcha sinovlar o‘tdi!');}
 });
-
-test('lesson 04 fits mobile, tablet, desktop and both themes',async({page},testInfo)=>{
- await page.goto('/#/lesson-04');
- for(const width of [390,768,1440]){
-  await page.setViewportSize({width,height:900});
-  for(const theme of ['dark','light']){
-   await page.evaluate(theme=>document.documentElement.dataset.theme=theme,theme);
-   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-   await expect(page.locator('.lesson04-welcome')).toBeVisible();
-   await page.screenshot({path:testInfo.outputPath(`lesson04-${width}-${theme}.png`)});
-  }
- }
+test('lesson content fits mobile, tablet and desktop in both themes',async({page})=>{
+ await page.goto(base+'/learn/lesson-04');
+ for(const width of [390,768,1440]){await page.setViewportSize({width,height:900});for(const theme of ['dark','light']){await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await expect(page.locator('#kirish')).toBeVisible();}}
 });
