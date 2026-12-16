@@ -154,7 +154,7 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
         </div>
       </header>
 
-      <section class="dash-profile-card" aria-label="O‘quvchi profili">
+      <section id="profile" class="dash-profile-card" aria-label="O‘quvchi profili">
         <div class="dash-profile-main">
           <div class="dash-profile-avatar">
             ${
@@ -197,7 +197,7 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
         </div>
       </section>
 
-      <section class="dashboard-stats-grid" aria-label="Asosiy o‘zlashtirish ko‘rsatkichlari">
+      <section id="results" class="dashboard-stats-grid" aria-label="Asosiy o‘zlashtirish ko‘rsatkichlari">
         <div class="dash-stat-card">
           <span>Bajarilgan darslar</span>
           <strong class="tabular-nums">${completedCount} / ${totalLessons}</strong>

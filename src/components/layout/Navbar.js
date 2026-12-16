@@ -1,10 +1,17 @@
 import { siteConfig } from '../../config/site.js';
 import { escapeHTML } from '../lessonText.js';
 import { openModal, closeModal } from '../ui/index.js';
-import { openProfileModal } from '../ProfileModal.js';
 import { lessons, exercises } from '../../data/curriculum.js';
 import { navigateTo } from '../../lib/router.js';
-import {teacherProfile,logoutTeacher} from '../../services/teacherService.js';
+import {teacherProfile,logoutTeacher,hasResolvedSession} from '../../services/teacherService.js';
+
+function renderUserMenu({ avatarVisual, profileName, profileEmail, isAdmin }) {
+  const links = isAdmin
+    ? '<a role="menuitem" class="nav-profile-item" href="/teacher" data-route="/teacher">Ustoz paneli</a>'
+    : '<a role="menuitem" class="nav-profile-item" href="/dashboard#profile" data-route="/dashboard#profile">Mening profilim</a><a role="menuitem" class="nav-profile-item" href="/dashboard#results" data-route="/dashboard#results">Mening natijalarim</a>';
+  return `<div class="nav-profile-wrap"><button type="button" id="navProfileBtn" class="nav-profile-btn" aria-label="${isAdmin ? 'Ustoz' : 'Profil'} menyusi" aria-haspopup="menu" aria-expanded="false" title="Profil">${avatarVisual}</button><div id="navProfileMenu" class="nav-profile-menu hidden" role="menu" aria-label="${isAdmin ? 'Ustoz' : 'Profil'} menyusi"><div class="nav-profile-head"><div class="nav-profile-thumb">${avatarVisual}</div><div class="nav-profile-meta"><strong>${escapeHTML(profileName)}</strong><span>${escapeHTML(profileEmail)}</span></div></div><div class="nav-profile-divider"></div>${links}<button type="button" role="menuitem" class="nav-profile-item" id="navTeacherLogout">Chiqish</button></div></div>`;
+}
+
 
 function getInitials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -24,15 +31,18 @@ export function renderNavbar({ route, state }) {
     return false;
   };
 
-  const themeLabel = state.theme === 'dark' ? '☀ Yorug‘' : '☾ Tungi';
+  const themeLabel = state.theme === 'dark' ? "Yorug'" : "Qorong'i";
+  const themeIcon = state.theme === 'dark'
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>';
   const continueTarget = `/learn/${state.lastLesson || 'setup-01'}`;
   const isHome = route.page === 'home';
-  const user=teacherProfile(),teacher=user?.role==='admin'?user:null;
-  const profile = user?{...state?.profile,fullName:user.name,goal:teacher?'O‘qituvchi':'O‘quvchi'}:state?.profile || { fullName: '', goal: '', bio: '', avatar: '' };
+  const user=teacherProfile(),isAdmin=user?.role==='admin',isStudent=user?.role==='student',isGuest=hasResolvedSession()&&!user;
+  const profile = user?{...state?.profile,fullName:user.name,goal:isAdmin?'Ustoz':'O‘quvchi'}:state?.profile || { fullName: '', goal: '', bio: '', avatar: '' };
   const avatarSrc = user?.photo || profile.avatar || '';
-  const profileName = profile.fullName || '';
+  const profileName = user?.name || '';
   const initials = getInitials(profileName);
-  const hasProfile = Boolean(profile.fullName || profile.avatar || profile.goal || profile.bio);
+  const profileEmail = user?.email || user?.login || (isAdmin ? 'Administrator' : '');
 
   const avatarVisual = avatarSrc
     ? `<img class="nav-profile-avatar" src="${escapeHTML(avatarSrc)}" alt="${escapeHTML(profileName || 'Profil rasmi')}" />`
@@ -41,7 +51,7 @@ export function renderNavbar({ route, state }) {
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
 
   return `
-    <header class="site-navbar">
+    <header class="site-navbar" data-auth-ready="${hasResolvedSession()?'true':'false'}">
       <div class="site-navbar-inner">
         <div class="nav-left-group">
           <a href="/" data-route="/" class="nav-brand">
@@ -68,63 +78,20 @@ export function renderNavbar({ route, state }) {
         }
 
         <div class="nav-actions">
-          <button type="button" id="globalSearchBtn" class="ghost-button nav-icon-btn" aria-label="Dars va masalalarni qidirish" title="Qidiruv">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span class="nav-search-text">Qidiruv</span>
+          <button type="button" id="globalSearchBtn" class="ghost-button nav-icon-btn nav-utility-btn" aria-label="Qidiruv" title="Qidiruv">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           </button>
-          <button type="button" id="themeToggle" class="ghost-button">${themeLabel}</button>
-          ${!user?'<div class="nav-auth-links"><a href="/auth" data-route="/auth" class="ghost-button nav-auth-link">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button nav-auth-link">Ro‘yxatdan o‘tish</a></div>':''}
-          ${
-            route.page !== 'learn'
-              ? `<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-continue-btn">O‘qishni davom ettirish</a>`
-              : ''
-          }
-          <div class="nav-profile-wrap">
-            <button
-              type="button"
-              id="navProfileBtn"
-              class="nav-profile-btn ${route.page === 'dashboard' ? 'is-active' : ''}"
-              aria-label="Profil menyusini ochish"
-              aria-expanded="false"
-              aria-haspopup="menu"
-              title="${escapeHTML(profileName || 'Profil va o‘quv paneli')}"
-            >
-              ${avatarVisual}
-            </button>
-            <div id="navProfileMenu" class="nav-profile-menu hidden" role="menu" aria-label="Profil va boshqaruv menyusi">
-              <div class="nav-profile-head">
-                <div class="nav-profile-thumb">${avatarVisual}</div>
-                <div class="nav-profile-meta">
-                  <strong>${escapeHTML(profileName || 'O‘quvchi profili')}</strong>
-                  <span>${escapeHTML(profile.goal || (hasProfile ? 'JavaScript Akademiya o‘quvchisi' : 'Profil yaratilmagan'))}</span>
-                </div>
-              </div>
-              <a href="/teacher" data-route="/teacher" class="nav-profile-item" role="menuitem">${teacher?'O‘qituvchi kabineti':'O‘qituvchi sifatida kirish'}</a>
-              ${!user?'<a href="/auth" data-route="/auth" class="nav-profile-item" role="menuitem">Hisobga kirish</a>':'<button type="button" id="navTeacherLogout" class="nav-profile-item" role="menuitem">Hisobdan chiqish</button>'}
-              <button type="button" id="navEditProfileBtn" class="nav-profile-edit-btn ${teacher?'hidden':''}" role="menuitem">
-                ${hasProfile ? 'Profilni tahrirlash' : 'Profil yaratish'}
-              </button>
-              <div class="nav-profile-divider"></div>
-              <a href="/dashboard" data-route="/dashboard" class="nav-profile-item ${route.page === 'dashboard' ? 'is-active' : ''}" role="menuitem">
-                <span>O‘quv paneli</span>
-              </a>
-              <button type="button" id="navKonspektBtn" class="nav-profile-item" role="menuitem">
-                <span>Konspekt</span>
-              </button>
-              <button type="button" id="navExportBtn" class="nav-profile-item" role="menuitem">
-                <span>↓ Natijani saqlash</span>
-              </button>
-              <label class="nav-profile-item nav-profile-upload" for="navImportFile" role="menuitem" tabindex="0">
-                <span>↑ Tiklash</span>
-              </label>
-              <input id="navImportFile" type="file" accept="application/json" hidden />
-            </div>
+          <button type="button" id="themeToggle" class="ghost-button nav-icon-btn nav-utility-btn" aria-label="${themeLabel}" title="${themeLabel}">${themeIcon}</button>
+          <div class="nav-state-actions" aria-hidden="${hasResolvedSession()?'false':'true'}">
+            ${isGuest?'<a href="/auth" data-route="/auth" class="ghost-button nav-auth-link nav-secondary-action">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button nav-auth-link nav-primary-action">Ro‘yxatdan o‘tish</a>':''}
+            ${isStudent?`<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-primary-action">O‘qishni davom ettirish</a>${renderUserMenu({avatarVisual,profileName,profileEmail,isAdmin:false})}`:''}
+            ${isAdmin?`<a href="/teacher" data-route="/teacher" class="primary-button nav-primary-action">Ustoz paneli</a>${renderUserMenu({avatarVisual,profileName,profileEmail,isAdmin:true})}`:''}
           </div>
           <button type="button" id="navMobileToggle" class="icon-button nav-mobile-btn" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
         </div>
       </div>
 
-      <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobil navigatsiya">
+      <div id="mobileNavDrawer" class="mobile-nav-drawer hidden" aria-label="Mobil navigatsiya" aria-hidden="true" inert>
         ${
           isHome
             ? `<nav class="mobile-nav-links">
@@ -142,12 +109,9 @@ export function renderNavbar({ route, state }) {
         }
         <div class="mobile-nav-actions">
           <button type="button" id="mobileSearchBtn" class="ghost-button">Qidiruv</button>
-          ${!user?'<a href="/auth" data-route="/auth" class="ghost-button">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button">Ro‘yxatdan o‘tish</a>':''}
-          ${
-            route.page !== 'learn'
-              ? `<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button">O‘qishni davom ettirish</a>`
-              : ''
-          }
+          ${isGuest?'<a href="/auth" data-route="/auth" class="ghost-button">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button">Ro‘yxatdan o‘tish</a>':''}
+          ${isStudent?`<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button">O‘qishni davom ettirish</a><a href="/dashboard#profile" data-route="/dashboard#profile" class="mobile-nav-link">Mening profilim</a><a href="/dashboard#results" data-route="/dashboard#results" class="mobile-nav-link">Mening natijalarim</a><button type="button" class="ghost-button" data-mobile-logout>Chiqish</button>`:''}
+          ${isAdmin?'<a href="/teacher" data-route="/teacher" class="primary-button">Ustoz paneli</a><button type="button" class="ghost-button" data-mobile-logout>Chiqish</button>':''}
         </div>
       </div>
     </header>
@@ -236,7 +200,7 @@ export function openGlobalSearchModal() {
 
 let navDocController = null;
 
-export function bindNavbarEvents(container, { route, state, onToggleTheme, onSaveProfile, onExport, onImportFile, notify }) {
+export function bindNavbarEvents(container, { onToggleTheme, notify }) {
   navDocController?.abort();
   navDocController = new AbortController();
   const { signal } = navDocController;
@@ -252,16 +216,20 @@ export function bindNavbarEvents(container, { route, state, onToggleTheme, onSav
     mobileSearchBtn.addEventListener('click', () => {
       const drawer = container.querySelector('#mobileNavDrawer');
       drawer?.classList.add('hidden');
+      drawer?.setAttribute('aria-hidden', 'true');
+      drawer?.setAttribute('inert', '');
+      container.querySelector('#navMobileToggle')?.setAttribute('aria-expanded', 'false');
       openGlobalSearchModal();
     });
   }
 
   const profileBtn = container.querySelector('#navProfileBtn');
   const profileMenu = container.querySelector('#navProfileMenu');
-  const closeProfileMenu = () => {
+  const closeProfileMenu = (restoreFocus = false) => {
     if (!profileMenu || !profileBtn) return;
     profileMenu.classList.add('hidden');
     profileBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) profileBtn.focus();
   };
 
   if (profileBtn && profileMenu) {
@@ -270,6 +238,7 @@ export function bindNavbarEvents(container, { route, state, onToggleTheme, onSav
       const opening = profileMenu.classList.contains('hidden');
       profileMenu.classList.toggle('hidden', !opening);
       profileBtn.setAttribute('aria-expanded', String(opening));
+      if (opening) profileMenu.querySelector('[role="menuitem"]')?.focus();
     });
 
     profileMenu.addEventListener('click', event => {
@@ -289,55 +258,10 @@ export function bindNavbarEvents(container, { route, state, onToggleTheme, onSav
     document.addEventListener(
       'keydown',
       event => {
-        if (event.key === 'Escape') closeProfileMenu();
+        if (event.key === 'Escape' && !profileMenu.classList.contains('hidden')) closeProfileMenu(true);
       },
       { signal }
     );
-  }
-
-  const editProfileBtn = container.querySelector('#navEditProfileBtn');
-  container.querySelector('#navTeacherLogout')?.addEventListener('click',async()=>{closeProfileMenu();try{await logoutTeacher();navigateTo('/auth');}catch(error){notify(error.message);}});
-  if (editProfileBtn) {
-    editProfileBtn.addEventListener('click', () => {
-      closeProfileMenu();
-      openProfileModal({
-        profile: state?.profile,
-        notify,
-        onSave: nextProfile => onSaveProfile?.(nextProfile)
-      });
-    });
-  }
-
-  const konspektBtn = container.querySelector('#navKonspektBtn');
-  if (konspektBtn) {
-    konspektBtn.addEventListener('click', () => {
-      closeProfileMenu();
-      if (route?.page === 'learn') {
-        window.dispatchEvent(new CustomEvent('akademiya:toggle-konspekt'));
-      } else {
-        navigateTo(`/learn/${state?.lastLesson || 'setup-01'}`);
-        setTimeout(() => window.dispatchEvent(new CustomEvent('akademiya:toggle-konspekt')), 90);
-      }
-    });
-  }
-
-  const exportBtn = container.querySelector('#navExportBtn');
-  if (exportBtn) {
-    exportBtn.addEventListener('click', () => {
-      closeProfileMenu();
-      onExport?.();
-    });
-  }
-
-  const importInput = container.querySelector('#navImportFile');
-  if (importInput) {
-    importInput.addEventListener('change', async event => {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      closeProfileMenu();
-      await onImportFile?.(file);
-      event.target.value = '';
-    });
   }
 
   const mobileToggle = container.querySelector('#navMobileToggle');
@@ -346,14 +270,34 @@ export function bindNavbarEvents(container, { route, state, onToggleTheme, onSav
     mobileToggle.addEventListener('click', () => {
       const opening = drawer.classList.contains('hidden');
       drawer.classList.toggle('hidden', !opening);
+      drawer.setAttribute('aria-hidden', String(!opening));
+      drawer.toggleAttribute('inert', !opening);
       mobileToggle.setAttribute('aria-expanded', String(opening));
+      mobileToggle.setAttribute('aria-label', opening ? 'Menyuni yopish' : 'Menyuni ochish');
     });
     drawer.addEventListener('click', event => {
       if (event.target.closest('a')) {
         drawer.classList.add('hidden');
+        drawer.setAttribute('aria-hidden', 'true');
+        drawer.setAttribute('inert', '');
         mobileToggle.setAttribute('aria-expanded', 'false');
       }
     });
+    container.querySelectorAll('[data-mobile-logout]').forEach(button => button.addEventListener('click', async () => {
+      drawer.classList.add('hidden'); drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('inert', ''); mobileToggle.setAttribute('aria-expanded', 'false');
+      try { await logoutTeacher(); navigateTo('/auth'); } catch (error) { notify(error.message); }
+    }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden'); drawer.setAttribute('aria-hidden', 'true'); drawer.setAttribute('inert', ''); mobileToggle.setAttribute('aria-expanded', 'false'); mobileToggle.focus();
+      }
+    }, { signal });
+    document.addEventListener('click', event => {
+      if (!drawer.classList.contains('hidden') && !event.target.closest('.site-navbar-inner') && !event.target.closest('#mobileNavDrawer')) {
+        drawer.classList.add('hidden'); drawer.setAttribute('aria-hidden', 'true'); mobileToggle.setAttribute('aria-expanded', 'false');
+        drawer.setAttribute('inert', '');
+      }
+    }, { signal });
   }
 }
 

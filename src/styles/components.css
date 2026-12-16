@@ -149,6 +149,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  flex-wrap: nowrap;
+  min-width: 0;
 }
 
 .nav-left-group {
@@ -165,6 +167,7 @@
   gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .nav-back-home {
@@ -245,7 +248,16 @@
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
+
+.nav-state-actions { display:flex; align-items:center; gap:10px; min-height:40px; }
+.site-navbar[data-auth-ready="false"] .nav-state-actions { visibility:hidden; }
+.nav-actions .nav-utility-btn { width:40px; height:40px; min-width:40px; min-height:40px; padding:0; display:inline-grid; place-items:center; }
+.nav-utility-btn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.nav-state-actions .nav-primary-action,.nav-state-actions .nav-secondary-action { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }
+.nav-secondary-action { background:transparent; border:1px solid var(--border-strong); }
 
 .nav-auth-links{display:flex;align-items:center;gap:6px}
 
@@ -266,6 +278,8 @@
   min-height: 38px;
   padding: 6px 10px;
 }
+
+.nav-mobile-btn { width:40px; height:40px; min-width:40px; padding:0; align-items:center; justify-content:center; }
 
 .mobile-nav-drawer {
   border-top: 1px solid var(--border);

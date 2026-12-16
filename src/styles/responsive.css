@@ -37,19 +37,14 @@
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
   .nav-links,
-  .nav-back-home,
-  .nav-continue-btn {
+  .nav-back-home {
     display: none;
   }
 
   .nav-mobile-btn {
     display: inline-flex;
-  }
-
-  .nav-auth-links {
-    display: none;
   }
 
   .weeks-grid,
@@ -138,6 +133,12 @@
   .nav-brand-name {
     font-size: 14.5px;
   }
+
+  .nav-actions { gap:6px; }
+  .nav-state-actions { gap:0; }
+  .nav-state-actions .nav-secondary-action { display:none; }
+  .nav-state-actions .nav-primary-action { min-height:40px; padding:7px 10px; font-size:12px; }
+  .nav-mobile-btn { min-height:40px; }
 
   .nav-profile-menu {
     width: min(268px, calc(100vw - 24px));
@@ -236,6 +237,15 @@
   .exercise-actions button {
     flex: 1;
   }
+}
+
+@media (max-width: 480px) {
+  .site-navbar-inner { padding-left:10px; padding-right:10px; gap:5px; }
+  .nav-brand { gap:6px; }
+  .nav-brand-name { display:none; }
+  .nav-actions { gap:4px; }
+  .nav-actions .nav-utility-btn { width:36px; height:36px; min-width:36px; min-height:36px; }
+  .nav-state-actions .nav-primary-action { max-width:130px; overflow:hidden; text-overflow:ellipsis; }
 }
 
 @media (prefers-reduced-motion: reduce) {

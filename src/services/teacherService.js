@@ -1,5 +1,5 @@
-let teacher=null,sessionRevision=0;
-const update=session=>{sessionRevision++;teacher=session.authenticated?session.profile:null;window.dispatchEvent(new CustomEvent('akademiya:teacher-session'));return teacher;};
+let teacher=null,sessionRevision=0,sessionLoaded=false;
+const update=session=>{sessionRevision++;sessionLoaded=true;teacher=session.authenticated?session.profile:null;window.dispatchEvent(new CustomEvent('akademiya:teacher-session'));return teacher;};
 async function api(url,options){
  let response;try{response=await fetch(url,{credentials:'same-origin',...options});}catch{throw Error('Server bilan bog‘lanib bo‘lmadi.');}
  let data;try{data=await response.json();}catch{throw Error('Server ishlamayapti. Sahifani yangilab ko‘ring.');}
@@ -7,6 +7,7 @@ async function api(url,options){
 }
 export const teacherProfile=()=>teacher;
 export const currentUser=()=>teacher;
+export const hasResolvedSession=()=>sessionLoaded;
 export async function loginAdmin(login,password){return update(await api('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login,password})}));}
 export async function googleConfig(){return api('/api/auth/google/config');}
 export async function googleSignIn(credential,nonce,state){const data=await api('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential,nonce,state})});if(data.authenticated)update(data);return data;}
