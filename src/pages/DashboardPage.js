@@ -138,9 +138,53 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
   const profile = state.profile || { fullName: '', goal: '', bio: '', avatar: '' };
   const hasProfile = Boolean(profile.fullName || profile.avatar || profile.goal || profile.bio);
   const initials = getInitials(profile.fullName);
-  const weakTopicRows=Object.entries(state.records||{}).flatMap(([lessonId,record])=>{const tests=Object.values(record?.tests||{}).sort((a,b)=>(Date.parse(b.at)||0)-(Date.parse(a.at)||0)),latest=tests[0];return latest?Object.entries(latest.byTopic||{}).filter(([,topic])=>topic.total&&topic.correct/topic.total<0.7).map(([topicId,topic])=>({lessonId,topicId,name:topic.name,attemptId:latest.attemptId})):[];});
-  const labels={mastered:'O‘zlashtirildi',review:'Takrorlash kerak',help:'Takrorlash kerak — ustozdan yordam so‘rang'};
-  const weakTopicsHTML=`<section class="panel"><h2>Darslar bo‘yicha tahlil va o‘zlashtirish</h2><div class="review-lesson-list">${lessons.map(lesson=>{const topics=weakTopicRows.filter(t=>t.lessonId===lesson.id);return `<article><h3><a href="/review/${lesson.id}" data-route="/review/${lesson.id}">${escapeHTML(lesson.title)}</a></h3>${topics.length?`<ul>${topics.map(t=>{const status=state.mastery?.[lesson.id]?.[t.topicId];return `<li>${escapeHTML(t.name)} · ${escapeHTML(labels[status?.status]||'Yangi')}${status?` (${status.lastScore}%, ${status.rounds}/3 bosqich)`:''}</li>`;}).join('')}</ul>`:'<p class="muted">Zaif mavzu qayd etilmagan.</p>'}</article>`;}).join('')}</div></section>`;
+  const weakTopicRows = Object.entries(state.records || {}).flatMap(([lessonId, record]) => {
+    const tests = Object.values(record?.tests || {}).sort((a, b) => (Date.parse(b.at) || 0) - (Date.parse(a.at) || 0));
+    const latest = tests[0];
+    return latest
+      ? Object.entries(latest.byTopic || {})
+          .filter(([, topic]) => topic.total && topic.correct / topic.total < 0.7)
+          .map(([topicId, topic]) => ({ lessonId, topicId, name: topic.name, attemptId: latest.attemptId }))
+      : [];
+  });
+  const labels = {
+    mastered: 'O‘zlashtirildi',
+    review: 'Takrorlash kerak',
+    help: 'Takrorlash kerak — ustozdan yordam so‘rang'
+  };
+  const lessonsWithTopics = lessons.filter(lesson => weakTopicRows.some(t => t.lessonId === lesson.id));
+  const renderLessonReviewRow = lesson => {
+    const topics = weakTopicRows.filter(t => t.lessonId === lesson.id);
+    return `<article><h3><a href="/review/${lesson.id}" data-route="/review/${lesson.id}">${escapeHTML(lesson.title)}</a></h3>${
+      topics.length
+        ? `<ul>${topics
+            .map(t => {
+              const status = state.mastery?.[lesson.id]?.[t.topicId];
+              return `<li>${escapeHTML(t.name)} · ${escapeHTML(labels[status?.status] || 'Yangi')}${
+                status ? ` (${status.lastScore}%, ${status.rounds}/3 bosqich)` : ''
+              }</li>`;
+            })
+            .join('')}</ul>`
+        : '<p class="muted">Zaif mavzu qayd etilmagan.</p>'
+    }</article>`;
+  };
+  const weakTopicsHTML = `
+    <section class="dash-panel" style="margin-bottom:24px">
+      <div class="dash-panel-head">
+        <h2>Mavzular bo‘yicha tahlil va o‘zlashtirish</h2>
+        <span class="muted tabular-nums">${lessonsWithTopics.length ? `${lessonsWithTopics.length} ta darsda takrorlash bor` : 'Barcha mavzular me’yorda'}</span>
+      </div>
+      ${
+        lessonsWithTopics.length
+          ? `<div class="review-lesson-list">${lessonsWithTopics.map(renderLessonReviewRow).join('')}</div>`
+          : '<p class="muted" style="margin:0 0 12px">Mini-testlar topshirilgach, zaif mavzular shu yerda jamlanadi va AI tahlilga tezkor havola ochiladi.</p>'
+      }
+      <details style="margin-bottom:0">
+        <summary>Barcha darslar bo‘yicha tahlil (${lessons.length} ta dars)</summary>
+        <div class="review-lesson-list" style="margin-top:10px">${lessons.map(renderLessonReviewRow).join('')}</div>
+      </details>
+    </section>
+  `;
 
   container.innerHTML = `
     <main class="site-main page-container">

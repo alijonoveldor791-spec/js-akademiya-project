@@ -84,7 +84,7 @@ export function renderNavbar({ route, state }) {
             ${isStudent?`<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-primary-action">O‘qishni davom ettirish</a><a href="/dashboard#profile" data-route="/dashboard#profile" class="ghost-button nav-mobile-link">Mening profilim</a><a href="/dashboard#results" data-route="/dashboard#results" class="ghost-button nav-mobile-link">Mening natijalarim</a><button type="button" class="ghost-button nav-mobile-link" data-mobile-logout>Chiqish</button>`:''}
             ${isAdmin?'<a href="/teacher" data-route="/teacher" class="primary-button nav-primary-action">Ustoz paneli</a><button type="button" class="ghost-button nav-mobile-link" data-mobile-logout>Chiqish</button>':''}
           </div>
-          <button type="button" id="navMobileToggle" class="icon-button nav-mobile-btn" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+          <button type="button" id="navMobileToggle" class="icon-button nav-mobile-btn" aria-label="Menyuni ochish" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         </div>
       </div>
 

@@ -4,8 +4,8 @@ import {apiPlugin} from './server/vite-plugin.mjs';
 export default defineConfig({
   plugins:[apiPlugin()],
   server: {
-    host: '127.0.0.1',
-    port: 54149,
+    host: '0.0.0.0',
+    port: 3000,
     strictPort: true,
     allowedHosts: true,
     fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.local/**']},

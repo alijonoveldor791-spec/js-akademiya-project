@@ -52,14 +52,14 @@ export function renderAuthorPage(container, { notify }) {
         <div>
           <div class="home-kicker">Muallif</div>
           <h1>Loyiha muallifi haqida</h1>
-          <p>Ushbu sahifa <code>src/config/author.js</code> konfiguratsiya fayli asosida ishlaydi. Shaxsiy ma’lumotlar oldindan to‘qib chiqarilmaydi — faqat kiritilgan haqiqiy ma’lumotlar ko‘rsatiladi.</p>
+          <p>JavaScript Akademiya o‘quv platformasining tuzuvchisi, ta’lim yondashuvi va bog‘lanish ma’lumotlari.</p>
         </div>
         <button type="button" id="toggleAuthorEditorBtn" class="ghost-button">Ma’lumotlarni tahrirlash</button>
       </header>
 
       <section id="authorConfigEditor" class="author-editor-panel hidden">
-        <h2>Mahalliy ko‘rish uchun ma’lumot kiritish</h2>
-        <p class="muted">Doimiy saqlash uchun ushbu qiymatlarni <code>src/config/author.js</code> fayliga yozing. Bu forma brauzerda darhol ko‘rib chiqish imkonini beradi.</p>
+        <h2>Muallif ma’lumotlarini tahrirlash</h2>
+        <p class="muted">Kiritilgan o‘zgarishlar brauzeringizda saqlanadi va sahifada darhol ko‘rinadi.</p>
         <form id="authorPreviewForm" class="author-form-grid">
           <label>To‘liq ism-familiya<input name="fullName" value="${escapeHTML(data.fullName)}" placeholder="Masalan: Ism Familiya" /></label>
           <label>Kasbi yoki mutaxassisligi<input name="profession" value="${escapeHTML(data.profession)}" placeholder="Masalan: Frontend dasturchi / o‘qituvchi" /></label>
@@ -72,7 +72,7 @@ export function renderAuthorPage(container, { notify }) {
           <label>Veb-sayt (URL)<input name="website" type="url" value="${escapeHTML(data.website)}" placeholder="https://..." /></label>
           <div class="author-form-actions author-form-full">
             <button type="submit" class="primary-button">Saqlash va ko‘rish</button>
-            ${isPreview ? '<button type="button" id="resetAuthorPreviewBtn" class="ghost-button">Konfiguratsiyaga qaytarish</button>' : ''}
+            ${isPreview ? '<button type="button" id="resetAuthorPreviewBtn" class="ghost-button">Asl holatga qaytarish</button>' : ''}
           </div>
         </form>
       </section>
@@ -87,7 +87,7 @@ export function renderAuthorPage(container, { notify }) {
             }
           </div>
           <h2>${data.fullName ? escapeHTML(data.fullName) : 'Ism-familiya kiritilmagan'}</h2>
-          <p class="author-role">${data.profession ? escapeHTML(data.profession) : 'Mutaxassislik: src/config/author.js da belgilanadi'}</p>
+          <p class="author-role">${data.profession ? escapeHTML(data.profession) : 'Mutaxassislik belgilanmagan'}</p>
           <p class="author-short-intro">${data.shortIntro ? escapeHTML(data.shortIntro) : 'Qisqacha tanishtiruv matni kiritilgach bu yerda ko‘rinadi.'}</p>
 
           ${
@@ -107,7 +107,7 @@ export function renderAuthorPage(container, { notify }) {
             <p>${
               data.biography
                 ? escapeHTML(data.biography)
-                : 'Muallifning dasturlash va ta’limga oid faoliyati haqidagi matn hali kiritilmagan. Uni <code>src/config/author.js</code> faylidagi <code>biography</code> maydoniga yoki yuqoridagi «Ma’lumotlarni tahrirlash» tugmasi orqali kiritish mumkin.'
+                : 'Muallifning dasturlash va ta’limga oid faoliyati haqidagi ma’lumot hozircha qisqacha tanishtiruv bilan cheklangan.'
             }</p>
           </section>
 
@@ -116,7 +116,7 @@ export function renderAuthorPage(container, { notify }) {
             <p>${
               data.purpose
                 ? escapeHTML(data.purpose)
-                : 'JavaScript Akademiya o‘zbek tilida tizimli dasturlash darsliklari va brauzer ichidagi interaktiv kod laboratoriyasini bitta qulay platformada birlashtirish uchun yaratilgan. Muallifning shaxsiy izohini <code>purpose</code> maydonida kengaytirish mumkin.'
+                : 'JavaScript Akademiya o‘zbek tilida tizimli dasturlash darsliklari va brauzer ichidagi interaktiv kod laboratoriyasini bitta qulay platformada birlashtirish uchun yaratilgan.'
             }</p>
           </section>
 
@@ -139,7 +139,7 @@ export function renderAuthorPage(container, { notify }) {
                   `
                     )
                     .join('')}</div>`
-                : `<p class="muted">Hozircha boshqa loyihalar kiritilmagan. Kelajakda ularni <code>src/config/author.js</code> dagi <code>projects</code> massiviga kartochka sifatida qo‘shish mumkin.</p>`
+                : `<p class="muted">Qo‘shimcha loyihalar ro‘yxati tez orada qo‘shiladi.</p>`
             }
           </section>
 
@@ -155,7 +155,7 @@ export function renderAuthorPage(container, { notify }) {
                       )
                       .join('')}
                   </div>`
-                : `<p class="muted">Aloqa ma’lumotlari (<code>email</code>, <code>github</code>, <code>telegram</code>) hali kiritilmagan. Bo‘sh havolalar ko‘rsatilmaydi.</p>`
+                : `<p class="muted">Aloqa ma’lumotlari hozircha kiritilmagan.</p>`
             }
           </section>
         </div>
@@ -192,7 +192,7 @@ export function renderAuthorPage(container, { notify }) {
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       localStorage.removeItem(AUTHOR_PREVIEW_KEY);
-      notify('Konfiguratsiya holatiga qaytarildi');
+      notify('Asl holatga qaytarildi');
       renderAuthorPage(container, { notify });
     });
   }

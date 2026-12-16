@@ -116,21 +116,31 @@ export function renderCoursesPage(container, { state, persist }) {
       <header class="page-header">
         <div class="home-kicker">Kurslar katalogi</div>
         <h1>Mavjud dasturlash kurslari</h1>
-        <p>JavaScript Akademiya hozirda noldan amaliy veb-dasturlashgacha olib boruvchi to‘liq JavaScript kursini taqdim etadi. Kelajakdagi yangi yo‘nalishlar alohida ma’lumotlar moduli orqali kengaytiriladi.</p>
+        <p>JavaScript Akademiya noldan amaliy veb-dasturlashgacha olib boruvchi to‘liq o‘quv kursini taqdim etadi. Har bir mavzu nazariya, kod laboratoriyasi va amaliy masalalar bilan mustahkamlanadi.</p>
       </header>
 
       <section class="courses-catalog">
         ${dynamicCourses.map(renderCourseCard).join('')}
       </section>
 
-      <section class="courses-extensible-note">
-        <h2>Kelajakdagi kurslar arxitekturasi</h2>
-        <p class="muted">Yangi dasturlash kurslari <code>src/config/courses.js</code> faylida modulli obyekt sifatida qo‘shish uchun tayyorlangan. Hali ishlab chiqilmagan kurslar tayyor kurs sifatida ko‘rsatilmaydi.</p>
+      <section class="courses-structure-strip" aria-label="O‘quv tuzilmasi">
+        <div>
+          <strong>0-modul · Tayyorgarlik</strong>
+          <span>VS Code, Node.js, DevTools va dastlabki loyihani sozlash (6 dars).</span>
+        </div>
+        <div>
+          <strong>12 haftalik asosiy dastur</strong>
+          <span>O‘zgaruvchilar, algoritmlar, DOM, ES6+ va asinxron JavaScript (47 dars).</span>
+        </div>
+        <div>
+          <strong>Amaliyot va mini-loyihalar</strong>
+          <span>62 ta avtomatik tekshiriladigan masala, mini-testlar va 3 ta real veb-ilova.</span>
+        </div>
       </section>
 
       <section class="courses-curriculum-section" id="curriculum">
         <div class="home-section-head">
-          <h2>To‘liq o‘quv dasturi (54 ta dars)</h2>
+          <h2>To‘liq o‘quv dasturi (53 ta dars)</h2>
           <p>O‘quv rejasini ixcham modullar yoki haftalik sur’at bo‘yicha ko‘rib, istalgan darsni bevosita ochishingiz mumkin.</p>
         </div>
 

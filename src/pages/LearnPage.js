@@ -247,16 +247,16 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     compEl.innerHTML = `<div class="video-companion">
       <h3>Video ostidagi o‘quv materiallari</h3>
       <div class="video-comp-grid">
-        <div class="sim-card"><span class="visual-kicker">DARS KONSPEKTI</span><p>${f(currentLesson.concept)}</p><p class="muted">${f(currentLesson.principle || currentLesson.explain || '')}</p></div>
-        <div class="sim-card"><span class="visual-kicker">ASOSIY KOD NAMUNASI</span><pre class="code-sample"><code>${highlightJavaScript(currentLesson.code || '// Amaliy bosqich')}</code></pre></div>
+        <div class="sim-card"><span class="visual-kicker">Dars konspekti</span><p>${f(currentLesson.concept)}</p><p class="muted">${f(currentLesson.principle || currentLesson.explain || '')}</p></div>
+        <div class="sim-card"><span class="visual-kicker">Asosiy kod namunasi</span><pre class="code-sample"><code>${highlightJavaScript(currentLesson.code || '// Amaliy bosqich')}</code></pre></div>
       </div>
       ${visual ? `<div class="diagram-stage">${renderDiagramSVG(visual.diagram, visual.alt)}</div>` : ''}
       ${
         currentLesson.week === 0
           ? ''
           : `<div class="video-comp-grid">
-               <div class="sim-card"><span class="visual-kicker">AMALIY MASHQLAR</span><ul>${currentLesson.practices.map(p => `<li><b>${escapeHTML(p.level)}:</b> ${f(p.task)}</li>`).join('')}</ul></div>
-               <div class="sim-card"><span class="visual-kicker">UY VAZIFASI</span><p>${f(currentLesson.home)}</p></div>
+               <div class="sim-card"><span class="visual-kicker">Amaliy mashqlar</span><ul>${currentLesson.practices.map(p => `<li><b>${escapeHTML(p.level)}:</b> ${f(p.task)}</li>`).join('')}</ul></div>
+               <div class="sim-card"><span class="visual-kicker">Uy vazifasi</span><p>${f(currentLesson.home)}</p></div>
              </div>`
       }
     </div>`;
@@ -496,7 +496,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
     if (lesson.id !== 'lesson-04') {
       $('bugMount').innerHTML =
-        '<section class="panel"><div class="learning-label">XATOLAR LABORATORIYASI</div><h2>Xatoni toping va tuzating</h2><pre class="code-sample"><code>' +
+        '<section class="panel"><div class="learning-label">Xatolar laboratoriyasi</div><h2>Xatoni toping va tuzating</h2><pre class="code-sample"><code>' +
         highlightJavaScript(lesson.bug.code) +
         '</code></pre><button type="button" id="tryBug" class="ghost-button">Muharrirga olib o‘tish</button><details><summary>Yordamchi ishora</summary><div class="bug-hint">' +
         (lesson.id === 'setup-01' ? renderLessonText(lesson.bug.hint) : formatInlineJS(lesson.bug.hint)) +

@@ -24,9 +24,9 @@ export function renderHeroSection() {
       <div class="home-hero-grid">
         <div class="home-hero-copy">
           <div class="home-kicker">JavaScript Akademiya · Mustaqil ta’lim platformasi</div>
-          <h1>JavaScript dasturlashni noldan o‘rganing!</h1>
+          <h1>JavaScript dasturlashni noldan o‘rganing</h1>
           <p class="home-hero-lead">
-            47 ta tizimli dars, interaktiv kod laboratoriyasi, algoritmik masalalar va haqiqiy veb-loyihalar yordamida dasturlashni mustaqil o‘rganing.
+            47 ta tizimli dars, brauzer ichidagi kod laboratoriyasi, algoritmik masalalar va amaliy veb-loyihalar orqali dasturlashni izchil o‘zlashtiring.
           </p>
           <div class="home-hero-actions">
             <a href="/learn/setup-01" data-route="/learn/setup-01" class="primary-button hero-cta-primary">O‘rganishni boshlash →</a>
@@ -44,9 +44,6 @@ export function renderHeroSection() {
         <div class="home-hero-visual" aria-label="JavaScript kod muharriri namunasi">
           <div class="hero-vscode-window">
             <div class="hero-vscode-titlebar">
-              <div class="hero-window-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
               <span class="hero-window-tab">script.js</span>
               <span class="hero-window-lang">JavaScript</span>
             </div>

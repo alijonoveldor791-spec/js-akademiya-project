@@ -30,9 +30,8 @@ export function renderAboutPage(container) {
         <div class="home-kicker">Platforma haqida</div>
         <h1>JavaScript Akademiya haqida</h1>
         <div class="about-lead-copy">
-          <p>JavaScript Akademiya — dasturlashni mutlaqo boshlang‘ich darajadan mustaqil o‘rganishni istaganlar uchun ishlab chiqilayotgan interaktiv ta’lim loyihasi.</p>
+          <p>JavaScript Akademiya — dasturlashni mutlaqo boshlang‘ich darajadan mustaqil o‘rganishni istaganlar uchun ishlab chiqilgan interaktiv ta’lim loyihasi.</p>
           <p>Platformaning maqsadi dasturlash nazariyasini sodda tushuntirish, algoritmik fikrlashni rivojlantirish va olingan bilimlarni haqiqiy veb-loyihalarda qo‘llashga yordam berishdir.</p>
-          <p>Kurs o‘zbek tilida tashkil etilgan bo‘lib, nazariy darslar, amaliy misollar, algoritmik masalalar, interaktiv kod laboratoriyasi va loyihaviy topshiriqlarni o‘z ichiga oladi.</p>
           <p><strong>Loyiha tuzuvchisi:</strong> <a href="/author" data-route="/author" class="source-link">Eldor Alijonov</a></p>
         </div>
       </header>
@@ -59,7 +58,7 @@ export function renderAboutPage(container) {
 
         <section class="about-card">
           <h2>12 haftalik dastur</h2>
-          <p>O‘qish 0-modul (VS Code, Node.js, Chrome DevTools va birinchi loyiha) bilan boshlanib, 12 hafta davomida 48 ta asosiy dars, 45 ta algoritmik masala va 3 ta yakuniy amaliy loyihani qamrab oladi.</p>
+          <p>O‘qish 0-modul (VS Code, Node.js, Chrome DevTools va birinchi loyiha) bilan boshlanib, 12 hafta davomida 47 ta asosiy dars, 62 ta algoritmik masala va 3 ta yakuniy amaliy loyihani qamrab oladi.</p>
           <a href="/courses" data-route="/courses" class="week-open-link">To‘liq dasturni ko‘rish →</a>
         </section>
 
@@ -72,7 +71,7 @@ export function renderAboutPage(container) {
       <section class="about-roadmap-section">
         <div class="home-section-head">
           <h2>Kelajakdagi rivojlanish rejalari</h2>
-          <p>Quyidagi yo‘nalishlar platformaning navbatdagi bosqichlari uchun rejalashtirilgan va hozircha ishlab chiqish rejasida turibdi.</p>
+          <p>Quyidagi yo‘nalishlar platformaning navbatdagi bosqichlari uchun rejalashtirilgan.</p>
         </div>
         <div class="roadmap-grid">
           ${ROADMAP_ITEMS.map(

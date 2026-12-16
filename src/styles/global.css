@@ -17,14 +17,14 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  line-height: 1.68;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--fg);
 }
 
@@ -65,32 +65,35 @@ summary:focus-visible {
 
 .muted {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14px;
 }
 
 .site-main {
-  min-height: calc(100vh - 240px);
+  min-height: calc(100vh - 220px);
 }
 
 .page-container {
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 24px 72px;
+  padding: 40px 24px 80px;
 }
 
 .page-header {
-  margin-bottom: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
 }
 
 .page-header h1 {
-  font-size: clamp(28px, 3.8vw, 42px);
-  line-height: 1.15;
-  margin: 10px 0 12px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  margin: 8px 0 12px;
+  font-weight: 750;
 }
 
 .page-header p {
-  max-width: 68ch;
+  max-width: 66ch;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 15.5px;
   margin: 0;
 }

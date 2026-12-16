@@ -153,10 +153,13 @@ export function renderFeaturesSection(state) {
       </div>
       <div class="feature-grid">
         ${TOPICS.map(
-          item => `
+          (item, index) => `
           <article class="feature-card">
-            <h3>${escapeHTML(item.title)}</h3>
-            <p>${escapeHTML(item.desc)}</p>
+            <span class="feature-num">${String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>${escapeHTML(item.title)}</h3>
+              <p>${escapeHTML(item.desc)}</p>
+            </div>
           </article>
         `
         ).join('')}
@@ -248,8 +251,10 @@ export function renderFeaturesSection(state) {
 
     <section class="home-final-cta">
       <div class="home-final-cta-inner">
-        <h2>Bugun birinchi JavaScript dasturingizni yozing!</h2>
-        <p>Dasturlashni o‘rganish uchun avvaldan dasturchi bo‘lish shart emas. Eng muhimi — birinchi qadamni tashlash.</p>
+        <div class="home-final-cta-copy">
+          <h2>Bugun birinchi JavaScript dasturingizni yozing</h2>
+          <p>Dasturlashni o‘rganish uchun avvaldan tajriba shart emas. 0-modul bilan bosqichma-bosqich boshlang.</p>
+        </div>
         <a href="/learn/setup-01" data-route="/learn/setup-01" class="primary-button hero-cta-primary">Birinchi darsni boshlash →</a>
       </div>
     </section>
