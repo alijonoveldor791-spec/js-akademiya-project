@@ -106,6 +106,7 @@ function updateDocumentTitle(route) {
     teacher:'Ustoz kabineti | JavaScript Akademiya',
     courses: 'Kurslar katalogi | JavaScript Akademiya',
     dashboard: 'O‘quv paneli | JavaScript Akademiya',
+    review: 'Tahlil va o‘zlashtirish | JavaScript Akademiya',
     learn: 'Dars muhiti | JavaScript Akademiya',
     about: 'Loyiha haqida | JavaScript Akademiya',
     author: 'Loyiha muallifi | JavaScript Akademiya'
@@ -260,5 +261,5 @@ window.addEventListener('akademiya:auth-session',async()=>{
  }
  renderNav(parseRoute());
 });
-window.addEventListener('akademiya:progress-updated',async()=>{if(currentUser()?.role!=='student')return;try{const remote=await getServerProgress();state=mergeProgressStates(remote||{},state);saveState(state);}catch(error){notify(error.message);}});
+window.addEventListener('akademiya:progress-updated',async()=>{if(currentUser()?.role!=='student')return;try{const remote=await getServerProgress();state=mergeProgressStates(remote||{},state);saveState(state);if(activePage==='dashboard')renderApp({forceRemount:true});}catch(error){notify(error.message);}});
 loadTeacherSession().catch(()=>{});

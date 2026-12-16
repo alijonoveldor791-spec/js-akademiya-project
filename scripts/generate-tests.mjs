@@ -3,14 +3,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 import {createHash} from 'node:crypto';
-import {GoogleGenAI} from '@google/genai';
+import {generateStructuredAI} from '../server/ai.mjs';
 import {lessons} from '../src/data/curriculum.js';
 
 const apiKey=process.env.GEMINI_API_KEY,model=process.env.GEMINI_MODEL||'gemini-3.8-flash';
 if(!apiKey)throw Error('GEMINI_API_KEY muhit o‘zgaruvchisini kiriting.');
-const ai=new GoogleGenAI({apiKey});
-const schemaConfig={responseMimeType:'application/json'};
-async function generate(prompt){const result=await ai.models.generateContent({model,contents:prompt,config:schemaConfig});try{return JSON.parse(result.text);}catch{throw Error('Gemini javobi JSON formatida emas.');}}
+async function generate(prompt){const result=await generateStructuredAI({input:prompt,model,apiKey,schema:{type:'object'}});try{return JSON.parse(result);}catch{throw Error('Gemini JSON formati xato.');}}
 const allowedTypes=new Set(['code-output','bug-find','concept','scenario']);
 function validateQuestion(q,topicIds){
  if(!q||typeof q.id!=='string'||!topicIds.has(q.topic)||!['easy','medium','hard'].includes(q.difficulty)||!allowedTypes.has(q.type)||typeof q.question!=='string'||q.question.length<20||!Array.isArray(q.options)||q.options.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||typeof q.explanation!=='string'||q.explanation.length<15)throw Error(`Savol sxemasi noto‘g‘ri: ${q?.id||'id yo‘q'}`);
@@ -33,7 +31,7 @@ async function makeBank(lesson){
  const normalized=new Set();const coverage=Object.fromEntries(topics.map(topic=>[topic.id,0]));
  for(const question of questions){validateQuestion(question,topicIds);coverage[question.topic]++;const key=question.question.normalize('NFKC').toLocaleLowerCase('uz').replace(/\s+/g,' ').trim();if(normalized.has(key))throw Error(`${lesson.id}: takroriy savol ${question.id}.`);normalized.add(key);if(question.type==='code-output')executeOutputQuestion(question);question.status='draft';question.code??='';}
  for(const topic of topics)if(coverage[topic.id]<2)throw Error(`${lesson.id}: ${topic.id} mavzusida kamida 2 savol kerak.`);
- const audit=await generate(`Savollar javobini mustaqil yechib tekshir. Berilgan answer kalitiga ishonma. Har bir savolni dars mazmuniga qarab yech, raqamlangan variantlar ichidan to‘g‘risini qaytar. Format {"checks":[{"id":"q01","answer":0,"valid":true}]} valid=true faqat sen topgan javob berilgan kalit bilan bir xil bo‘lsa.\nDARS:${source}\nSAVOLLAR:${JSON.stringify(questions)}`);
+ const audit=await generate(`Savollarni mustaqil yech. Javob kaliti berilmagan. Har savol uchun id, answer indeksi 0-3, valid boolean qaytar. valid=true faqat yagona aniq javob mavjud bo'lsa. Format: {"checks":[{"id":"q01","answer":0,"valid":true}]}.\nDARS:${source}\nSAVOLLAR:${JSON.stringify(questions.map(({answer,explanation,...q})=>q))}`);
  const checks=new Map((audit.checks||[]).map(check=>[check.id,check]));for(const question of questions){const check=checks.get(question.id);if(!check||check.valid!==true||check.answer!==question.answer)throw Error(`${lesson.id}: mustaqil javob tekshiruvi savolni rad etdi: ${question.id}.`);}
  const bankVersion=createHash('sha256').update(JSON.stringify(questions.map(({status,...question})=>question))).digest('hex').slice(0,16);
  for(const question of questions)question.topic=topics.find(topic=>topic.id===question.topic);

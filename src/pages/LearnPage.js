@@ -11,6 +11,7 @@ import { attachCodeEditor, formatJavaScript } from '../components/CodeEditor.js'
 import { exercises } from '../data/curriculum.js';
 import { renderTheory, renderSetup, renderCodeNotes, escapeHTML } from '../components/LessonViewer.js';
 import { renderQuiz } from '../components/Quiz.js';
+import {revealContent} from '../lib/scroll.js';
 import { renderExercises } from '../components/ExerciseCard.js';
 import { renderLessonProgress } from '../components/ProgressTracker.js';
 import { recordFor, completionAllowed, mastery } from '../services/progressService.js';
@@ -283,10 +284,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       dock.addEventListener('click', event => {
         const button = event.target.closest('[data-dock-tab]');
         if (!button) return;
-        selectTab(button.dataset.dockTab);
-        const target = $(currentTab + 'Panel');
-        const offset = header.getBoundingClientRect().height + dock.getBoundingClientRect().height + 16;
-        window.scrollTo({ top: Math.max(0, window.scrollY + target.getBoundingClientRect().top - offset), behavior: motionScrollBehavior() });
+        selectTab(button.dataset.dockTab,{reveal:true});
       });
     }
     dock.innerHTML = `<div class="tabs">${[...container.querySelectorAll('.tabs [data-tab]')]
@@ -295,7 +293,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     updateDockVisibility();
   }
 
-  function selectTab(tab) {
+  function selectTab(tab,{reveal=false}={}) {
     if(tab!=='video')stopVideo($('videoMount'));
     if (lesson.week === 0 && ['practice', 'exercise', 'quiz'].includes(tab)) tab = 'lesson';
     currentTab = tab;
@@ -327,6 +325,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     state.positions[lesson.id] = { ...state.positions[lesson.id], tab };
     syncNavbarTabs();
     persist();
+    if(reveal)revealContent($(currentTab+'Panel'));
   }
 
   function refreshLearning() {
@@ -529,9 +528,10 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
     if(window.innerWidth<=1000)setSidebarOpen(false);
     else $('menu').setAttribute('aria-expanded',String(!$('layout').classList.contains('sidebar-collapsed')));
-    requestAnimationFrame(() =>
-      window.scrollTo({ top: overrideTab === 'lesson' ? 0 : Number(state.positions[lesson.id]?.scroll) || 0, behavior: 'instant' })
-    );
+    requestAnimationFrame(() => {
+      if(overrideTab&&overrideTab!=='lesson')revealContent($(currentTab+'Panel'));
+      else window.scrollTo({top:overrideTab==='lesson'?0:Number(state.positions[lesson.id]?.scroll)||0,behavior:'instant'});
+    });
   }
 
   // Event bindings
@@ -584,7 +584,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
   window.addEventListener('akademiya:toggle-konspekt', onToggleKonspekt);
 
   container.querySelectorAll('.tab').forEach(btn =>
-    btn.addEventListener('click', () => selectTab(btn.dataset.tab))
+    btn.addEventListener('click', () => selectTab(btn.dataset.tab,{reveal:true}))
   );
 
   $('editor').addEventListener('input', () => {
@@ -669,8 +669,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
   $('lessonSectionButtons').addEventListener('click', event => {
     const button = event.target.closest('[data-section-tab]');
     if (!button) return;
-    selectTab(button.dataset.sectionTab);
-    container.querySelector('.tabs').scrollIntoView({ behavior: motionScrollBehavior(), block: 'start' });
+    selectTab(button.dataset.sectionTab,{reveal:true});
   });
 
   $('prev').addEventListener('click', () => {

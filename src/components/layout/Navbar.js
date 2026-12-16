@@ -39,14 +39,11 @@ export function renderNavbar({ route, state }) {
   const isHome = route.page === 'home';
   const user=teacherProfile(),isAdmin=user?.role==='admin',isStudent=user?.role==='student',isGuest=hasResolvedSession()&&!user;
   const profile = user?{...state?.profile,fullName:user.name,goal:isAdmin?'Ustoz':'O‘quvchi'}:state?.profile || { fullName: '', goal: '', bio: '', avatar: '' };
-  const avatarSrc = user?.photo || profile.avatar || '';
   const profileName = user?.name || '';
   const initials = getInitials(profileName);
   const profileEmail = user?.email || user?.login || (isAdmin ? 'Administrator' : '');
 
-  const avatarVisual = avatarSrc
-    ? `<img class="nav-profile-avatar" src="${escapeHTML(avatarSrc)}" alt="${escapeHTML(profileName || 'Profil rasmi')}" />`
-    : initials
+  const avatarVisual = initials
       ? `<span class="nav-profile-initials" aria-hidden="true">${escapeHTML(initials)}</span>`
       : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
 
@@ -58,11 +55,6 @@ export function renderNavbar({ route, state }) {
             <span class="brand-icon" aria-hidden="true">${escapeHTML(siteConfig.shortMark)}</span>
             <span class="nav-brand-name">${escapeHTML(siteConfig.name)}</span>
           </a>
-          ${
-            !isHome
-              ? `<a href="/" data-route="/" class="nav-back-home">← Bosh sahifa</a>`
-              : ''
-          }
         </div>
 
         ${

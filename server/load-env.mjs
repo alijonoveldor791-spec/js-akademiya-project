@@ -1,4 +1,10 @@
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
+import {parseEnv} from 'node:util';
 
-const envFile='.env';
-if(existsSync(envFile)&&typeof process.loadEnvFile==='function')process.loadEnvFile(envFile);
+export function loadLocalEnv({file='.env',override=false}={}){
+ if(!existsSync(file))return;
+ for(const [name,value] of Object.entries(parseEnv(readFileSync(file,'utf8')))){
+  if(override||process.env[name]===undefined)process.env[name]=value;
+ }
+}
+loadLocalEnv();

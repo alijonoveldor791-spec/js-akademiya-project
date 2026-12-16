@@ -1,4 +1,25 @@
 /* Buttons & Shared UI */
+.ui-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 16px;
+}
+.lesson04-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 20px;
+}
+.ui-actions > :is(button,a,label) {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .ghost-button,
 .icon-button,
 .primary-button,
@@ -2585,6 +2606,18 @@ legend {
   font-size: 0.89em;
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* Separate adjacent inline snippets; long snippets can wrap on small screens. */
+.lesson-reading :is(.inline-code,.inline-js),
+:is(.inline-code,.inline-js) {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+:is(.inline-code,.inline-js) + :is(.inline-code,.inline-js) {
+  margin-inline-start: 0.3em;
 }
 
 .inline-js-op { color: #f59e0b; border-color: #78521a; }

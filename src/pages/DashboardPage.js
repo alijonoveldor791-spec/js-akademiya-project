@@ -139,7 +139,8 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
   const hasProfile = Boolean(profile.fullName || profile.avatar || profile.goal || profile.bio);
   const initials = getInitials(profile.fullName);
   const weakTopicRows=Object.entries(state.records||{}).flatMap(([lessonId,record])=>{const tests=Object.values(record?.tests||{}).sort((a,b)=>(Date.parse(b.at)||0)-(Date.parse(a.at)||0)),latest=tests[0];return latest?Object.entries(latest.byTopic||{}).filter(([,topic])=>topic.total&&topic.correct/topic.total<0.7).map(([topicId,topic])=>({lessonId,topicId,name:topic.name,attemptId:latest.attemptId})):[];});
-  const weakTopicsHTML=weakTopicRows.length?`<section class="panel"><h2>Qayta ko‘rib chiqiladigan mavzular</h2><ul>${weakTopicRows.map(topic=>`<li><a href="/review/${escapeHTML(topic.lessonId)}?attempt=${escapeHTML(topic.attemptId||'')}" data-route="/review/${escapeHTML(topic.lessonId)}?attempt=${escapeHTML(topic.attemptId||'')}">${escapeHTML(topic.name)}</a> · ${escapeHTML(lessons.find(item=>item.id===topic.lessonId)?.title||topic.lessonId)}</li>`).join('')}</ul></section>`:'';
+  const labels={mastered:'O‘zlashtirildi',review:'Takrorlash kerak',help:'Takrorlash kerak — ustozdan yordam so‘rang'};
+  const weakTopicsHTML=`<section class="panel"><h2>Darslar bo‘yicha tahlil va o‘zlashtirish</h2><div class="review-lesson-list">${lessons.map(lesson=>{const topics=weakTopicRows.filter(t=>t.lessonId===lesson.id);return `<article><h3><a href="/review/${lesson.id}" data-route="/review/${lesson.id}">${escapeHTML(lesson.title)}</a></h3>${topics.length?`<ul>${topics.map(t=>{const status=state.mastery?.[lesson.id]?.[t.topicId];return `<li>${escapeHTML(t.name)} · ${escapeHTML(labels[status?.status]||'Yangi')}${status?` (${status.lastScore}%, ${status.rounds}/3 bosqich)`:''}</li>`;}).join('')}</ul>`:'<p class="muted">Zaif mavzu qayd etilmagan.</p>'}</article>`;}).join('')}</div></section>`;
 
   container.innerHTML = `
     <main class="site-main page-container">
@@ -160,9 +161,7 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
         <div class="dash-profile-main">
           <div class="dash-profile-avatar">
             ${
-              profile.avatar
-                ? `<img src="${escapeHTML(profile.avatar)}" alt="${escapeHTML(profile.fullName || 'O‘quvchi rasmi')}" />`
-                : initials
+              initials
                   ? `<span class="dash-profile-initials">${escapeHTML(initials)}</span>`
                   : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
             }

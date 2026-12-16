@@ -12,6 +12,13 @@ import { LESSON_VISUALS, EDITORIAL_IMAGES } from '../src/data/visualMedia.js';
 import { renderDiagramSVG } from '../src/components/VisualDiagrams.js';
 import { formatJavaScript } from '../src/components/CodeEditor.js';
 import { formatInlineJS } from '../src/components/lessonText.js';
+test('inline code uses a single code wrapper and preserves highlighting and escaping',()=>{
+ const html=formatInlineJS('`console.log()` va `let x = 1`');
+ assert.equal((html.match(/<code\b/g)||[]).length,2);
+ assert.doesNotMatch(html,/<code\b[^>]*>(?:(?!<\/code>)[\s\S])*<code\b/);
+ assert.match(html,/<span class="inline-js-fn">console\.log\(\)<\/span>/);
+ assert.match(formatInlineJS('`<script>alert(1)</script>`'),/&lt;script&gt;/);
+});
 import { buildCodeTrace } from '../src/components/InteractiveSimulators.js';
 import { parseRoute } from '../src/lib/router.js';
 import { COURSE_MODULES, getStudyPlanWeeks } from '../src/lib/course.js';

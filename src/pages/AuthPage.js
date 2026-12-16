@@ -3,6 +3,14 @@ import { navigateTo } from '../lib/router.js';
 import { currentUser, loadTeacherSession, loginAccount, googleConfig, googleSignIn, completeGooglePassword, logoutTeacher } from '../services/authService.js';
 
 let googleScript;
+const eyeIcon=visible=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${visible?'<path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c7 0 10 7 10 7a17.2 17.2 0 0 1-3.1 4.1M6.5 6.5A17.8 17.8 0 0 0 2 12s3 7 10 7a10.7 10.7 0 0 0 5.5-1.5"/>':'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'}</svg>`;
+function addPasswordToggles(container){
+ container.querySelectorAll('input[type="password"]').forEach(input=>{
+  const wrap=document.createElement('span');wrap.className='auth-password-field';input.before(wrap);wrap.append(input);
+  const button=document.createElement('button');button.type='button';button.className='auth-password-toggle';button.setAttribute('aria-label','Parolni ko‘rsatish');button.setAttribute('aria-pressed','false');button.title='Parolni ko‘rsatish';button.innerHTML=eyeIcon(false);
+  button.onclick=()=>{const visible=input.type==='password';input.type=visible?'text':'password';button.setAttribute('aria-pressed',String(visible));const label=visible?'Parolni yashirish':'Parolni ko‘rsatish';button.setAttribute('aria-label',label);button.title=label;button.innerHTML=eyeIcon(visible);};wrap.append(button);
+ });
+}
 function loadGoogle() {
   if (window.google?.accounts?.id) return Promise.resolve(window.google);
   if (!googleScript) googleScript = new Promise((resolve, reject) => {
@@ -34,8 +42,9 @@ export function mountAuthPage(container, { notify }) {
     if (mode === 'set-password' || mode === 'reset-password') {
       const isReset = mode === 'reset-password';
       container.innerHTML = `<main class="auth-page"><section class="panel auth-card"><span class="learning-label">JAVASCRIPT AKADEMIYA</span><h1>${isReset ? 'Yangi parol o‘rnating' : 'Parol o‘rnating'}</h1><p class="muted">${isReset ? 'Google orqali hisobingizni tasdiqladingiz. Yangi parol kiriting.' : 'Google bilan tasdiqlangan hisobingiz uchun kamida 8 belgili parol yarating.'}</p><form id="setPasswordForm"><label>Yangi parol<input name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="256"></label><label>Parolni tasdiqlang<input name="confirmPassword" type="password" autocomplete="new-password" required minlength="8" maxlength="256"></label><p role="alert" class="teacher-error" data-auth-error></p><button type="submit" class="primary-button">Parolni saqlash</button></form></section></main>`;
+      addPasswordToggles(container);
       container.querySelector('#setPasswordForm').onsubmit = async event => {
-        event.preventDefault(); const form = event.currentTarget, button = form.querySelector('button'), values = new FormData(form);
+        event.preventDefault(); const form = event.currentTarget, button = form.querySelector('button[type=submit]'), values = new FormData(form);
         if (values.get('password') !== values.get('confirmPassword')) { errorMessage('Parollar bir xil emas.'); return; }
         button.disabled = true; errorMessage('');
         try { success(await completeGooglePassword(values.get('password'), isReset)); }
@@ -53,9 +62,10 @@ export function mountAuthPage(container, { notify }) {
 
     container.innerHTML = `<main class="auth-page"><section class="panel auth-card"><span class="learning-label">JAVASCRIPT AKADEMIYA</span><h1>${heading}</h1><p class="muted">${description}</p>${studentControls}${isSignup || isReset ? `<p class="auth-switch"><a href="/auth" data-route="/auth">Kirish sahifasiga qaytish</a></p>` : ''}<a href="/" data-route="/">Bosh sahifaga qaytish</a></section></main>`;
 
+    addPasswordToggles(container);
     const loginForm = container.querySelector('#accountLoginForm');
     if (loginForm) loginForm.onsubmit = async event => {
-      event.preventDefault(); const form = event.currentTarget, button = form.querySelector('button'), values = new FormData(form);
+      event.preventDefault(); const form = event.currentTarget, button = form.querySelector('button[type=submit]'), values = new FormData(form);
       button.disabled = true; errorMessage('');
       try { success(await loginAccount(values.get('login'), values.get('password'))); }
       catch (error) { if (!destroyed) { errorMessage(error.message); button.disabled = false; } }

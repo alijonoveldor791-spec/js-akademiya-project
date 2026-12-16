@@ -10,7 +10,11 @@ export function createProgressHandler({requireAuth,bodyJSON,fail,readJSON,atomic
   if(url.pathname==='/api/progress'&&req.method==='PUT'){
    const profile=requireAuth(req);if(profile.role!=='student')throw fail(403,'Progress faqat o‘quvchi hisobiga tegishli.');
    const input=await bodyJSON(req,1024*1024);if(!input.state||typeof input.state!=='object')throw fail(400,'Progress ma’lumoti noto‘g‘ri.');
-   await atomicJSON(progressFile(profile),normalizeState(input.state));return respond(res,200,{saved:true});
+   const previous=normalizeState(await readJSON(progressFile(profile),{})),next=normalizeState(input.state);
+   next.mastery=previous.mastery;
+   for(const [id,record] of Object.entries(next.records)){record.tests=previous.records[id]?.tests||{};}
+   for(const [id,record] of Object.entries(previous.records)){if(record.tests)next.records[id]={...record,...next.records[id],tests:record.tests};}
+   await atomicJSON(progressFile(profile),next);return respond(res,200,{saved:true});
   }
   return false;
  };

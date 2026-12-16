@@ -94,7 +94,7 @@ Loyihada tashqi baza yo‘q: profillar `.local/student-accounts.json`, sessiyala
 
 `.env.example` dan `.env` yarating. `GOOGLE_CLIENT_ID`, `ADMIN_LOGIN`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `SESSION_SECRET` qiymatlarini kiriting. AI funksiyasi uchun `GEMINI_API_KEY` va ixtiyoriy `GEMINI_MODEL` ni belgilang. Kuchli admin paroli va kamida 32 bayt tasodifiy sessiya kalitini ishlating. `NODE_ENV=production` bo‘lganda admin login/parol/ism va sessiya kaliti talab qilinadi. `.env` Git’dan chetda qoladi.
 
-Google Cloud Console -> Google Auth Platform -> Clients -> Create client -> Web application. **Authorized JavaScript origins** ga `http://127.0.0.1:54149`, `http://localhost:54149` va production HTTPS originini kiriting. Ushbu Google Identity Services JavaScript credential oqimida **Authorized redirect URI kerak emas**; ishlatiladigan OAuth redirect callback yoq. Server ID tokenni `google-auth-library` bilan tekshiradi, `email_verified` va bir martalik nonce ni talab qiladi. Client ID ni `.env` dagi `GOOGLE_CLIENT_ID` ga yozing va serverni qayta ishga tushiring. Google client sozlash manbasi: https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+Google Cloud Console -> Google Auth Platform -> Clients -> `.env` dagi `GOOGLE_CLIENT_ID` bilan bir xil Web application client. **Authorized JavaScript origins** ga `http://127.0.0.1:54149`, `http://localhost:54149` va production HTTPS originini kiriting. `origin_mismatch` chiqsa, brauzer manzilidagi origin (scheme + host + port) shu ro‘yxatda aynan borligini tekshiring; masalan, `127.0.0.1` bilan `localhost` Google uchun alohida origin. Dev server 54149 porti band bo‘lsa avtomatik boshqa portga o‘tmaydi. Ushbu Google Identity Services JavaScript credential oqimida **Authorized redirect URI kerak emas**. Server ID tokenni `google-auth-library` bilan tekshiradi, `email_verified` va bir martalik nonce ni talab qiladi. Client ID ni `.env` dagi `GOOGLE_CLIENT_ID` ga yozing va serverni qayta ishga tushiring. Google client sozlash manbasi: https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
 
 ### Server bilan ishga tushirish
 
@@ -108,3 +108,7 @@ Standart server porti `3000`; `PORT` orqali oвЂzgartiriladi. `npm run dev` v
 Test bankini dars mazmunidan yaratish uchun `GEMINI_API_KEY` ni `.env` ga qo‘ying va `npm run tests:generate` ni bajaring. Bitta darsni yaratishda `npm run tests:generate -- lesson-01` deb ko‘rsating. Yangi savollar avval `draft` bo‘ladi; admin `/teacher` panelida ko‘rib tasdiqlaydi. AI tahlil endpointi faqat foydalanuvchining o‘z urinishini qabul qiladi va natijani keshlaydi.
 
 Curriculum’da `lesson-07` dan keyin `lesson-09` keladi; `lesson-08` mavjud emas. Saqlangan progress va urinishlarning ID’lari buzilmasligi uchun mavjud ID’lar o‘zgartirilmaydi. Agar dars qo‘shilsa, yangi ma’lumot `lesson-08` uchun alohida migratsiya va barcha bog‘langan kontent bilan yaratilishi kerak.
+
+### Gemini: tahlil va o‘zlashtirish
+
+`/review/:lessonId` sahifasida server tekshirgan test natijasi, mavzular diagrammasi, qayta tushuntirish va mustaqil tekshirilgan mashqlar mavjud. Mashqlar rasmiy dars bahosini o‘zgartirmaydi. O‘rnatish, API, saqlash tuzilmasi va qilingan taxminlar: [Gemini yo‘riqnomasi](docs/GEMINI_MASTERY.md).

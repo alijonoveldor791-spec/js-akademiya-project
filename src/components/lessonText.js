@@ -46,7 +46,7 @@ function classifyInlineToken(token) {
  return 'fn';
 }
 
-function highlightProseSegment(segment) {
+function highlightProseSegment(segment,{insideCode=false}={}) {
  let cursor = 0;
  let out = '';
  for (const match of segment.matchAll(JS_INLINE_PATTERN)) {
@@ -54,7 +54,8 @@ function highlightProseSegment(segment) {
   const kind = classifyInlineToken(token);
   if (!kind) continue;
   out += escapeHTML(segment.slice(cursor, match.index));
-  out += `<code class="inline-js inline-js-${kind}${token === '===' ? ' inline-js-equality' : ''}">${escapeHTML(token)}</code>`;
+  const tag=insideCode?'span':'code';
+  out += `<${tag} class="${insideCode?'':'inline-js '}inline-js-${kind}${token === '===' ? ' inline-js-equality' : ''}">${escapeHTML(token)}</${tag}>`;
   cursor = match.index + token.length;
  }
  return out + escapeHTML(segment.slice(cursor));
@@ -68,7 +69,7 @@ export function formatInlineJS(value) {
  for (const match of source.matchAll(/`([^`]+)`|\*\*([^*]+)\*\*/g)) {
   out += highlightProseSegment(source.slice(cursor, match.index));
   if (match[1] !== undefined) {
-   out += `<code class="inline-code inline-js">${highlightProseSegment(match[1])}</code>`;
+   out += `<code class="inline-code inline-js">${highlightProseSegment(match[1],{insideCode:true})}</code>`;
   } else {
    out += `<strong>${highlightProseSegment(match[2])}</strong>`;
   }

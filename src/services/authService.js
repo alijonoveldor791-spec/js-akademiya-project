@@ -19,6 +19,10 @@ export async function submitLessonTest(lessonId,deliveryId,answers){const result
 export async function adminTestBank(){return (await api('/api/admin/tests')).tests;}
 export async function updateAdminTest(lessonId,questionId,action,question){return api(`/api/admin/tests/${encodeURIComponent(lessonId)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({questionId,action,question})});}
 export async function requestAIReview(attemptId){return api('/api/ai/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attemptId})});}
+export async function requestAIReexplanation(attemptId,topicId,round){return api('/api/ai/reexplain',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attemptId,topicId,round})});}
+export async function requestAIPractice(attemptId,topicIds){return api('/api/ai/practice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({attemptId,topicIds})});}
+export async function submitAIPractice(deliveryId,answers){const result=await api('/api/ai/practice/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({deliveryId,answers})});window.dispatchEvent(new CustomEvent('akademiya:progress-updated'));return result;}
+export async function adminAIStats(){return (await api('/api/admin/ai/stats')).topics;}
 export async function googleConfig(){return api('/api/auth/google/config');}
 export async function googleSignIn(credential,nonce,state,mode='login'){const data=await api('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential,nonce,state,mode})});if(data.authenticated)update(data);return data;}
 export async function loadTeacherSession(){const revision=sessionRevision;const session=await api('/api/auth/session');return revision===sessionRevision?update(session):teacher;}

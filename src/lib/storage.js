@@ -2,7 +2,7 @@ const KEY='js-akademiya-progress-v1';
 let storageAccount=null;
 export function setStorageAccount(login){storageAccount=typeof login==='string'&&login?login.toLowerCase():null;}
 const storageKey=()=>storageAccount?`${KEY}:user:${storageAccount}`:KEY;
-const EMPTY={completed:[],notes:{},drafts:{},theme:'dark',pace:'standard',curriculumView:'modules',profile:{fullName:'',goal:'',bio:'',avatar:''},lastLesson:'setup-01',records:{},exerciseDrafts:{},exerciseResults:{},setupChecks:{},versions:{node:'',npm:''},videoProgress:{},labStorage:{},positions:{}};
+const EMPTY={completed:[],notes:{},drafts:{},theme:'dark',pace:'standard',curriculumView:'modules',profile:{fullName:'',goal:'',bio:'',avatar:''},lastLesson:'setup-01',records:{},mastery:{},exerciseDrafts:{},exerciseResults:{},setupChecks:{},versions:{node:'',npm:''},videoProgress:{},labStorage:{},positions:{}};
 const map=x=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).filter(([k])=>!['__proto__','constructor','prototype'].includes(k))):{};
 function normalizeProfile(raw){
  const p=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
@@ -23,20 +23,20 @@ export function normalizeState(value={}){
  result.profile=normalizeProfile(value.profile);
  if(typeof value.lastLesson==='string'&&/^(lesson|setup)-\d{2}$/.test(value.lastLesson))result.lastLesson=value.lastLesson;
  for(const key of ['notes','drafts','exerciseDrafts'])result[key]=Object.fromEntries(Object.entries(map(value[key])).filter(([,v])=>typeof v==='string'));
- for(const key of ['records','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions'])result[key]=map(value[key]);
+ for(const key of ['records','mastery','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions'])result[key]=map(value[key]);
  return result;
 }
 export function mergeProgressStates(remote={},local={}){
  const server=normalizeState(remote),guest=normalizeState(local),merged=normalizeState({...server,...guest});
  merged.completed=[...new Set([...server.completed,...guest.completed])];
- for(const key of ['notes','drafts','exerciseDrafts','records','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions']){
+ for(const key of ['notes','drafts','exerciseDrafts','records','mastery','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions']){
   const output={...server[key]};
   for(const [id,value] of Object.entries(guest[key])){
    const old=output[id];if(!old){output[id]=value;continue;}
    if(key==='records'){
     const timestamp=item=>Date.parse(item?.at||item?.updatedAt||item?.completedAt||item?.startedAt||'')||0;
     const newer=timestamp(value)>=timestamp(old)?value:old,older=newer===value?old:value;
-    output[id]={...older,...newer,tests:{...(older.tests||{}),...(newer.tests||{})}};
+    output[id]={...older,...newer,tests:{...(value.tests||{}),...(old.tests||{})}};
     continue;
    }
    const timestamp=item=>Date.parse(item?.at||item?.updatedAt||item?.completedAt||item?.startedAt||'')||0;
@@ -44,6 +44,7 @@ export function mergeProgressStates(remote={},local={}){
   }
   merged[key]=output;
  }
+ merged.mastery=server.mastery;
  merged.profile=Object.values(guest.profile).some(Boolean)?guest.profile:server.profile;
  return normalizeState(merged);
 }

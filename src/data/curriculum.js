@@ -1,4 +1,5 @@
 import {lesson04,finalLines} from './lessons/lesson04.js';
+import {questionTopic} from './topics.js';
 import {lesson05} from './lessons/lesson05.js';
 import {lesson06} from './lessons/lesson06.js';
 import {lesson07} from './lessons/lesson07.js';
@@ -80,4 +81,5 @@ export const lessons=[...setupLessons.map((l,i)=>({
  ...(i===0?{...l,exerciseIds:[],homework:[],practice:'',home:'',practices:[],quiz:[]}:{})
 })),...mainLessons];
 export const weeks=[{number:0,title:'Dasturlashga tayyorgarlik',lessonIds:setupLessons.map(x=>x.id)},...originalWeeks.map(week=>({...week,lessonIds:week.lessonIds.filter(id=>id!=='lesson-08')}))];
+for(const lesson of lessons)lesson.quiz=lesson.quiz.map(question=>({...question,topic:questionTopic(question,lesson)}));
 export const exercises=exerciseBank;

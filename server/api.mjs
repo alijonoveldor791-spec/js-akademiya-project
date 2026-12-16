@@ -8,7 +8,7 @@ import {lessons} from '../src/data/curriculum.js';
 import {verifyGoogleCredential} from './google-auth.mjs';
 import {normalizeState} from '../src/lib/storage.js';
 import {createTestHandlers} from './modules/tests.mjs';
-import {createAIHandler} from './modules/ai.mjs';
+import {createAIHandler} from './ai.mjs';
 import {hashPassword,verifyPassword,constantTimeTextEqual,createAttemptLimiter} from './modules/auth.mjs';
 import {createProgressHandler} from './modules/progress.mjs';
 
@@ -32,7 +32,7 @@ function sameOrigin(req){
 function sessionCookie(token,req,age=43200){return `${cookieName}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${age}${process.env.NODE_ENV==='production'||req.socket.encrypted?'; Secure':''}`;}
 
 export function createAPI({dataDir=defaultDataDir,maxVideoBytes=1024*1024*1024,googleClientId=process.env.GOOGLE_CLIENT_ID||'',adminLogin=process.env.ADMIN_LOGIN||'',adminPassword=process.env.ADMIN_PASSWORD||'',adminName=process.env.ADMIN_NAME||'',sessionSecret=process.env.SESSION_SECRET||'',verifyGoogle=verifyGoogleCredential,generateReview,testBankDir}={}){
- const sessions=new Map(),attempts=new Map();let commit=Promise.resolve(),accountCommit=Promise.resolve(),pdfBusy=false;
+ const sessions=new Map(),attempts=new Map(),userRequests=new Map();let commit=Promise.resolve(),accountCommit=Promise.resolve(),pdfBusy=false;
  const sessionKey=sessionSecret||createHash('sha256').update(path.resolve(dataDir)+'::js-academy-local-session').digest('hex');
  const sessionFile=path.join(dataDir,'sessions.json');let sessionWrite=Promise.resolve();
  const googleChallenges=new Map(),pendingRegistrations=new Map();
@@ -76,7 +76,7 @@ export function createAPI({dataDir=defaultDataDir,maxVideoBytes=1024*1024*1024,g
  async function metadata(){return await readJSON(indexFile,{});}
  const publicVideo=(id,video)=>video?{lessonId:id,name:video.name,size:video.size,type:video.type,uploadedAt:video.uploadedAt,src:`/api/lesson-videos/${id}/content?v=${video.version}`}:null;
  const testHandlers=createTestHandlers({dataDir,readJSON,atomicJSON,requireAuth,requireAdmin,bodyJSON,fail,progressFile,sourceDir:testBankDir});
- const aiHandler=createAIHandler({dataDir,findAttempt:testHandlers.findAttempt,userKey:testHandlers.userKey,generateReview,lessons});
+ const aiHandler=createAIHandler({dataDir,findAttempt:testHandlers.findAttempt,userKey:testHandlers.userKey,generateReview,lessons,readJSON,atomicJSON,readProgress:profile=>readJSON(progressFile(profile),{})});
  const progressHandler=createProgressHandler({requireAuth,bodyJSON,fail,readJSON,atomicJSON,progressFile});
  return async function handle(req,res,next=()=>{res.writeHead(404);res.end();}){
   let url;try{url=new URL(req.url,'http://localhost');decodeURIComponent(url.pathname);}catch{return json(res,400,{error:'Manzil noto‘g‘ri.'});}
@@ -84,8 +84,11 @@ export function createAPI({dataDir=defaultDataDir,maxVideoBytes=1024*1024*1024,g
    if(/\/(?:\.local|\.env)(?:[/.]|$)/i.test(decodeURIComponent(url.pathname))){res.writeHead(403);res.end('Forbidden');return;}
    return next();
   }
+  let releaseUser;
   try{
    await ready;
+   const activeProfile=session(req);
+   if(activeProfile?.role===roles.STUDENT){const key=activeProfile.id||activeProfile.email,previous=userRequests.get(key)||Promise.resolve();let unlock;const current=new Promise(resolve=>{unlock=resolve;});userRequests.set(key,current);await previous;releaseUser=()=>{unlock();if(userRequests.get(key)===current)userRequests.delete(key);};}
    if(['POST','PUT','DELETE','PATCH'].includes(req.method))sameOrigin(req);
    if(url.pathname==='/api/auth/session'&&req.method==='GET'){const profile=session(req);return json(res,200,{authenticated:!!profile,profile});}
    if(url.pathname==='/api/profile'&&req.method==='GET'){
@@ -100,7 +103,7 @@ export function createAPI({dataDir=defaultDataDir,maxVideoBytes=1024*1024*1024,g
    }
    if(await progressHandler(req,res,url))return;
    if(await testHandlers.handle(req,res,url))return;
-   if(url.pathname==='/api/ai/review'&&req.method==='POST'){const profile=requireAuth(req);return await aiHandler(req,res,url,profile);}
+   if(url.pathname.startsWith('/api/ai/')||url.pathname==='/api/admin/ai/stats'){const profile=url.pathname==='/api/admin/ai/stats'?requireAdmin(req):requireAuth(req);if(await aiHandler(req,res,url,profile))return;}
    if(url.pathname==='/api/admin/session'&&req.method==='GET'){const profile=session(req);return json(res,200,{authenticated:profile?.role===roles.ADMIN,profile:profile?.role===roles.ADMIN?profile:null});}
    if(url.pathname==='/api/auth/google/config'&&req.method==='GET'){
     limited(req,'google-config',40);
@@ -196,6 +199,6 @@ export function createAPI({dataDir=defaultDataDir,maxVideoBytes=1024*1024*1024,g
     pdfBusy=true;try{const {makePDF,makeDocumentPages}=await import('./pdf.mjs');if(url.pathname.endsWith('/pages'))return json(res,200,{pages:await makeDocumentPages(input.html)});const pdf=await makePDF(input.html);res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':`attachment; filename="${input.lessonId}-${input.kind}.pdf"`,'Content-Length':pdf.length,'Cache-Control':'no-store'});return res.end(pdf);}finally{pdfBusy=false;}
    }
    throw fail(404,'So‘rov topilmadi.');
-  }catch(error){if(res.destroyed)return;if(res.headersSent){res.destroy();return;}json(res,error.status||500,{error:error.status?error.message:'Amal bajarilmadi. Qayta urinib ko‘ring.'});}
+  }catch(error){if(res.destroyed)return;if(res.headersSent){res.destroy();return;}json(res,error.status||500,{error:error.status?error.message:'Amal bajarilmadi. Qayta urinib ko‘ring.'});}finally{releaseUser?.();}
  };
 }
