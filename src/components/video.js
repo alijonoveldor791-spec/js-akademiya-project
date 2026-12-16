@@ -5,7 +5,7 @@
  * { type: 'youtube', src: 'https://www.youtube.com/watch?v=VIDEO_ID', title: '...' }
  * YouTube URLni faqat ID orqali embed qilish: ixtiyoriy boshqa manzilga iframe ruxsat berilmaydi.
  */
-import {lessonVideo} from '../services/teacherService.js';
+import {lessonVideo} from '../services/authService.js';
 const requests=new WeakMap();
 export function stopVideo(container,clear=false){
  if(!container)return;requests.set(container,Symbol());container.querySelectorAll('video').forEach(video=>{video.pause();if(clear){video.removeAttribute('src');video.load();}});if(clear)container.replaceChildren();

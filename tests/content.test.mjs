@@ -5,7 +5,7 @@ import { guides } from '../src/data/lessons/guides.js';
 import { knowledge } from '../src/data/quizzes/knowledge.js';
 import { annotations } from '../src/data/lessons/annotations.js';
 import { equalResult,validateInput } from '../src/services/exerciseChecker.js';
-import { normalizeState } from '../src/lib/storage.js';
+import { normalizeState,mergeProgressStates } from '../src/lib/storage.js';
 import { completionAllowed,mastery,recordFor } from '../src/services/progressService.js';
 import { calculateScore,shuffle } from '../public/projects/mini-test/score.js';
 import { LESSON_VISUALS, EDITORIAL_IMAGES } from '../src/data/visualMedia.js';
@@ -51,6 +51,10 @@ test('Node setup completion blocks later completion and survives old-state migra
 test('capstone scores correct, wrong, unanswered and zero cases; shuffle preserves IDs without mutation',()=>{
  const q=[{id:'a',answer:0},{id:'b',answer:1},{id:'c',answer:2}];assert.deepEqual(calculateScore(q,{a:0,b:0}),{total:3,correct:1,wrong:1,unanswered:1,percent:33});assert.equal(calculateScore([],{}).percent,0);
  const source=[1,2,3,4];const result=shuffle(source,()=>0);assert.deepEqual(source,[1,2,3,4]);assert.deepEqual([...result].sort(),source);assert.notDeepEqual(result,source);
+});
+test('guest progress merges completed lessons and keeps tests from each version',()=>{
+ const merged=mergeProgressStates({completed:['lesson-01'],records:{'lesson-01':{startedAt:'2025-01-01',tests:{v1:{score:60,at:'2025-01-01'}}}}},{completed:['lesson-02'],records:{'lesson-01':{startedAt:'2025-02-01',quiz:{score:5,at:'2025-02-01'},tests:{v2:{score:80,at:'2025-02-01'}}}}});
+ assert.deepEqual(merged.completed,['lesson-01','lesson-02']);assert.deepEqual(Object.keys(merged.records['lesson-01'].tests).sort(),['v1','v2']);assert.equal(merged.records['lesson-01'].quiz.score,5);
 });
 test('all 53 lessons have visual diagrams, analogies, glossaries, formatter and tracer work',()=>{
  for(const l of lessons){
@@ -127,12 +131,10 @@ test('learner profile sanitizes avatar URLs and computeCropMetrics clamps zoom a
  const goodAvatar='data:image/jpeg;base64,/9j/4AAQSkZJRg==';
  const good=normalizeState({profile:{fullName:'Jasur',goal:'React',bio:'O‘quvchi',avatar:goodAvatar}});
  assert.equal(good.profile.avatar,goodAvatar);
- const navWithAvatar=renderNavbar({route:{page:'home',anchor:null},state:{theme:'dark',lastLesson:'setup-01',profile:good.profile}});
- assert.ok(navWithAvatar.includes('class="nav-profile-avatar"'));
- assert.ok(navWithAvatar.includes('O‘quv paneli'));
- assert.ok(navWithAvatar.includes('Konspekt'));
- assert.ok(navWithAvatar.includes('Natijani saqlash'));
- assert.ok(navWithAvatar.includes('Tiklash'));
+ const guestNav=renderNavbar({route:{page:'home',anchor:null},state:{theme:'dark',lastLesson:'setup-01',profile:good.profile}});
+ assert.ok(!guestNav.includes('class="nav-profile-avatar"'));
+ assert.ok(!guestNav.includes('id="navProfileBtn"'));
+ assert.ok(guestNav.includes('data-auth-ready=\"false\"'));
 
  const fitZoom1=computeCropMetrics({imgWidth:480,imgHeight:240,zoom:1,offsetX:999,offsetY:999,stageSize:240});
  assert.equal(fitZoom1.drawW,480);

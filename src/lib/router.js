@@ -7,6 +7,8 @@ export function parseRoute(url = location.pathname + location.search + location.
   const searchParams = parsed.searchParams;
   if(pathname==='/auth')return {page:'auth',lessonId:null,tab:null,anchor:null,path:'/auth'};
   if(pathname==='/teacher')return {page:'teacher',lessonId:null,tab:null,anchor:null,path:'/teacher'};
+  const reviewMatch=pathname.match(/^\/review\/((?:lesson|setup)-\d{2})$/);
+  if(reviewMatch)return {page:'review',lessonId:reviewMatch[1],attemptId:searchParams.get('attempt'),tab:null,anchor:null,path:pathname};
 
   // Legacy and direct lesson hash compatibility: /#/setup-01, /#/lesson-04
   const hashLessonMatch = hash.match(/^#\/((?:lesson|setup)-\d{2})$/);

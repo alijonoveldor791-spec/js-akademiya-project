@@ -45,7 +45,7 @@ const STEPS = [
   {
     num: '02',
     title: 'Kod yozib mashq qiling',
-    desc: 'Brauzerdagi kod laboratoriyasi, xatolarni tuzatish va 45 ta algoritmik masala yordamida amaliy tajriba to‘plang.',
+    desc: 'Brauzerdagi kod laboratoriyasi, xatolarni tuzatish va 62 ta algoritmik masala yordamida amaliy tajriba to‘plang.',
     icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
   },
   {

@@ -138,6 +138,8 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
   const profile = state.profile || { fullName: '', goal: '', bio: '', avatar: '' };
   const hasProfile = Boolean(profile.fullName || profile.avatar || profile.goal || profile.bio);
   const initials = getInitials(profile.fullName);
+  const weakTopicRows=Object.entries(state.records||{}).flatMap(([lessonId,record])=>{const tests=Object.values(record?.tests||{}).sort((a,b)=>(Date.parse(b.at)||0)-(Date.parse(a.at)||0)),latest=tests[0];return latest?Object.entries(latest.byTopic||{}).filter(([,topic])=>topic.total&&topic.correct/topic.total<0.7).map(([topicId,topic])=>({lessonId,topicId,name:topic.name,attemptId:latest.attemptId})):[];});
+  const weakTopicsHTML=weakTopicRows.length?`<section class="panel"><h2>Qayta ko‘rib chiqiladigan mavzular</h2><ul>${weakTopicRows.map(topic=>`<li><a href="/review/${escapeHTML(topic.lessonId)}?attempt=${escapeHTML(topic.attemptId||'')}" data-route="/review/${escapeHTML(topic.lessonId)}?attempt=${escapeHTML(topic.attemptId||'')}">${escapeHTML(topic.name)}</a> · ${escapeHTML(lessons.find(item=>item.id===topic.lessonId)?.title||topic.lessonId)}</li>`).join('')}</ul></section>`:'';
 
   container.innerHTML = `
     <main class="site-main page-container">
@@ -145,7 +147,7 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
         <div>
           <div class="home-kicker">Shaxsiy o‘quv paneli</div>
           <h1>${profile.fullName ? `Xush kelibsiz, ${escapeHTML(profile.fullName)}!` : 'Xush kelibsiz — O‘qishni davom ettiring!'}</h1>
-          <p>Natijalar brauzeringiz xotirasida (<code>localStorage</code>) xavfsiz saqlanadi. O‘zingizga mos o‘qish sur’atini tanlashingiz mumkin.</p>
+          <p>Natijalaringiz hisobingizda saqlanib, qurilmalaringiz orasida sinxronlanadi. O‘zingizga mos o‘qish sur’atini tanlashingiz mumkin.</p>
         </div>
         <div class="dashboard-backup-actions">
           <button type="button" id="dashExportBtn" class="ghost-button">↓ Natijani saqlash</button>
@@ -235,6 +237,8 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
           <a href="/learn/${escapeHTML(lastLesson.id)}" data-route="/learn/${escapeHTML(lastLesson.id)}" class="primary-button">${hasStarted ? 'O‘qishni davom ettirish →' : 'Birinchi darsni boshlash →'}</a>
         </div>
       </section>
+
+      ${weakTopicsHTML}
 
       <div class="dashboard-columns">
         <section class="dash-panel">
@@ -330,10 +334,10 @@ export function renderDashboardPage(container, { state, persist, onImportState, 
       openProfileModal({
         profile: state.profile,
         notify,
-        onSave: nextProfile => {
+        onSave: async nextProfile => {
           state.profile = nextProfile;
           persist();
-          onProfileUpdated?.();
+          await onProfileUpdated?.(nextProfile);
           renderDashboardPage(container, { state, persist, onImportState, notify, onProfileUpdated });
         }
       });

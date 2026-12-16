@@ -1,6 +1,6 @@
 ﻿# JavaScript Akademiya
 
-OвЂzbekcha mustaqil taвЂ™lim platformasi: **6 tayyorgarlik darsi + 48 asosiy dars**, 45 algoritmik masala va 270 mini-test savoli. Vite va oddiy JavaScript bilan yozilgan.
+O‘zbekcha mustaqil ta’lim platformasi: **6 tayyorgarlik darsi + 47 asosiy dars**, 62 algoritmik masala va 293 mavjud mini-test savoli. Vite va oddiy JavaScript bilan yozilgan.
 
 ## VS CodeвЂ™da ishga tushirish
 
@@ -25,7 +25,7 @@ PowerShell `npm.ps1` ni bloklasa `npm.cmd install`, `npm.cmd run dev` ishlating 
 - 0.3-darsda Node.js/npm tasdiqlanmasdan keyingi darslarni tugatilgan deb belgilab boвЂlmaydi; darslarni koвЂrish ochiq.
 - Qaydlar, kod/masala qoralamalari, urinishlar, test tarixi, mavzu rivoji, oxirgi dars, boвЂlim va sahifa joyi saqlanadi. Kun/tun rejimi, qidiruv, oldingi/keyingi navigatsiya va mobil koвЂrinish mavjud.
 
-OвЂquvchi progressi localStorageвЂ™da saqlanadi. Eski v1 format oвЂqiladi; eksport/import zaxira nusxa yaratadi. Xotira **protokol+host+port** boвЂyicha ajratiladi: localhost va 127.0.0.1 yoki boshqa port bir xil xotira emas. Manzilni almashtirishdan avval eksport qiling. OвЂqituvchi sessiyasi va yuklangan videolar serverda saqlanadi; oвЂquvchi progressi qurilmalararo sinxronlanmaydi.
+O‘quvchi progressining asosiy nusxasi serverda `.local/progress/` ichida, foydalanuvchi hisobiga alohida JSON faylda saqlanadi. Brauzer `localStorage` keshini, eski v1 formati va eksport/import zaxira nusxasini davom ettiradi. Birinchi login’da mehmon progressi hisob bilan birlashtiriladi; keyingi qurilmalarda server nusxasi yuklanadi. Mehmon holati esa protokol, host va port bo‘yicha ajratiladi.
 
 ## Kod laboratoriyasi
 
@@ -62,12 +62,12 @@ src/
   components/              LessonViewer, CodeEditor, Quiz, ExerciseCard,
                            ProgressTracker, codeRunner, video
   data/
-    lessons.json           saqlangan 48 dars, video sozlamalari
+    lessons.json           saqlangan 47 asosiy dars, video sozlamalari
     weeks.json             hafta va barqaror IDlar
     curriculum.js          umumiy standart va birlashtirish
     lessons/               setup, profiles, guides, annotations
     quizzes/knowledge.js   mavzuga xos savollar
-    exercises/exercises.json 45 masala va testlar
+    exercises/exercises.json 62 masala va testlar
   services/                progress, checker, worker runtime
   lib/                     navigatsiya va storage adapteri
   styles/main.css
@@ -80,19 +80,19 @@ docs/                      kontent standarti, manbalar, video
 
 ## Video darslar
 
-Profil menyusidagi **OвЂqituvchi sifatida kirish** yoki `/teacher` sahifasi orqali oвЂqituvchi kabineti ochiladi. Hisobning parol xeshi `.local/teacher-account.json` faylida saqlanadi; parol frontend paketiga kiritilmaydi. Sessiya HttpOnly cookie bilan boshqariladi.
+`/teacher` sahifasi faqat admin roliga ochiq. Ustoz hisobi faqat `.env` dagi `ADMIN_LOGIN`, `ADMIN_PASSWORD` va `ADMIN_NAME` bilan belgilanadi; parol xeshi alohida faylda saqlanmaydi. Sessiya imzolangan HttpOnly cookie bilan boshqariladi.
 
 Kabinetda har bir darsga MP4, WebM yoki OGG video yuklash/almashtirish mumkin (1 GB gacha). Videolar `.local/videos/` ichida saqlanadi va shu serverga ulangan barcha oвЂquvchilarning **Video dars** tabida koвЂrinadi. Bu papkani va oвЂqituvchi hisobini server koвЂchirilganda saqlang. `.local/` Git va sayt fayllaridan ajratilgan.
 
 **Dars** va **Amaliyot va uy vazifasi** boвЂlimlaridagi PDF, HTML va Word (.docx) tugmalari endi bir xil **toвЂliq toвЂplamni** yuklaydi: nazariya, kod va xatolar laboratoriyasi, barcha amaliy topshiriqlar, algoritmik mashqlarning formulalari, koвЂrsatmalari va sinovlari, uy vazifasi hamda konspekt. Saytdagi ranglar, kartochkalar, kod ranglanishi va diagrammalar saqlanadi. HTML uslublar va rasmlar bilan birga oflayn ochiladi. Laboratoriyalar statik koвЂrsatmalar va boshlangвЂich holati bilan eksport qilinadi; ularni bajarish uchun platforma yoki kod muharriri kerak. PDF va Word serverdagi Chromium orqali tayyorlanadi. Word dizaynni saqlaydigan sahifa rasmlaridan tuziladi, shu sabab undagi matn oddiy Word matni sifatida tahrirlanmaydi.
 
-### Oquvchi hisobi va Google orqali kirish
+### O‘quvchi hisobi va kirish
 
-Oquvchi Google akkaunti orqali kiradi. Birinchi kirishda Google tasdiqlagan email uchun `role: student` profil avtomatik yaratiladi. Keyingi kirishlar ayni emaildagi profilni topadi. Admin `/auth` sahifasidagi **Ustoz kirishi** formasidan `.env` dagi `ADMIN_LOGIN` va `ADMIN_PASSWORD` bilan kiradi. Admin kabineti `/teacher` manzilida.
+O‘quvchi Google akkaunti bilan ro‘yxatdan o‘tadi, keyin parol o‘rnatadi. Keyingi safar barcha foydalanuvchilar `/auth` dagi yagona login yoki email va parol formasidan foydalanadi; Google orqali tezkor kirish ham mavjud. Parolni unutganda Google qayta tasdiqlashi bilan yangilanadi. Admin shu formaga `.env` dagi `ADMIN_LOGIN` va `ADMIN_PASSWORD` ni kiritadi. Admin kabineti `/teacher` manzilida.
 
-Loyihada tashqi baza yoq: profillar `.local/student-accounts.json`, sessiyalar `.local/sessions.json` faylida saqlanadi. `.local/` papkasini zaxiralang va web serverdan tashqarida saqlang. Sessiya cookie httpOnly, sameSite va imzolangan; productionda Secure atributi qo‘shiladi. Server qayta ishga tushganda sessiyalar tiklanadi, logout ularni o‘chiradi. Admin API faqat admin roliga ochiq.
+Loyihada tashqi baza yo‘q: profillar `.local/student-accounts.json`, sessiyalar token xeshi bilan `.local/sessions.json`, progress `.local/progress/` ichida saqlanadi. `.local/` papkasini zaxiralang va web serverdan tashqarida saqlang. Sessiya cookie HttpOnly, SameSite=Lax va imzolangan; productionda Secure atributi qo‘shiladi. Server qayta ishga tushganda sessiyalar tiklanadi, logout ularni o‘chiradi. Admin API faqat admin roliga ochiq.
 
-`.env.example` dan `.env` yarating. `GOOGLE_CLIENT_ID`, `ADMIN_LOGIN`, `ADMIN_PASSWORD`, `SESSION_SECRET` qiymatlarini toldiring. Kuchli admin paroli va kamida 32 bayt tasodifiy sessiya kalitini ishlating. Hozirgi `.env` faylida faqat `GOOGLE_CLIENT_ID` kaliti bor va uning qiymati bosh. `NODE_ENV=production` bolganda admin login/parol va sessiya kaliti bolmasa serverni ishga tushirishga ruxsat berilmaydi.
+`.env.example` dan `.env` yarating. `GOOGLE_CLIENT_ID`, `ADMIN_LOGIN`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `SESSION_SECRET` qiymatlarini kiriting. AI funksiyasi uchun `GEMINI_API_KEY` va ixtiyoriy `GEMINI_MODEL` ni belgilang. Kuchli admin paroli va kamida 32 bayt tasodifiy sessiya kalitini ishlating. `NODE_ENV=production` bo‘lganda admin login/parol/ism va sessiya kaliti talab qilinadi. `.env` Git’dan chetda qoladi.
 
 Google Cloud Console -> Google Auth Platform -> Clients -> Create client -> Web application. **Authorized JavaScript origins** ga `http://127.0.0.1:54149`, `http://localhost:54149` va production HTTPS originini kiriting. Ushbu Google Identity Services JavaScript credential oqimida **Authorized redirect URI kerak emas**; ishlatiladigan OAuth redirect callback yoq. Server ID tokenni `google-auth-library` bilan tekshiradi, `email_verified` va bir martalik nonce ni talab qiladi. Client ID ni `.env` dagi `GOOGLE_CLIENT_ID` ga yozing va serverni qayta ishga tushiring. Google client sozlash manbasi: https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
 
@@ -105,4 +105,6 @@ npm start
 
 Standart server porti `3000`; `PORT` orqali oвЂzgartiriladi. `npm run dev` va `npm run preview` ham oвЂqituvchi APIвЂ™sini ulaydi. PDF uchun mavjud Windows Chrome/Edge ishlatiladi. Boshqa serverda `npx playwright install chromium` ni bajaring yoki `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` ga brauzer fayli yoвЂlini bering. Saqlash joyini `ACADEMY_DATA_DIR` orqali oвЂzgartirish mumkin.
 
-Yangi serverda hisob yaratish/almashtirish uchun `TEACHER_LOGIN`, `TEACHER_PASSWORD` va ixtiyoriy `TEACHER_NAME` muhit oвЂzgaruvchilarini belgilang, soвЂng `npm run teacher:create` ni bajaring. Ushbu buyruq serverdagi oвЂqituvchi hisobini almashtiradi. Parolni repozitoriy yoki frontend fayllariga yozmang.
+Test bankini dars mazmunidan yaratish uchun `GEMINI_API_KEY` ni `.env` ga qo‘ying va `npm run tests:generate` ni bajaring. Bitta darsni yaratishda `npm run tests:generate -- lesson-01` deb ko‘rsating. Yangi savollar avval `draft` bo‘ladi; admin `/teacher` panelida ko‘rib tasdiqlaydi. AI tahlil endpointi faqat foydalanuvchining o‘z urinishini qabul qiladi va natijani keshlaydi.
+
+Curriculum’da `lesson-07` dan keyin `lesson-09` keladi; `lesson-08` mavjud emas. Saqlangan progress va urinishlarning ID’lari buzilmasligi uchun mavjud ID’lar o‘zgartirilmaydi. Agar dars qo‘shilsa, yangi ma’lumot `lesson-08` uchun alohida migratsiya va barcha bog‘langan kontent bilan yaratilishi kerak.

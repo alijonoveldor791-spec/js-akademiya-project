@@ -261,7 +261,7 @@ export function openProfileModal({ profile, onSave, notify }) {
         { passive: false }
       );
 
-      form.addEventListener('submit', e => {
+      form.addEventListener('submit', async e => {
         e.preventDefault();
         const fullName = backdrop.querySelector('#profileNameInput').value.trim();
         const goal = backdrop.querySelector('#profileGoalInput').value.trim();
@@ -290,10 +290,9 @@ export function openProfileModal({ profile, onSave, notify }) {
           nextAvatar = outCanvas.toDataURL('image/jpeg', 0.86);
         }
 
-        onSave({ fullName, goal, bio, avatar: nextAvatar });
-        closeModal();
-        notify('O‘quvchi profili saqlandi');
-      });
+        const submit=form.querySelector('[type="submit"]');submit.disabled=true;
+        try{await onSave({ fullName, goal, bio, avatar: nextAvatar });closeModal();notify('Profil saqlandi.');}
+        catch(error){notify(error.message||'Profil saqlanmadi.');submit.disabled=false;}      });
     }
   });
 }

@@ -3,7 +3,7 @@ import { escapeHTML } from '../lessonText.js';
 import { openModal, closeModal } from '../ui/index.js';
 import { lessons, exercises } from '../../data/curriculum.js';
 import { navigateTo } from '../../lib/router.js';
-import {teacherProfile,logoutTeacher,hasResolvedSession} from '../../services/teacherService.js';
+import {teacherProfile,logoutTeacher,hasResolvedSession} from '../../services/authService.js';
 
 function renderUserMenu({ avatarVisual, profileName, profileEmail, isAdmin }) {
   const links = isAdmin
@@ -86,6 +86,11 @@ export function renderNavbar({ route, state }) {
             ${isGuest?'<a href="/auth" data-route="/auth" class="ghost-button nav-auth-link nav-secondary-action">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button nav-auth-link nav-primary-action">Ro‘yxatdan o‘tish</a>':''}
             ${isStudent?`<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-primary-action">O‘qishni davom ettirish</a>${renderUserMenu({avatarVisual,profileName,profileEmail,isAdmin:false})}`:''}
             ${isAdmin?`<a href="/teacher" data-route="/teacher" class="primary-button nav-primary-action">Ustoz paneli</a>${renderUserMenu({avatarVisual,profileName,profileEmail,isAdmin:true})}`:''}
+          </div>
+          <div class="nav-mobile-overflow">
+            ${isGuest?'<a href="/auth" data-route="/auth" class="ghost-button nav-auth-link nav-secondary-action">Kirish</a><a href="/auth?mode=register" data-route="/auth?mode=register" class="primary-button nav-auth-link nav-primary-action">Ro‘yxatdan o‘tish</a>':''}
+            ${isStudent?`<a href="${escapeHTML(continueTarget)}" data-route="${escapeHTML(continueTarget)}" class="primary-button nav-primary-action">O‘qishni davom ettirish</a><a href="/dashboard#profile" data-route="/dashboard#profile" class="ghost-button nav-mobile-link">Mening profilim</a><a href="/dashboard#results" data-route="/dashboard#results" class="ghost-button nav-mobile-link">Mening natijalarim</a><button type="button" class="ghost-button nav-mobile-link" data-mobile-logout>Chiqish</button>`:''}
+            ${isAdmin?'<a href="/teacher" data-route="/teacher" class="primary-button nav-primary-action">Ustoz paneli</a><button type="button" class="ghost-button nav-mobile-link" data-mobile-logout>Chiqish</button>':''}
           </div>
           <button type="button" id="navMobileToggle" class="icon-button nav-mobile-btn" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
         </div>
@@ -263,6 +268,9 @@ export function bindNavbarEvents(container, { onToggleTheme, notify }) {
       { signal }
     );
   }
+
+  container.querySelector('#navTeacherLogout')?.addEventListener('click',async()=>{closeProfileMenu();try{await logoutTeacher();navigateTo('/auth');}catch(error){notify(error.message);}});
+  container.querySelectorAll('.nav-mobile-overflow [data-mobile-logout]').forEach(button=>button.addEventListener('click',async()=>{try{await logoutTeacher();navigateTo('/auth');}catch(error){notify(error.message);}}));
 
   const mobileToggle = container.querySelector('#navMobileToggle');
   const drawer = container.querySelector('#mobileNavDrawer');

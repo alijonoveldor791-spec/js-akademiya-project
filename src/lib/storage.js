@@ -26,6 +26,27 @@ export function normalizeState(value={}){
  for(const key of ['records','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions'])result[key]=map(value[key]);
  return result;
 }
+export function mergeProgressStates(remote={},local={}){
+ const server=normalizeState(remote),guest=normalizeState(local),merged=normalizeState({...server,...guest});
+ merged.completed=[...new Set([...server.completed,...guest.completed])];
+ for(const key of ['notes','drafts','exerciseDrafts','records','exerciseResults','setupChecks','versions','videoProgress','labStorage','positions']){
+  const output={...server[key]};
+  for(const [id,value] of Object.entries(guest[key])){
+   const old=output[id];if(!old){output[id]=value;continue;}
+   if(key==='records'){
+    const timestamp=item=>Date.parse(item?.at||item?.updatedAt||item?.completedAt||item?.startedAt||'')||0;
+    const newer=timestamp(value)>=timestamp(old)?value:old,older=newer===value?old:value;
+    output[id]={...older,...newer,tests:{...(older.tests||{}),...(newer.tests||{})}};
+    continue;
+   }
+   const timestamp=item=>Date.parse(item?.at||item?.updatedAt||item?.completedAt||item?.startedAt||'')||0;
+   if(timestamp(value)>=timestamp(old))output[id]=value;
+  }
+  merged[key]=output;
+ }
+ merged.profile=Object.values(guest.profile).some(Boolean)?guest.profile:server.profile;
+ return normalizeState(merged);
+}
 export function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem(storageKey())||'{}'));}catch{return structuredClone(EMPTY);}}
 export function saveState(state){try{localStorage.setItem(storageKey(),JSON.stringify(state));return true;}catch{return false;}}
 export function exportProgress(state){const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='js-akademiya-natijalar.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}

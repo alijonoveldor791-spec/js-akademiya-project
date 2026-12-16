@@ -254,6 +254,7 @@
 
 .nav-state-actions { display:flex; align-items:center; gap:10px; min-height:40px; }
 .site-navbar[data-auth-ready="false"] .nav-state-actions { visibility:hidden; }
+.nav-mobile-overflow { display:none; }
 .nav-actions .nav-utility-btn { width:40px; height:40px; min-width:40px; min-height:40px; padding:0; display:inline-grid; place-items:center; }
 .nav-utility-btn svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .nav-state-actions .nav-primary-action,.nav-state-actions .nav-secondary-action { min-height:40px; display:inline-flex; align-items:center; justify-content:center; }

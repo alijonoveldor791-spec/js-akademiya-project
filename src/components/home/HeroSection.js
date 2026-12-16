@@ -37,7 +37,7 @@ export function renderHeroSection() {
             <span aria-hidden="true">·</span>
             <span>Brauzerda kod laboratoriyasi</span>
             <span aria-hidden="true">·</span>
-            <span>45 ta algoritmik masala</span>
+            <span>62 ta algoritmik masala</span>
           </div>
         </div>
 

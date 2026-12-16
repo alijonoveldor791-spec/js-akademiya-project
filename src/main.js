@@ -17,17 +17,18 @@ import './styles/teacher.css';
 import './styles/auth.css';
 import {mountAuthPage} from './pages/AuthPage.js';
 import {mountTeacherPage} from './pages/TeacherPage.js';
-import {loadTeacherSession,currentUser} from './services/teacherService.js';
+import {loadTeacherSession,currentUser,getServerProgress,saveServerProgress,saveServerProfile,updateCurrentProfile} from './services/authService.js';
 import {installMotion,motionScrollBehavior} from './lib/motion.js';
 
 import { lessons } from './lib/course.js';
-import { loadState, saveState, exportProgress, importProgress,setStorageAccount } from './lib/storage.js';
+import { loadState, saveState, exportProgress, importProgress,setStorageAccount,mergeProgressStates } from './lib/storage.js';
 import { parseRoute, navigateTo, bindRouteLinks } from './lib/router.js';
 import { renderNavbar, bindNavbarEvents } from './components/layout/Navbar.js';
 import { renderHomePage } from './pages/HomePage.js';
 import { renderCoursesPage } from './pages/CoursesPage.js';
 import { renderDashboardPage } from './pages/DashboardPage.js';
 import { mountLearnPage } from './pages/LearnPage.js';
+import { mountReviewPage } from './pages/ReviewPage.js';
 import { renderAboutPage } from './pages/AboutPage.js';
 import { renderAuthorPage } from './pages/AuthorPage.js';
 import { stopCode } from './components/codeRunner.js';
@@ -51,6 +52,7 @@ let activePage = null;
 let learnController = null;
 let teacherController = null;
 let authController = null;
+let reviewController = null;
 
 function notify(message) {
   toastEl.textContent = message;
@@ -59,9 +61,13 @@ function notify(message) {
   notify.timer = setTimeout(() => toastEl.classList.remove('visible'), 3000);
 }
 
+let progressSyncReady=false,progressSaveTimer=null;
 function persist() {
   if (!saveState(state)) {
     notify('Ma’lumot saqlanmadi. Brauzer xotirasi to‘lgan bo‘lishi mumkin.');
+  }
+  if(progressSyncReady&&currentUser()?.role==='student'){
+    clearTimeout(progressSaveTimer);progressSaveTimer=setTimeout(()=>saveServerProgress(state).catch(error=>notify(error.message)),350);
   }
 }
 
@@ -69,7 +75,8 @@ function applyTheme() {
   document.documentElement.dataset.theme = state.theme === 'light' ? 'light' : 'dark';
   const toggleBtn = document.getElementById('themeToggle');
   if (toggleBtn) {
-    toggleBtn.textContent = state.theme === 'dark' ? '☀ Yorug‘' : '☾ Tungi';
+    toggleBtn.setAttribute('aria-label', state.theme === 'dark' ? "Yorug'" : "Qorong'i");
+    toggleBtn.title = state.theme === 'dark' ? "Yorug'" : "Qorong'i";
   }
 }
 
@@ -77,6 +84,7 @@ function toggleTheme() {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   applyTheme();
   persist();
+  renderNav(parseRoute());
 }
 
 function handleImportState(nextState) {
@@ -105,19 +113,11 @@ function updateDocumentTitle(route) {
   document.title = titles[route.page] || titles.home;
 }
 
-function handleProfileUpdate(nextProfile) {
+async function handleProfileUpdate(nextProfile) {
   state.profile = nextProfile;
   persist();
+  try{state.profile=await saveServerProfile(nextProfile);updateCurrentProfile(state.profile);persist();}catch(error){notify(error.message);}
   renderNav(parseRoute());
-  if (activePage === 'dashboard') {
-    renderDashboardPage(pageMount, {
-      state,
-      persist,
-      onImportState: handleImportState,
-      notify,
-      onProfileUpdated: () => renderNav(parseRoute())
-    });
-  }
 }
 
 function renderNav(route) {
@@ -173,11 +173,16 @@ function renderApp({ forceRemount = false } = {}) {
   }
   teacherController?.destroy();teacherController=null;
   authController?.destroy();authController=null;
+  reviewController?.destroy();reviewController=null;
   stopCode();
   stopSimulatorTimers();
   activePage = route.page;
   if(route.page==='auth'){authController=mountAuthPage(pageMount,{notify});return;}
   if(route.page==='teacher'){teacherController=mountTeacherPage(pageMount,{notify});return;}
+  if(route.page==='review'){
+    const show=profile=>{if(profile?.role==='student')reviewController=mountReviewPage(pageMount,{lessonId:route.lessonId,attemptId:route.attemptId,notify});else if(profile?.role==='admin')pageMount.innerHTML='<main class="page-container"><section class="panel"><h1>403 — Ruxsat yo‘q</h1><p>AI tahlil faqat o‘quvchilar uchun.</p></section></main>';else navigateTo('/auth');};
+    if(currentUser())show(currentUser());else{pageMount.innerHTML='<main class="auth-page"><p role="status">Hisob tekshirilmoqda…</p></main>';loadTeacherSession().then(show).catch(()=>navigateTo('/auth'));}return;
+  }
 
   if (route.page === 'home') {
     renderHomePage(pageMount, { state, persist });
@@ -202,7 +207,7 @@ function renderApp({ forceRemount = false } = {}) {
       persist,
       onImportState: handleImportState,
       notify,
-      onProfileUpdated: () => renderNav(parseRoute())
+      onProfileUpdated: nextProfile => handleProfileUpdate(nextProfile)
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
     return;
@@ -241,14 +246,19 @@ window.addEventListener('akademiya:navigate', () => renderApp());
 applyTheme();
 installMotion(document.body);
 renderApp();
-let storageLogin=null;
-window.addEventListener('akademiya:teacher-session',()=>{
- const login=currentUser()?.login?.toLowerCase()||null;
+let storageLogin=null,sessionRevision=0;
+window.addEventListener('akademiya:auth-session',async()=>{
+ const revision=++sessionRevision,user=currentUser(),login=user?.login?.toLowerCase()||null;
  if(login!==storageLogin){
-  storageLogin=login;setStorageAccount(login);state=loadState();
+  const guestState=storageLogin===null?state:null;progressSyncReady=false;storageLogin=login;setStorageAccount(login);state=loadState();
+  if(user?.role==='student'){
+   state=mergeProgressStates(state,guestState||{});state.profile=user.profile||state.profile;
+   try{const remote=await getServerProgress();if(revision!==sessionRevision)return;state=mergeProgressStates(remote||{},state);state.profile=user.profile||state.profile;saveState(state);await saveServerProgress(state);progressSyncReady=true;}catch(error){notify(`Server bilan progress sinxronlanmadi: ${error.message}`);}
+  }
   state.completed=state.completed.filter(id=>lessons.some(item=>item.id===id));
   if(!['auth','teacher'].includes(activePage)){renderApp({forceRemount:true});return;}
  }
  renderNav(parseRoute());
 });
+window.addEventListener('akademiya:progress-updated',async()=>{if(currentUser()?.role!=='student')return;try{const remote=await getServerProgress();state=mergeProgressStates(remote||{},state);saveState(state);}catch(error){notify(error.message);}});
 loadTeacherSession().catch(()=>{});

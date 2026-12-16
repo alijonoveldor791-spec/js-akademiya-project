@@ -1,2 +1,2 @@
-import {createTeacherAPI} from './teacher-api.mjs';
-export function teacherAPIPlugin(){return {name:'academy-teacher-api',configureServer(server){server.middlewares.use(createTeacherAPI());},configurePreviewServer(server){server.middlewares.use(createTeacherAPI());}};}
+import {createAPI} from './api.mjs';
+export function apiPlugin(){return {name:'academy-api',configureServer(server){server.middlewares.use(createAPI());},configurePreviewServer(server){server.middlewares.use(createAPI());}};}

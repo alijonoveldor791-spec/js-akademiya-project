@@ -1,6 +1,6 @@
 # Dars ma’lumotlari standarti
 
-UI `src/data/curriculum.js` dan `lessons`, `weeks`, `exercises` oladi. 48 darsning IDlari va bazaviy mazmuni `lessons.json` ichida qolgan. Yangilangan ma’lumot qatlami UI komponentlaridan tashqarida saqlanadi.
+UI `src/data/curriculum.js` dan `lessons`, `weeks`, `exercises` oladi. 47 asosiy darsning IDlari va bazaviy mazmuni `lessons.json` ichida qolgan. `lesson-08` mavjud emas; oldingi progress buzilmasligi uchun ID’lar saqlanadi. Yangilangan ma’lumot qatlami UI komponentlaridan tashqarida saqlanadi.
 
 Birlashtirilgan dars maydonlari:
 
@@ -27,7 +27,7 @@ Birlashtirilgan dars maydonlari:
 
 Masala: `id`, `lessonId`, `statement`, `inputs`, `formula`, `starter`, `solution`, `tests`, `steps`. Har testda `args` va mustaqil hisoblangan `expected` bo‘ladi. `solve` natijani return orqali qaytaradi. `inputs` nom, butunlik va chegaralarni belgilaydi. `exercises.json` ga yangi masala qo‘shish komponentlarni o‘zgartirishni talab qilmaydi.
 
-`scripts/create-exercises.mjs` hozirgi 45 masala bankini qayta yaratadi. Qo‘lda qo‘shilgan kontent bo‘lsa bu skriptni o‘ylamasdan qayta bajarmang: yangi masalalarni avval generatorga ham kiriting.
+`scripts/create-exercises.mjs` mashqlar bankini qayta yaratadi. Hozir curriculum’da 62 mashq bor. Qo‘lda qo‘shilgan kontent bo‘lsa bu skriptni o‘ylamasdan qayta bajarmang: yangi masalalarni avval generatorga ham kiriting.
 
 ## Xizmatlar chegarasi
 

@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
-import {teacherAPIPlugin} from './server/vite-plugin.mjs';
+import {apiPlugin} from './server/vite-plugin.mjs';
 
 export default defineConfig({
-  plugins:[teacherAPIPlugin()],
+  plugins:[apiPlugin()],
   server: {
     host: '127.0.0.1',
     port: 54149,

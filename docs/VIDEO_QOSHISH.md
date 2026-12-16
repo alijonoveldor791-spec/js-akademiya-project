@@ -1,6 +1,6 @@
 ﻿# Video qo‘shish
 
-48 asosiy dars uchun `src/data/lessons.json`, tayyorgarlik uchun `src/data/lessons/setup.js` ichidagi video ma’lumotini o‘zgartiring. Asosiy komponentlarni tahrirlash shart emas.
+47 asosiy dars uchun `src/data/lessons.json`, tayyorgarlik uchun `src/data/lessons/setup.js` ichidagi video ma’lumotini o‘zgartiring. Asosiy komponentlarni tahrirlash shart emas.
 
 ```json
 {

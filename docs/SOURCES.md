@@ -1,6 +1,6 @@
 ﻿# Mashqlar va tekshirish qoidalari
 
-Platformada 45 ta JavaScript algoritmik mashqi mavjud. Har bir mashq bitta darsga biriktirilgan. Begin, Integer, Boolean va For identifikatorlari saqlanganligi sabab avvalgi yechimlar va progress ishlashda davom etadi.
+Platformada 62 ta JavaScript algoritmik mashqi mavjud. Har bir mashq bitta darsga biriktirilgan. Begin, Integer, Boolean va For identifikatorlari saqlanganligi sabab avvalgi yechimlar va progress ishlashda davom etadi.
 
 ## Natijalarni tekshirish
 

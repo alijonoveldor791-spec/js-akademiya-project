@@ -12,7 +12,7 @@ import {renderLabTracer} from '../components/InteractiveSimulators.js';
 import conversionContent from '../data/lessons/lesson06-content.json';
 import mathContent from '../data/lessons/lesson07-content.json';
 import {renderExerciseDiagram} from '../components/ExerciseVisuals.js';
-import {currentUser,loadTeacherSession} from './teacherService.js';
+import {currentUser,loadTeacherSession} from './authService.js';
 
 export const downloadIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>';
 
