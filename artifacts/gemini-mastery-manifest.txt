@@ -1,0 +1,31 @@
+Full current source files for Gemini mastery integration. Paths are relative to project root.
+Includes existing working-tree integration changes preserved during this task.
+Removed obsolete path: server/modules/ai.mjs (already removed when task began); use server/ai.mjs.
+Secrets, .local data, node_modules and dist are excluded.
+Validation: 32 unit tests passed; Vite build passed; mocked browser flow at 375px and 1280px passed.
+
+SHA256  Path
+3e216c9f7dac51642d5a4e1e1675fb1ad6625f74259fa197a5d43319dd5e2cba  .env.example
+c695e9a749c623beaa894a341b2350f8745531d5029fb8300dc3d085dc6244eb  README.md
+b4d4b86f7566cb46e95d8e22ddb05811539fd909b5b7cd005755884544575bbe  docs/GEMINI_MASTERY.md
+e4e6afed71513e525845203a87685ffd4817ee738384079e5f3a4a180f606c4d  package-lock.json
+d9a103c8243292f2d4bfee236b55549f0dbe24a19b3cd9a4b3e990ba36cb2a2b  package.json
+eae124f830eedf449af66c5fd48860946a835fde6026d51caff5dbcfe60a61bf  scripts/generate-tests.mjs
+146916c10f9ad2b35a1bb5141b21259b6bfb41eaf425abbb354dbaf2e3a1975b  server/ai.mjs
+69b828d4aea1e4a16afe761caea7f320eab742d7a85cf9a18373e744e61196ec  server/api.mjs
+271d7c214a0b073fb7cefdad57ee69836bf3e14a2fb77d631c57bf4aaa751e3f  server/modules/progress.mjs
+8075a4019bc2c025a597e5e7d31a191cad24c70746070f81447b543433e68a57  server/modules/tests.mjs
+6fbcc62efe6a6084772f569cedea4e663bb8fa8d0406b32bb933410115d8ce0a  server/topics.mjs
+49a08f932d083200a269ae771d60a10e2aa518d671e645104641e67ad8c51305  server/vite-plugin.mjs
+9ad75d3eacdfe9627da8eb66801dec2708759f6b5f6048cfdf2f791a73f8bb6b  src/components/Quiz.js
+b73a75ae66e84108ce949ae97f89ce1f7eeab26fa8b0dc937d694fce8cc97f33  src/data/curriculum.js
+60063b814844f14e35924e97a9e1e565597de0cff8d0792994be3ecf69edb7d1  src/data/topics.js
+a1554080c9afb844eb180b1fa2d4acf2856e3c44b2b9a4573ccf19732b15d18c  src/lib/storage.js
+ce1c8f25fc584d836326b2a2fdf6613fd833f529becb9045ea11f75cf67c48b5  src/main.js
+755d802d28c4a68d72853ef680d1dbc20397191d05220d677c351094bddaf354  src/pages/DashboardPage.js
+d46b0d67837a9979b690140e59c4f53e337bfd53a332ced46213446af1f18369  src/pages/ReviewPage.js
+fe8f05531509ae9d95b0ffa5a376497dfb63521071e4e29deb3007233bbe2ee5  src/pages/TeacherPage.js
+04fcfb329439a946cd10641940bec47494566172b7c194a6731a0a7225fc9fcc  src/services/authService.js
+bc378a7b750719d35d7c94c540ef1ad68a0e2db6617a32b6368b5e806826af48  src/styles/auth.css
+75be78f58e2173b87981c0f6c68ece8630d929f47f19d8b25989fc809b9896cc  tests/ai-mastery.test.mjs
+23b322a831bb96e627ac6d3a51e240a20c6e7393a091e308d4dce8cb78f330fc  vite.config.js
