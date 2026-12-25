@@ -3,6 +3,7 @@ import {questionTopic} from './topics.js';
 import {lesson05} from './lessons/lesson05.js';
 import {lesson06} from './lessons/lesson06.js';
 import {lesson07} from './lessons/lesson07.js';
+import {lesson11} from './lessons/lesson11.js';
 import original from './lessons.json' with { type: 'json' };
 import originalWeeks from './weeks.json' with { type: 'json' };
 import originalExerciseBank from './exercises/exercises.json' with { type: 'json' };
@@ -62,6 +63,7 @@ export const mainLessons=original.map((lesson,i)=>{
   ...(lesson.id==='lesson-05'?lesson05:{}),
   ...(lesson.id==='lesson-06'?lesson06:{}),
   ...(lesson.id==='lesson-07'?lesson07:{}),
+  ...(lesson.id==='lesson-11'?lesson11:{}),
  };
 }).filter(lesson=>lesson.id!=='lesson-08');
 export const lessons=[...setupLessons.map((l,i)=>({

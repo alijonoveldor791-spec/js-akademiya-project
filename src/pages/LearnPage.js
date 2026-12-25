@@ -478,9 +478,9 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
         ? 'Shu dars uchun tekshirilgan masalalar: ' + lesson.homework.join(', ') + '. Masalalar bo‘limida yeching.'
         : 'Qo‘shimcha amaliy mashq: mini-loyihani tugating, uchta sinov natijasini qaydlarga yozing.';
       $('homeworkList').classList.toggle('hidden', ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id));
-      if (lesson.title === 'if va else') {
+      if (lesson.title === 'if va else' || lesson.homeworkTasks) {
         $('practiceTasks').closest('section').querySelector('h2').textContent = 'Birga bajariladigan amaliyot';
-        $('homeworkList').innerHTML = conditionalHomework.map(task=>renderConditionalTask(task)).join('');
+        $('homeworkList').innerHTML = (lesson.homeworkTasks||conditionalHomework).map(task=>renderConditionalTask(task)).join('');
       } else {
         $('practiceTasks').closest('section').querySelector('h2').textContent = 'Mustaqil amaliy mashq';
       }

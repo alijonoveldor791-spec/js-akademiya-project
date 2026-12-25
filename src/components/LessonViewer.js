@@ -16,6 +16,7 @@ export function renderTheory(container,lesson){
   renderConditionalLesson(container);
   return;
  }
+ if(Array.isArray(lesson.reading)){renderConditionalLesson(container,lesson.reading,lesson.title);return;}
  const e=escapeHTML;
  const f=formatInlineJS;
  if(lesson.id==='lesson-04'){
