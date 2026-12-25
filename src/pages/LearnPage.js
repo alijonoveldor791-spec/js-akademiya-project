@@ -10,6 +10,7 @@ import { formatInlineJS, renderLessonText, highlightJavaScript } from '../compon
 import { attachCodeEditor, formatJavaScript } from '../components/CodeEditor.js';
 import { exercises } from '../data/curriculum.js';
 import { renderTheory, renderSetup, renderCodeNotes, escapeHTML } from '../components/LessonViewer.js';
+import { renderMagazinProject } from '../components/MagazinProject.js';
 import { renderQuiz } from '../components/Quiz.js';
 import {revealContent} from '../lib/scroll.js';
 import { renderExercises } from '../components/ExerciseCard.js';
@@ -70,6 +71,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
                 <p id="tip" class="tip"></p>
                 <div id="theoryExtras"></div>
               </section>
+              <div id="magazinProjectMount"></div>
               <div id="setupMount"></div>
               <div id="simulatorMount"></div>
               <section class="panel lab-panel" id="secLab">
@@ -418,6 +420,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     }
 
     renderTheory($('theoryExtras'), lesson);
+    renderMagazinProject($('magazinProjectMount'), lesson.id);
     if(lesson.id==='lesson-05'){
       bindLesson05($('theoryExtras'),{notify,editCode:code=>{
         $('editor').value=code;state.drafts[lesson.id]=code;persist();$('editor').focus();

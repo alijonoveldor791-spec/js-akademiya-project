@@ -1,0 +1,80 @@
+// Project material is separate from lesson content and progress records.
+export const magazinStages = {
+ 'lesson-01': {
+  topic: 'Magazin nomi va salom',
+  current: 'Hozircha magazinimiz uchun kod yo‘q. Bugun bitta loyihani boshlaymiz: Baraka elektron magazini. Keyingi darslarda aynan shu magazinni rivojlantiramiz.',
+  missing: 'Xaridor magazin nomini va salomlashuvni ko‘rishi kerak. console.log() bilan yozuvlarni konsolga chiqaramiz. Hozircha sahifa va mahsulotlar yo‘q.',
+  steps: [
+   'Birinchi qatorda console.log() qavsiga "Baraka elektron magazini" matnini yozing. Matn qo‘shtirnoq ichida bo‘ladi.',
+   'Ikkinchi qatorda yana console.log() yozib, "Salom! Magazinimizga xush kelibsiz!" matnini chiqaring.',
+   'Kodni brauzerning DevTools → Console oynasida bajaring. Ikki buyruq yuqoridan pastga bajariladi. Natija veb-sahifaga emas, konsolga chiqadi.'
+  ],
+  changedLines: [1, 2],
+  changeNote: 'Bu loyihaning boshlanishi: ikkala qator ham yangi.',
+  expected: ['Baraka elektron magazini', 'Salom! Magazinimizga xush kelibsiz!'],
+  resultNote: 'Konsolda ikki alohida yozuv chiqadi.',
+  task: 'Salomlashuvdan keyin alohida qatorda "Bugungi mahsulot: Daftar" yozuvini chiqaring.',
+  hint: 'Yana bitta console.log() qo‘shing. Matnni qo‘shtirnoqqa oling; avvalgi ikki qatorni saqlang.',
+  taskExpected: 'Oxirgi qatorda: Bugungi mahsulot: Daftar',
+  next: '02-darsda prompt() orqali xaridor ismini so‘raymiz.',
+ },
+ 'lesson-02': {
+  topic: 'Xaridor ismini so‘rash',
+  current: 'Magazinimiz nomi va salomlashuvi konsolga chiqadi. 01-darsdagi ikkala qator saqlanadi.',
+  missing: 'Xaridor kimligini hali bilmaymiz. prompt() matn kiritish oynasini ochadi; console.log() kiritilgan ismni chiqaradi.',
+  steps: [
+   'Avvalgi ikki qatorni o‘z holicha qoldiring.',
+   'Uchinchi qatorda console.log() ichiga prompt("Xaridor ismini kiriting (masalan, Aziza):") yozing. Avval ichkaridagi prompt() ismni oladi, keyin console.log() uni chiqaradi.',
+   'Brauzer konsolida bajaring va oynaga Aziza deb yozing. Hali o‘zgaruvchi yaratmaymiz: ismni faqat bir marta chiqaramiz.',
+   'Bekor qilish (Cancel) bosilsa null chiqadi. Hozircha bu holatga shart yozmaymiz; null ma’nosini 04-darsda o‘rganamiz.'
+  ],
+  changedLines: [3],
+  changeNote: 'Faqat uchinchi qator qo‘shildi. O‘zgaruvchilar va shart operatorlari hali ishlatilmaydi.',
+  expected: ['Baraka elektron magazini', 'Salom! Magazinimizga xush kelibsiz!', 'Aziza'],
+  resultNote: 'Bu natija prompt oynasiga Aziza kiritilganda chiqadi. Boshqa ism kiritilsa, o‘sha ism ko‘rinadi. prompt() brauzerda ishlaydi; oddiy Node.js terminalida mavjud emas.',
+  task: 'Kiritish oynasidagi savolni "Buyurtmachi ismini kiriting:" deb o‘zgartiring va Aziza bilan sinang.',
+  hint: 'Faqat prompt() ichidagi matnni almashtiring. console.log() va ikkala yopuvchi qavsni saqlang.',
+  taskExpected: 'Savol matni yangilanadi, konsolning oxirgi qatorida Aziza chiqadi.',
+  next: '03-darsda xaridor ismi, mahsulot nomi, narxi va miqdorini o‘zgaruvchilarda saqlaymiz.',
+ },
+ 'lesson-03': {
+  topic: 'Mahsulot, narx va miqdor',
+  current: 'Magazin nomi, salomlashuv va xaridor kiritgan ism bor. Ism hozir faqat to‘g‘ridan-to‘g‘ri konsolga chiqariladi.',
+  missing: 'Mahsulot, narx va miqdorni keyingi hisob-kitoblar uchun nomlangan qiymatlarda saqlash kerak. const bilan o‘zgaruvchilar e’lon qilamiz.',
+  steps: [
+   '02-darsdagi console.log(prompt(...)) qatorini ikki qatorga ajratamiz: const xaridorIsmi = prompt(...); va console.log(xaridorIsmi);. Sababi: ismni keyingi darslarda qayta ishlatish uchun saqlashimiz kerak. Kiritish oynasi bir marta ochiladi, natija o‘zgarmaydi.',
+   'const mahsulotNomi = "Daftar"; yozing. Magazinimizda shu mahsulotdan boshlaymiz.',
+   'const narx = 12500.5; va const miqdor = 2; yozing. Narx bir dona daftar uchun so‘mda berilgan. Sonlarni qo‘shtirnoqsiz yozamiz.',
+   'Har bir o‘zgaruvchini console.log() bilan alohida chiqaring. Jami summani hali hisoblamaymiz: ko‘paytirishni 05-darsda qo‘shamiz.'
+  ],
+  changedLines: [3, 4, 5, 6, 7, 8, 9, 10],
+  changeNote: '3-qator qayta tuzildi, 4–10-qatorlar qo‘shildi. Ismni saqlash uchun avvalgi bitta buyruq ikkita bo‘ldi; 1–2-qatorlar saqlandi. Belgilangan qatorlar yangi yoki o‘zgartirilgan.',
+  expected: ['Baraka elektron magazini', 'Salom! Magazinimizga xush kelibsiz!', 'Aziza', 'Daftar', '12500.5', '2'],
+  resultNote: 'Aziza ismini kiritganda mahsulot nomi, bir dona narxi va tanlangan miqdor alohida qatorlarda chiqadi. Narx va miqdor barcha keyingi asosiy namunalarda shu qiymatlarda qoladi.',
+  task: 'Asosiy namunadan alohida nusxa oling va unda miqdorni 3 qilib ko‘rsating.',
+  hint: 'const miqdor = 2; qatoridagi 2 ni 3 bilan almashtiring. const o‘zgaruvchisiga keyin qayta qiymat bermang. Asosiy loyiha faylida miqdor 2 bo‘lib qolsin.',
+  taskExpected: 'Mashq nusxasining oxirgi qatorida 3 chiqadi; narx 12500.5 bo‘lib qoladi.',
+  next: '04-darsda mahsulot ma’lumotlarining turlarini ko‘ramiz: string, number, boolean, null va undefined.',
+ },
+ 'lesson-04': {
+  topic: 'Mahsulot ma’lumot turlari',
+  current: 'Xaridor ismi, Daftar mahsuloti, 12500.5 so‘mlik narx va 2 dona miqdor bor. 03-darsning barcha qatorlari saqlanadi.',
+  missing: 'Ombor qoldig‘i, mavjudlik va hali to‘ldirilmagan ma’lumotlarni farqlash kerak. Har bir qiymatning turi nima ekanini typeof bilan tekshiramiz.',
+  steps: [
+   'Avvalgi o‘nta qatorni saqlang. const omborSoni = 10; bilan ombordagi daftarlar sonini kiriting.',
+   'const mavjud = true; yozing. true — mantiqiy rost qiymat, qo‘shtirnoqsiz yoziladi. Ombordan mavjudlikni hozircha avtomatik hisoblamaymiz: taqqoslashni 09-darsda qo‘shamiz.',
+   'const chegirmaKodi = null; yozing: xaridor hozircha chegirma kodini tanlamagan. null — ataylab bo‘sh qoldirilgan qiymat.',
+   'let yetkazishManzili; yozing. Qiymat bermaganimiz uchun u undefined bo‘ladi. Manzilni keyinchalik xaridordan olamiz.',
+   'Yangi qiymatlarni chiqaring, keyin typeof mahsulotNomi, typeof narx, typeof miqdor, typeof mavjud va typeof yetkazishManzili ni console.log() bilan tekshiring. "Daftar" — string; 12500.5 va 2 — number; true — boolean.',
+   'null va undefined bir xil emas. typeof null JavaScriptning tarixiy xususiyati sabab "object" qaytaradi; bu yerda null obyekt yaratdi degani emas. Obyekt sintaksisini hali ishlatmaymiz.'
+  ],
+  changedLines: Array.from({length:13}, (_, i) => i + 11),
+  changeNote: '1–10-qatorlar o‘zgarmadi. 11–23-qatorlar yangi: ombor ma’lumotlari va turlarni tekshirish.',
+  expected: ['Baraka elektron magazini', 'Salom! Magazinimizga xush kelibsiz!', 'Aziza', 'Daftar', '12500.5', '2', '10', 'true', 'null', 'undefined', 'string', 'number', 'number', 'boolean', 'undefined'],
+  resultNote: 'Aziza kiritilganda yuqoridagi natija chiqadi. typeof qaytargan "string" kabi tur nomlari konsolda qo‘shtirnoqsiz ko‘rinishi mumkin. Hali savat summasi yoki chegirma hisoblanmaydi.',
+  task: 'Mashq nusxasida mavjud qiymatini false qiling va natijani tekshiring.',
+  hint: 'const mavjud = true; qatorida true o‘rniga false yozing. Qo‘shtirnoq qo‘ymang. typeof mavjud hamon boolean chiqarishi kerak. Asosiy faylda true qiymatini saqlang.',
+  taskExpected: 'Mavjudlik qatorida false, tur tekshiruvida esa boolean chiqadi.',
+  next: '05-darsda arifmetika yordamida narxni miqdorga ko‘paytirib, savat summasini hisoblaymiz.',
+ },
+};

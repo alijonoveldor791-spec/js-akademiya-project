@@ -1,0 +1,10 @@
+console.log("Baraka elektron magazini");
+console.log("Salom! Magazinimizga xush kelibsiz!");
+const xaridorIsmi = prompt("Xaridor ismini kiriting (masalan, Aziza):");
+console.log(xaridorIsmi);
+const mahsulotNomi = "Daftar";
+const narx = 12500.5;
+const miqdor = 2;
+console.log(mahsulotNomi);
+console.log(narx);
+console.log(miqdor);

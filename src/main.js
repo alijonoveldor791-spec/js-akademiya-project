@@ -15,6 +15,7 @@ import './styles/lesson07.css';
 import './styles/motion.css';
 import './styles/teacher.css';
 import './styles/auth.css';
+import './styles/magazin.css';
 import {mountAuthPage} from './pages/AuthPage.js';
 import {mountTeacherPage} from './pages/TeacherPage.js';
 import {loadTeacherSession,currentUser,getServerProgress,saveServerProgress,saveServerProfile,updateCurrentProfile} from './services/authService.js';
