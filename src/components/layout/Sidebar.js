@@ -24,6 +24,7 @@ export function renderSidebarShell() {
 
 export function renderSidebarNav({ navEl, currentLessonId, state, query }) {
   if (!navEl) return;
+  const openWeeks = new Set([...navEl.querySelectorAll('details[open]')].map(el => el.dataset.week));
   navEl.replaceChildren();
   const normalizedQuery = (query || '').toLocaleLowerCase('uz').trim();
 
@@ -32,14 +33,16 @@ export function renderSidebarNav({ navEl, currentLessonId, state, query }) {
       .map(getLesson)
       .filter(item =>
         !normalizedQuery ||
-        `${item.title} ${item.concept}`.toLocaleLowerCase('uz').includes(normalizedQuery)
+        `${item.menuTitle || item.title} ${item.title} ${item.concept}`.toLocaleLowerCase('uz').includes(normalizedQuery)
       );
     if (!matches.length) return;
 
-    const section = document.createElement('section');
+    const section = document.createElement('details');
     section.className = 'week-group';
+    section.dataset.week = String(week.number);
+    section.open = Boolean(normalizedQuery) || week.lessonIds.includes(currentLessonId) || openWeeks.has(String(week.number));
 
-    const heading = document.createElement('h3');
+    const heading = document.createElement('summary');
     const doneInWeek = week.lessonIds.filter(id => state.completed.includes(id)).length;
     heading.textContent = `${week.number === 0 ? '0-modul' : week.number + '-hafta'} · ${week.title} · ${doneInWeek}/${week.lessonIds.length}`;
     section.append(heading);
@@ -47,15 +50,20 @@ export function renderSidebarNav({ navEl, currentLessonId, state, query }) {
     for (const item of matches) {
       const link = document.createElement('a');
       link.href = `#/${item.id}`;
-      link.className = 'nav-lesson' + (item.id === currentLessonId ? ' selected' : '');
+      const done = state.completed.includes(item.id);
+      link.className = 'nav-lesson' + (item.id === currentLessonId ? ' selected' : '') + (done ? ' completed' : ' pending');
+      if (item.id === currentLessonId) link.setAttribute('aria-current', 'page');
+      link.setAttribute('aria-label', `${item.menuTitle || item.title}: ${item.id === currentLessonId ? 'Joriy dars' : done ? 'Tugallangan' : 'Boshlanmagan'}`);
       const number = document.createElement('span');
       number.className = 'lesson-number';
-      number.textContent = String(item.number).padStart(2, '0');
+      number.textContent = String(item.displayNumber ?? item.number).padStart(2, '0');
       const text = document.createElement('span');
-      text.textContent = item.title;
+      text.className = 'lesson-menu-title';
+      text.textContent = item.menuTitle || item.title;
+      link.title = text.textContent;
       const check = document.createElement('span');
       check.className = 'done-mark';
-      check.textContent = state.completed.includes(item.id) ? '✓' : '';
+      check.textContent = done ? '\u2713' : item.id === currentLessonId ? '\u25cf' : '\u25cb';
       link.append(number, text, check);
       section.append(link);
     }

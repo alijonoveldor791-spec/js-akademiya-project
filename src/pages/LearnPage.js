@@ -365,19 +365,20 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       button.classList.toggle('hidden', lesson.week === 0);
     });
     $('editor').closest('section.panel').classList.toggle('hidden', lesson.id === 'setup-01');
+    $('layout').classList.toggle('redesign-lesson', lesson.id === 'lesson-10');
     $('layout').classList.toggle('lesson04', lesson.id === 'lesson-04');
     $('bugMount').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
     container.querySelector('[data-tab="quiz"]').textContent = 'Bilimni tekshirish';
     container.querySelector('.hero-tags span:nth-child(2)').classList.toggle('hidden', lesson.id === 'setup-01');
     container.querySelector('.hero-tags span:nth-child(3)').classList.toggle('hidden', lesson.week === 0);
 
-    $('eyebrow').textContent = `${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.number}-dars / ~${lesson.durationMinutes} daqiqa`;
+    $('eyebrow').textContent = `${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.displayNumber ?? lesson.number}-dars / ~${lesson.durationMinutes} daqiqa`;
     $('title').textContent = lesson.title;
     $('topicTitle').textContent = 'Mavzu: ' + lesson.title;
     mountMaterialDownloads($('topicTitle').parentElement,lesson,'lesson',notify);
     mountMaterialDownloads($('practiceTasks').closest('section').querySelector('.section-heading'),lesson,'homework',notify);
     $('lead').innerHTML = formatInlineJS(lesson.concept);
-    $('breadcrumb').textContent = `Kurs / ${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.number}-dars`;
+    $('breadcrumb').textContent = `Kurs / ${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.displayNumber ?? lesson.number}-dars`;
     $('concept').innerHTML = ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id) ? '' : formatInlineJS(lesson.concept);
     $('explain').innerHTML = ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id) || lesson.reading ? '' : formatInlineJS(lesson.explain);
     $('tip').hidden = ['lesson-04','lesson-05','lesson-06','lesson-07'].includes(lesson.id);

@@ -85,3 +85,10 @@ export const lessons=[...setupLessons.map((l,i)=>({
 export const weeks=[{number:0,title:'Dasturlashga tayyorgarlik',lessonIds:setupLessons.map(x=>x.id)},...originalWeeks.map(week=>({...week,lessonIds:week.lessonIds.filter(id=>id!=='lesson-08')}))];
 for(const lesson of lessons)lesson.quiz=lesson.quiz.map(question=>({...question,topic:questionTopic(question,lesson)}));
 export const exercises=exerciseBank;
+
+// Presentation metadata; stable lesson titles and IDs remain unchanged.
+const menuTitles = ["Birinchi kod", "Kiritish va chiqarish", "O‘zgaruvchilar", "Ma’lumot turlari", "Arifmetika", "Songa aylantirish", "Math", "Taqqoslash va mantiq", "if / else", "Ternary", "switch", "for sikli", "Yig‘indi va faktorial", "while", "break va continue", "Funksiyalar", "Arrow va scope", "Massivlar", "Massiv va sikl", "Massiv metodlari", "Matn metodlari", "Obyektlar", "JSON", "HTML va JS", "DOM", "Hodisalar", "Stillar", "Formalar", "Element yaratish", "Event delegation", "localStorage", "Spread va destructuring", "Xatolar", "Taymerlar", "Rekursiya va modullar", "Async/await", "fetch", "API kartochkalar", "Yuklanish holatlari", "Loyiha tuzilishi", "Savollar banki", "Savol sahifasi", "Natijalar", "Test taymeri", "Navigatsiya", "Testlash", "Deploy"];
+mainLessons.forEach((lesson, index) => {
+ lesson.menuTitle = menuTitles[index];
+ lesson.displayNumber = index + 1;
+});
