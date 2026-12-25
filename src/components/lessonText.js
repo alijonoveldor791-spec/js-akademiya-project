@@ -1,13 +1,15 @@
 export const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 export function highlightJavaScript(source) {
- const tokens=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b)/g;
+ const tokens=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$]*\b|===|!==|=>|==|!=|<=|>=|&&|\|\||\+\+|--|[+*/%=<>!&|?:-])/g;
  let cursor=0,html='';
  for(const match of String(source??'').matchAll(tokens)){
   const token=match[0];let kind='variable';
   if(token.startsWith('//')||token.startsWith('/*'))kind='comment';
   else if(/^["'`]/.test(token))kind='string';
   else if(/^\d/.test(token))kind='number';
+  else if(/^(true|false)$/.test(token))kind='boolean';
+  else if(/^[+*/%=<>!&|?:-]+$/.test(token))kind='operator';
   else if(/^(let|const|var|true|false|null|undefined|typeof|function|return|if|else|for|while|switch|case|break|continue|default|new|throw|try|catch|finally|async|await|import|export)$/.test(token))kind='keyword';
   else if(/^\s*\(/.test(source.slice(match.index+token.length)))kind='function';
   html+=escapeHTML(source.slice(cursor,match.index))+`<span class="token-${kind}">${escapeHTML(token)}</span>`;
