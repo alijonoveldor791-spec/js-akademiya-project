@@ -425,7 +425,7 @@ export const conditionalReading = [
   },
   {
     "type": "paragraph",
-    "text": "3. «Mini-test» bo‘limida o‘zingizni sinang. Xato qilgan savolingizda shartlarni yuqoridan pastga qarab qayta tekshiring."
+    "text": "3. «Bilimni tekshirish» bo‘limida o‘zingizni sinang. Xato qilgan savolingizda shartlarni yuqoridan pastga qarab qayta tekshiring."
   },
   {
     "type": "paragraph",

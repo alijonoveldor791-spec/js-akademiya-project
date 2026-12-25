@@ -57,7 +57,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
               <button type="button" data-tab="lesson" class="tab active">Dars</button>
               <button type="button" data-tab="practice" class="tab">Amaliyot va uy vazifasi</button>
               <button type="button" data-tab="exercise" class="tab">Algoritmik masalalar</button>
-              <button type="button" data-tab="quiz" class="tab">Mini-test</button>
+              <button type="button" data-tab="quiz" class="tab">Bilimni tekshirish</button>
               <button type="button" data-tab="video" class="tab">Video dars</button>
               <button type="button" data-tab="notes" class="tab">Qaydlar</button>
             </div>
@@ -194,7 +194,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
               lesson.week === 0
                 ? `<button type="button" class="ghost-button" data-jump-tab="video">Video dars</button>
                    <button type="button" class="ghost-button" data-jump-tab="notes">Shaxsiy qaydlar</button>`
-                : `<button type="button" class="ghost-button" data-jump-tab="quiz">Mini-testga o‘tish</button>
+                : `<button type="button" class="ghost-button" data-jump-tab="quiz">Bilimni tekshirishga o‘tish</button>
                    <button type="button" class="ghost-button" data-jump-tab="exercise">Masalalarni yechish</button>`
             }
           </div>
@@ -365,7 +365,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     $('editor').closest('section.panel').classList.toggle('hidden', lesson.id === 'setup-01');
     $('layout').classList.toggle('lesson04', lesson.id === 'lesson-04');
     $('bugMount').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
-    container.querySelector('[data-tab="quiz"]').textContent = ['lesson-04','lesson-05','lesson-06','lesson-07'].includes(lesson.id) ? 'Bilimni tekshirish' : 'Mini-test';
+    container.querySelector('[data-tab="quiz"]').textContent = 'Bilimni tekshirish';
     container.querySelector('.hero-tags span:nth-child(2)').classList.toggle('hidden', lesson.id === 'setup-01');
     container.querySelector('.hero-tags span:nth-child(3)').classList.toggle('hidden', lesson.week === 0);
 
