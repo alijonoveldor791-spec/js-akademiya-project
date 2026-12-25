@@ -1,0 +1,128 @@
+diff --git a/src/components/ConditionalLesson.js b/src/components/ConditionalLesson.js
+index 4931235..293c48d 100644
+--- a/src/components/ConditionalLesson.js
++++ b/src/components/ConditionalLesson.js
+@@ -11,8 +11,8 @@ function diagram(kind) {
+  return `<figure style="margin:24px 0"><svg viewBox="0 0 880 ${chain?650:530}" role="img" aria-label="${e(title)} blok-sxemasi" style="display:block;width:100%;height:auto;background:#10151d;border-radius:16px;font-family:system-ui"><title>${e(title)}</title><text x="440" y="40" fill="#eef1fa" font-size="28" text-anchor="middle">${e(title)}</text>${box(350,70,180,44,'Boshlash')}${path('M440 114 V150')}${diamond(440,200,traffic?'Chiroq yashilmi?':'So‘zlar soni ≥ 500?')}${path('M265 200 H155 V300','#49d890')}${path(chain?'M615 200 H665 V322':'M615 200 H725 V300','#ff747e')}<text x="90" y="182" fill="#49d890" font-size="18">Rost · true</text><text x="650" y="182" fill="#ff747e" font-size="18">Yolg‘on · false</text>${box(20,300,275,70,traffic?'O‘tish mumkin':'Velosiped haqidagi xabar','#173b2c','#49d890')}${chain?`${diamond(665,370,'So‘zlar soni ≥ 300?')}${path('M490 370 H420 V475','#49d890')}${path('M665 418 V475','#ff747e')}<text x="355" y="350" fill="#49d890" font-size="18">Rost · true</text><text x="680" y="450" fill="#ff747e" font-size="18">Yolg‘on · false</text>${box(290,475,260,65,'Kitob haqidagi xabar','#173b2c','#49d890')}${box(570,475,290,65,no,'#45252c','#ff747e')}${path('M155 370 V570 H665 V540 M420 540 V570 M440 570 V595')}${box(350,595,180,44,'Tugatish')}`:`${box(585,300,275,70,no,'#45252c','#ff747e')}${path('M155 370 V450 H725 V370 M440 450 V480')}${box(350,480,180,40,'Tugatish')}`}</svg><figcaption>${e(title)}: chiziqlar shart natijasiga qarab bajarilish yo‘lini ko‘rsatadi.</figcaption></figure>`;
+ }
+ 
+-export function renderConditionalLesson(container) {
+- container.innerHTML='<article class="lesson-reading" aria-label="if, else va else if darsi">'+conditionalReading.map(block=>{
++export function renderConditionalLesson(container,reading=conditionalReading,label='if, else va else if darsi') {
++ container.innerHTML='<article class="lesson-reading" aria-label="'+e(label)+'">'+reading.map(block=>{
+   if(block.type==='diagram')return diagram(block.kind);
+   if(block.type==='code')return `<pre class="code-sample"><code>${highlightJavaScript(block.text)}</code></pre>`;
+   if(block.type==='heading')return `<h3>${e(block.text)}</h3>`;
+diff --git a/src/components/LessonViewer.js b/src/components/LessonViewer.js
+index 628462b..08b6136 100644
+--- a/src/components/LessonViewer.js
++++ b/src/components/LessonViewer.js
+@@ -16,6 +16,7 @@ export function renderTheory(container,lesson){
+   renderConditionalLesson(container);
+   return;
+  }
++ if(lesson.reading){renderConditionalLesson(container,lesson.reading,lesson.title);return;}
+  const e=escapeHTML;
+  const f=formatInlineJS;
+  if(lesson.id==='lesson-04'){
+diff --git a/src/data/curriculum.js b/src/data/curriculum.js
+index 1484143..386e566 100644
+--- a/src/data/curriculum.js
++++ b/src/data/curriculum.js
+@@ -3,6 +3,7 @@ import {questionTopic} from './topics.js';
+ import {lesson05} from './lessons/lesson05.js';
+ import {lesson06} from './lessons/lesson06.js';
+ import {lesson07} from './lessons/lesson07.js';
++import {lesson11} from './lessons/lesson11.js';
+ import original from './lessons.json' with { type: 'json' };
+ import originalWeeks from './weeks.json' with { type: 'json' };
+ import originalExerciseBank from './exercises/exercises.json' with { type: 'json' };
+@@ -62,6 +63,7 @@ export const mainLessons=original.map((lesson,i)=>{
+   ...(lesson.id==='lesson-05'?lesson05:{}),
+   ...(lesson.id==='lesson-06'?lesson06:{}),
+   ...(lesson.id==='lesson-07'?lesson07:{}),
++  ...(lesson.id==='lesson-11'?lesson11:{}),
+  };
+ }).filter(lesson=>lesson.id!=='lesson-08');
+ export const lessons=[...setupLessons.map((l,i)=>({
+diff --git a/src/data/lessons/annotations.js b/src/data/lessons/annotations.js
+index 1a06b58..e16522f 100644
+--- a/src/data/lessons/annotations.js
++++ b/src/data/lessons/annotations.js
+@@ -10,7 +10,7 @@ export const annotations = [
+     ['Tekshiriladigan uch xonali son 347.', '347%10 qoldig‘i 7: bu birlik raqami.', '347/10=34.7; floor→34; 34%10=4: o‘nlik raqami.', '347/100=3.47; floor→3: yuzlik raqami.', 'Yuzlik, o‘nlik, birlik shu tartibda 3 4 7 chiqadi.', '3+4+7 hisoblanadi va Yig‘indi: 14 chiqadi.'],
+     ['yosh qiymati 17.', '17>=16 rost va 17<60 rost; && natijasi true ruxsatga saqlanadi.', 'Ruxsat: true chiqariladi.', '5 soni va "5" matni turlari boshqa: qat’iy tenglik false.', '!false inkor qilinib true bo‘ladi.'],
+     ['Test balli 73 sifatida saqlanadi.', '73>=60 rost, shuning uchun birinchi blok bajariladi.', 'O‘tdi xabari chiqariladi.', 'else tarmog‘i faqat shart yolg‘on bo‘lsa bajariladi; hozir tashlab ketiladi.', 'Ball 60 dan kichik bo‘lsa Qayta urinadi chiqardi.', 'Shartli blok yopiladi.'],
+-    ['a=12, b=8, c=15 uchta qiymat yaratiladi.', 'Math.max uch argumentdan eng kattasini tanlaydi: 15.', '12%2=0, demak shart rost va juft matni tanlanadi.', 'katta va juftlik qiymatlari 15 juft sifatida chiqariladi.'],
++    ['ball nomli o‘zgarmasga 73 beriladi.','73 >= 60 rost, shuning uchun natija "O‘tdi" bo‘ladi.','natija qiymati konsolga chiqadi.'],
+     ['kun ga 3 saqlanadi.', 'switch kun qiymatini bir marta oladi va caselar bilan solishtiradi.', '3 qiymati 1 ga mos emas; bu tarmoq bajarilmaydi.', '3 qiymati 2 ga mos emas; bu ham bajarilmaydi.', '3 mos keladi: Chorshanba chiqadi, break switchdan chiqadi.', 'Hech bir case mos kelmagandagina Noma’lum kun chiqadi.', 'switch bloki yopiladi.'],
+     ['i=1 bir marta e’lon qilinadi. Har aylanish oldidan i<=10 tekshiriladi, keyin i++ bilan bittaga oshiriladi.', 'Har aylanishda joriy i konsolga yoziladi: 1 dan 10 gacha.', 'Tana tugaydi; qadam va navbatdagi shart tekshiruviga o‘tiladi.'],
+     ['n=5; yig‘indi uchun 0 va ko‘paytma uchun 1 boshlang‘ich qiymat olinadi.', 'i 1 dan 5 gacha besh marta yuradi.', 'Har i jamlagichga qo‘shiladi: 1,3,6,10,15.', 'Har i ko‘paytmaga ko‘paytiriladi: 1,2,6,24,120.', 'Takrorlash tanasi yopiladi.', 'Sikl tugagach yakuniy 15 va 120 chiqariladi.'],
+diff --git a/src/data/lessons/lesson11.js b/src/data/lessons/lesson11.js
+new file mode 100644
+index 0000000..f91034e
+--- /dev/null
++++ b/src/data/lessons/lesson11.js
+@@ -0,0 +1,46 @@
++const h=text=>({type:'heading',text}), p=text=>({type:'paragraph',text}), c=text=>({type:'code',text});
++const task=(level,task,samples,hint,solution,extra={})=>({level,task,samples,hint,solution,...extra});
++
++const reading=[
++ h('Ternary operator: qisqa tanlov'),
++ p('O‘tgan darsda `if` va `else` bilan dadangizning velosiped haqidagi shartini yozdik. Bugun xuddi shunday ikki yo‘lli tanlovni bir qatorda yozishni o‘rganamiz.'),
++ h('1-qadam. O‘zimiz bilgan usul'),
++ c('const sozlarSoni = 500;\nlet sovga;\n\nif (sozlarSoni >= 500) {\n  sovga = "Velosiped";\n} else {\n  sovga = "Kitob";\n}\n\nconsole.log(sovga); // Velosiped'),
++ p('Bu yerda ikkala blok ham bitta ishni qiladi: `sovga` o‘zgaruvchisiga qiymat beradi. Faqat qiymat har xil.'),
++ h('2-qadam. Endi bir qatorda'),
++ c('const sozlarSoni = 500;\nconst sovga = sozlarSoni >= 500 ? "Velosiped" : "Kitob";\n\nconsole.log(sovga); // Velosiped'),
++ p('`?` belgisidan oldin shart turadi. `?` dan keyin shart rost bo‘lgandagi qiymat, `:` dan keyin esa yolg‘on bo‘lgandagi qiymat yoziladi.'),
++ p('Uni savol kabi o‘qing: «500 ta so‘z yodlandimi? Ha bo‘lsa — velosiped, yo‘q bo‘lsa — kitob».'),
++ p('O‘ylab ko‘ring: `sozlarSoni` 499 bo‘lsa, konsolda nima chiqadi?'),
++ h('3-qadam. Shartda && va || ishlatamiz'),
++ p('Taqqoslash darsidan eslang: `&&` — ikkala shart ham rost bo‘lishi kerak, `||` — kamida bittasi rost bo‘lsa yetadi.'),
++ c('const yosh = 16;\nconst ruxsatnoma = true;\n\nconst javob = yosh >= 14 && ruxsatnoma ? "Kirish mumkin" : "Kirish mumkin emas";\nconsole.log(javob); // Kirish mumkin'),
++ h('Qachon if, qachon ternary?'),
++ p('Ikki qiymatdan birini tanlasangiz — ternary qulay. Har bir yo‘lda bir nechta buyruq bo‘lsa yoki uch va undan ko‘p yo‘l bo‘lsa — `if / else if / else` yozing. Kod qisqa bo‘lishidan ko‘ra tushunarli bo‘lishi muhimroq.')
++];
++
++const solution=(a,expr)=>`${a}\nconsole.log(${expr});`;
++export const lesson11={
++ schemaVersion:3,
++ reading,
++ code:'const ball = 73;\nconst natija = ball >= 60 ? "O‘tdi" : "Qayta urinadi";\nconsole.log(natija);',
++ practices:[
++  task('1. Juft yoki toq','Sonning juft yoki toqligini ternary bilan aniqlang.','8 → Juft; 7 → Toq; 0 → Juft','Sonni 2 ga bo‘lgandagi qoldiqni tekshiring.',solution('const son = 8;','son % 2 === 0 ? "Juft" : "Toq"')),
++  task('2. Kattasini tanlang','Ikki sondan kattasini Math.max ishlatmasdan chiqaring.','8, 12 → 12; 12, 8 → 12','Shart: a > b.',solution('const a = 8;\nconst b = 12;','a > b ? a : b')),
++  task('3. Chegirma','Xarid 100000 yoki undan ko‘p bo‘lsa 10, aks holda 0 foiz chegirma chiqaring.','99999 → 0; 100000 → 10','Chegaradagi tenglikni unutmang.',solution('const summa = 100000;','summa >= 100000 ? 10 : 0'))
++ ],
++ practice:'Avval natijani taxmin qiling, keyin kodni sinab ko‘ring.',
++ homeworkTasks:[
++  task('1. Havo','Harorat 25 dan yuqori bo‘lsa “Issiq”, aks holda “Salqin” chiqaring.','26 → Issiq; 25 → Salqin','“Yuqori” degani > belgisi.',solution('const harorat = 26;','harorat > 25 ? "Issiq" : "Salqin"')),
++  task('2. Oraliq','Son 1 dan 10 gacha (chegaralar ham kiradi) bo‘lsa “Ichida”, aks holda “Tashqarida” chiqaring.','1 → Ichida; 10 → Ichida; 11 → Tashqarida','Ikkala shartni && bilan bog‘lang.',solution('const son = 10;','son >= 1 && son <= 10 ? "Ichida" : "Tashqarida"'))
++ ],
++ home:'Quyidagi vazifalarni mustaqil bajaring va chegaraviy qiymatlarni tekshiring.',
++ quiz:[
++  ['Sintaksis','Qaysi yozuv to‘g‘ri?',['x > 0 ? "musbat" : "musbat emas"','x > 0 : "musbat" ? "musbat emas"','x > 0 ? "musbat" ; "musbat emas"'],0,'Avval shart, ? dan keyin rost qiymat, : dan keyin yolg‘on qiymat.'],
++  ['Natija','console.log(499 >= 500 ? "Velosiped" : "Kitob"); nima chiqaradi?',['Velosiped','Kitob','false'],1,'Shart yolg‘on, shuning uchun : dan keyingi qiymat tanlanadi.'],
++  ['Xatoni topish','60 ball ham o‘tishi kerak: ball > 60 ? "O‘tdi" : "O‘tmadi". Nimani o‘zgartirasiz?',['? o‘rniga : qo‘yaman','> o‘rniga >= yozaman','Javoblar o‘rnini almashtiraman'],1,'>= chegaradagi 60 ni ham qabul qiladi.'],
++  ['Mantiq','console.log(true && false ? "A" : "B"); nima chiqaradi?',['A','B','false'],1,'true && false natijasi false.'],
++  ['Amaliy vaziyat','Qaysi holatda ternary eng qulay?',['Ikki yorliqdan birini tanlashda','Har yo‘lda o‘nta buyruq bo‘lganda','Besh xil natija bo‘lganda'],0,'Ternary bitta qiymat tanlash uchun qulay.']
++ ].map(([type,question,options,answer,explanation],i)=>({id:`q${i+1}`,type,question,options,answer,explanation}))
++};
++lesson11.lineExplanations=lesson11.code.split('\n').map((code,i)=>({line:i+1,code,explanation:['ball nomli o‘zgarmasga 73 beriladi.','73 >= 60 rost, shuning uchun natija "O‘tdi" bo‘ladi.','natija qiymati konsolga chiqadi.'][i]}));
+diff --git a/src/pages/LearnPage.js b/src/pages/LearnPage.js
+index 7e7b30a..5032b15 100644
+--- a/src/pages/LearnPage.js
++++ b/src/pages/LearnPage.js
+@@ -478,9 +478,9 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab,
+         ? 'Shu dars uchun tekshirilgan masalalar: ' + lesson.homework.join(', ') + '. Masalalar bo‘limida yeching.'
+         : 'Qo‘shimcha amaliy mashq: mini-loyihani tugating, uchta sinov natijasini qaydlarga yozing.';
+       $('homeworkList').classList.toggle('hidden', ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id));
+-      if (lesson.title === 'if va else') {
++      if (lesson.title === 'if va else' || lesson.homeworkTasks) {
+         $('practiceTasks').closest('section').querySelector('h2').textContent = 'Birga bajariladigan amaliyot';
+-        $('homeworkList').innerHTML = conditionalHomework.map(task=>renderConditionalTask(task)).join('');
++        $('homeworkList').innerHTML = (lesson.homeworkTasks||conditionalHomework).map(task=>renderConditionalTask(task)).join('');
+       } else {
+         $('practiceTasks').closest('section').querySelector('h2').textContent = 'Mustaqil amaliy mashq';
+       }
