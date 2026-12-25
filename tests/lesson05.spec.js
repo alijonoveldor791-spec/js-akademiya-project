@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {lesson05} from '../src/data/lessons/lesson05.js';
+import {stubStudentSession} from './helpers/student-session.js';
 
 test('arithmetic content and every interactive lab work without globals or unsafe HTML',async({page})=>{
  const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -34,11 +35,13 @@ test('arithmetic content and every interactive lab work without globals or unsaf
 });
 
 test('36-question quiz and seven practices persist and can be retried',async({page})=>{
+ const {attempts}=await stubStudentSession(page);
  await page.goto('/learn/lesson-05?tab=quiz');await expect(page.locator('#quizPanel fieldset')).toHaveCount(36);
  for(let i=0;i<lesson05.quiz.length;i++)await page.locator(`#quizPanel input[name=q${i}][value="${lesson05.quiz[i].answer}"]`).check();
- await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();await expect(page.locator('.quiz-summary')).toContainText('36/36');
- await page.reload();await expect(page.locator('.quiz-summary')).toContainText('36/36');await page.getByRole('button',{name:'Testni qayta ishlash'}).click();await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
- await page.locator('[data-tab="practice"]').click();await expect(page.locator('#practiceTasks input')).toHaveCount(7);await page.locator('#practiceTasks input').first().check();await page.reload();await expect(page.locator('#practiceTasks input').first()).toBeChecked();
+ await page.getByRole('button',{name:'Testni yakunlash',exact:true}).click();await expect(page.locator('#quizPanel h2')).toContainText('36/36');
+ await page.getByRole('button',{name:'Qayta sinash',exact:true}).click();await expect(page.locator('#quizPanel fieldset')).toHaveCount(36);await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.reload();expect(attempts[0].correct).toBe(36);await expect(page.locator('#quizPanel fieldset')).toHaveCount(36);
+ await page.locator('[data-tab="exercise"]').click();await expect(page.locator('#practiceTasks input')).toHaveCount(7);await page.locator('#practiceTasks input').first().check();await page.reload();await page.locator('[data-tab="exercise"]').click();await expect(page.locator('#practiceTasks input').first()).toBeChecked();
 });
 
 test('arithmetic lesson fits all screen sizes, both themes and reduced motion',async({page})=>{

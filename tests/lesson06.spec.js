@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {stubStudentSession} from './helpers/student-session.js';
 import content from '../src/data/lessons/lesson06-content.json' with {type:'json'};
 
 test('conversion labs cover parsing, cancellation, invalid values, calculators and safe output',async({page})=>{
@@ -21,7 +22,7 @@ test('conversion labs cover parsing, cancellation, invalid values, calculators a
 });
 
 test('all 12 practice tasks execute in the isolated runner, persist progress and stop infinite code',async({page})=>{
- await page.goto('/learn/lesson-06?tab=practice');await expect(page.locator('#practiceTasks [data-practice]')).toHaveCount(12);
+ await page.goto('/learn/lesson-06?tab=exercise');await expect(page.locator('#practiceTasks [data-practice]')).toHaveCount(12);
  const editorStyles=await page.locator('#taskUserCode').locator('..').evaluate(shell=>[...shell.children].map(element=>{
   const style=getComputedStyle(element);return {font:style.fontSize,line:style.lineHeight,padding:style.padding};
  }));expect(editorStyles[0]).toEqual(editorStyles[1]);
@@ -30,16 +31,18 @@ test('all 12 practice tasks execute in the isolated runner, persist progress and
   await expect(page.locator('#taskFeedback')).toContainText('Ajoyib');await expect(page.locator(`[data-practice="${i}"]`)).toBeChecked();
   if(i<content.tasks.length-1)await page.locator('#nextTaskBtn').click();
  }
- await page.reload();await expect(page.locator('#practiceTasks [data-practice]:checked')).toHaveCount(12);
+ await page.reload();await page.locator('[data-tab="exercise"]').click();await expect(page.locator('#practiceTasks [data-practice]:checked')).toHaveCount(12);
  await page.locator('#taskUserCode').fill('while (true) {}');await page.locator('[data-event-click="checkPracticeTask()"]').click();await expect(page.locator('#taskFeedback')).toContainText('Xatolik',{timeout:6000});
  await page.locator('#nextTaskBtn').click();await expect(page.locator('#taskTitle')).toHaveText(content.tasks[1].title);
 });
 
 test('10-question assessment, notes, searchable glossary and mastery persist',async({page})=>{
+ const {attempts}=await stubStudentSession(page);
  await page.goto('/learn/lesson-06?tab=quiz');await expect(page.locator('#quizPanel fieldset')).toHaveCount(10);
  for(let i=0;i<10;i++)await page.locator(`#quizPanel input[name=q${i}][value="${content.quiz[i].answer}"]`).check();
- await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();await expect(page.locator('.quiz-summary')).toContainText('10/10');await page.reload();await expect(page.locator('.quiz-summary')).toContainText('10/10');
- await page.getByRole('button',{name:'Testni qayta ishlash'}).click();await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.getByRole('button',{name:'Testni yakunlash',exact:true}).click();await expect(page.locator('#quizPanel h2')).toContainText('10/10');
+ await page.getByRole('button',{name:'Qayta sinash',exact:true}).click();await expect(page.locator('#quizPanel fieldset')).toHaveCount(10);await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.reload();expect(attempts[0].correct).toBe(10);await expect(page.locator('#quizPanel fieldset')).toHaveCount(10);
  await page.locator('[data-tab="notes"]').click();await page.locator('#notes').fill('Number va parseFloat farqi');await page.locator('.mastery-chk').first().check();await expect(page.locator('#masteryPctBadge')).toContainText('10%');
  await page.locator('#glossarySearch').fill('radix');await expect(page.locator('#glossaryTableBody tr')).toHaveCount(1);await page.reload();await expect(page.locator('#notes')).toHaveValue('Number va parseFloat farqi');await expect(page.locator('.mastery-chk').first()).toBeChecked();
 });

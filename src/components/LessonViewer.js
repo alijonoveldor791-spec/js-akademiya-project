@@ -12,7 +12,7 @@ export function renderTheory(container,lesson){
  if(lesson.id==='lesson-07'){renderLesson07(container);return;}
  if(lesson.id==='lesson-06'){renderLesson06(container);return;}
  if(lesson.id==='lesson-05'){renderLesson05(container);return;}
- if(lesson.title==='if va else'){
+ if(lesson.id==='lesson-10'){
   renderConditionalLesson(container);
   return;
  }

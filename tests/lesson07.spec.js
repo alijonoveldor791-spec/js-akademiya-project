@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {stubStudentSession} from './helpers/student-session.js';
 import content from '../src/data/lessons/lesson07-content.json' with {type:'json'};
 
 test('Math labs and all 36 universal methods work with scoped state and no repeating animation',async({page})=>{
@@ -32,21 +33,23 @@ test('Math labs and all 36 universal methods work with scoped state and no repea
 });
 
 test('16 tasks check answers and JavaScript, validate random ranges and persist progress',async({page})=>{
- await page.goto('/learn/lesson-07?tab=practice');await expect(page.locator('#practiceTasks [data-practice]')).toHaveCount(16);
+ await page.goto('/learn/lesson-07?tab=exercise');await expect(page.locator('#practiceTasks [data-practice]')).toHaveCount(16);
  await page.locator('#taskUserAnswer').fill('99985');await page.locator('[data-event-click="checkTaskAnswer()"]').click();await expect(page.locator('#taskFeedbackBox')).toHaveAttribute('data-result','incorrect');
  for(let i=0;i<content.tasks.length;i++){
   await page.locator('#taskUserAnswer').fill(content.tasks[i].sol);await page.locator('[data-event-click="checkTaskAnswer()"]').click();
   await expect(page.locator('#taskFeedbackBox')).toHaveAttribute('data-result','correct');await expect(page.locator(`[data-practice="${i}"]`)).toBeChecked();
   await page.locator('[data-event-click="nextTask()"]').click();
  }
- await page.reload();await expect(page.locator('#practiceTasks [data-practice]:checked')).toHaveCount(16);
+ await page.reload();await page.locator('[data-tab="exercise"]').click();await expect(page.locator('#practiceTasks [data-practice]:checked')).toHaveCount(16);
 });
 
 test('20-question quiz, notes and 13 mastery checks persist',async({page})=>{
+ const {attempts}=await stubStudentSession(page);
  await page.goto('/learn/lesson-07?tab=quiz');await expect(page.locator('#quizPanel fieldset')).toHaveCount(20);
  for(let i=0;i<20;i++)await page.locator(`#quizPanel input[name=q${i}][value="${content.quiz[i].answer}"]`).check();
- await page.getByRole('button',{name:'Javoblarni tekshirish',exact:true}).click();await expect(page.locator('.quiz-summary')).toContainText('20/20');
- await page.reload();await expect(page.locator('.quiz-summary')).toContainText('20/20');await page.getByRole('button',{name:'Testni qayta ishlash'}).click();await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.getByRole('button',{name:'Testni yakunlash',exact:true}).click();await expect(page.locator('#quizPanel h2')).toContainText('20/20');
+ await page.getByRole('button',{name:'Qayta sinash',exact:true}).click();await expect(page.locator('#quizPanel fieldset')).toHaveCount(20);await expect(page.locator('#quizPanel input:checked')).toHaveCount(0);
+ await page.reload();expect(attempts[0].correct).toBe(20);await expect(page.locator('#quizPanel fieldset')).toHaveCount(20);
  await page.locator('[data-tab="notes"]').click();await expect(page.locator('#checklistContainer input')).toHaveCount(13);
  await page.locator('#checklistContainer input').first().check();await expect(page.locator('#checklistPercent')).toHaveText('8%');await page.locator('#notes').fill('floor va trunc manfiy sonlarda farq qiladi.');
  await expect(page.locator('#lesson07Notes')).not.toContainText('DARS-PRO darslik pasporti');

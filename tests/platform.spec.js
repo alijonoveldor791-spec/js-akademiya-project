@@ -1,5 +1,6 @@
 import { test,expect } from '@playwright/test';
 import { lessons,exercises } from '../src/data/curriculum.js';
+import {stubStudentSession} from './helpers/student-session.js';
 const KEY='js-akademiya-progress-v1';
 test('all lesson examples start without runtime errors and output questions match real evaluation',async({page})=>{
  await page.goto('/');
@@ -17,9 +18,11 @@ test('all lesson examples start without runtime errors and output questions matc
  },lessons);
  expect(failures).toEqual([]);
 });
-test('all 54 lessons navigate and expose their quiz questions and practices',async({page})=>{
- const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
- await expect(page.locator('.nav-lesson')).toHaveCount(54);
+test('all 53 active lessons navigate and expose their quiz questions and practices',async({page})=>{
+ await stubStudentSession(page);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/learn/setup-01');
+ await expect(page.locator('#navProfileBtn')).toBeVisible();
+ await expect(page.locator('.nav-lesson')).toHaveCount(lessons.length);
  for(const lesson of lessons){
   await page.evaluate(id=>{location.hash='#/'+id;},lesson.id);
   await expect(page.locator('#title')).toHaveText(lesson.title);
@@ -28,7 +31,7 @@ test('all 54 lessons navigate and expose their quiz questions and practices',asy
    await expect(page.locator('[data-tab="exercise"]')).toBeHidden();
    await expect(page.locator('[data-tab="quiz"]')).toBeHidden();
   }else{
-   await expect(page.locator('#practiceTasks input')).toHaveCount(lesson.practices.length);
+   await expect(page.locator(lesson.id==='lesson-10'||lesson.homeworkTasks?'#practiceTasks .exercise-card':'#practiceTasks [data-practice]')).toHaveCount(lesson.practices.length);
    await expect(page.locator('#quizPanel fieldset')).toHaveCount(lesson.quiz.length);
   }
  }
@@ -51,7 +54,7 @@ test('solution stays hidden until an attempt, wrong solutions fail, correct solu
  await card.locator('textarea').fill('function solve(a){ return a; }');await card.locator('[data-action="check"]').click();
  await expect(card.locator('.console')).toContainText('✕');await card.locator('[data-action="solution"]').click();await expect(card.locator('[data-solution]')).toBeVisible();
  await card.locator('textarea').fill('function solve(a){ return 4*a; }');await card.locator('[data-action="check"]').click();await expect(card.locator('.exercise-status')).toContainText('Yechilgan');
- await page.reload();await expect(card.locator('textarea')).toHaveValue('function solve(a){ return 4*a; }');await expect(card.locator('.exercise-status')).toContainText('Yechilgan');
+ await page.reload();await page.locator('[data-tab="exercise"]').click();await expect(card.locator('textarea')).toHaveValue('function solve(a){ return 4*a; }');await expect(card.locator('.exercise-status')).toContainText('Yechilgan');
  await card.locator('[data-input]').fill('-2');await card.locator('[data-action="check"]').click();await expect(card.locator('.console')).toContainText('Noto‘g‘ri kiritish');
 });
 test('infinite exercise terminates on timeout and main UI remains responsive',async({page})=>{
@@ -78,22 +81,30 @@ test('setup requires checks and real-looking version outputs before later comple
  await page.locator('#nodeVersion').fill('v24.0.0');await expect(page.locator('#complete')).toBeEnabled();await page.locator('#complete').check();await page.reload();await expect(page.locator('#complete')).toBeChecked();
 });
 test('quiz feedback, mastery, notes, theme and last lesson survive reload',async({page})=>{
- await page.goto('/#/setup-03');for(const input of await page.locator('[data-setup]').all())await input.check();await page.locator('#nodeVersion').fill('v24.0.0');await page.locator('#npmVersion').fill('11.0.0');await page.locator('#complete').check();await page.goto('/#/lesson-01');
- await page.locator('[data-tab="practice"]').click();for(const input of await page.locator('[data-practice]').all())await input.check();
+ const {attempts}=await stubStudentSession(page);
+ await page.goto('/learn/setup-03');await expect(page.locator('#navProfileBtn')).toBeVisible();
+ for(const input of await page.locator('[data-setup]').all())await input.check();await page.locator('#nodeVersion').fill('v24.0.0');await page.locator('#npmVersion').fill('11.0.0');await page.locator('#complete').check();
+ await page.evaluate(()=>{location.hash='#/lesson-01';});await expect(page.locator('#title')).toHaveText(lessons.find(x=>x.id==='lesson-01').title);
+ await page.locator('[data-tab="exercise"]').click();for(const input of await page.locator('[data-practice]').all())await input.check();
  await page.locator('[data-tab="quiz"]').click();const lesson=lessons.find(x=>x.id==='lesson-01');for(let i=0;i<5;i++)await page.locator(`#quizPanel input[name="q${i}"][value="${lesson.quiz[i].answer}"]`).check();
- await page.locator('#quizPanel button').click();await expect(page.locator('.quiz-summary')).toContainText('5/5');await expect(page.locator('#complete')).toBeEnabled();await page.locator('#complete').check();
+ await page.locator('#approvedTestForm button[type=submit]').click();await expect(page.locator('#quizPanel h2')).toContainText('5/5');
+ await page.reload();expect(attempts[0].correct).toBe(5);await expect(page.locator('#complete')).toBeEnabled();await page.locator('#complete').check();
  await page.locator('[data-tab="notes"]').click();await page.locator('#notes').fill('Bugun console.log ni o‘rgandim.');await page.locator('#themeToggle').click();await page.reload();await expect(page.locator('#notes')).toHaveValue('Bugun console.log ni o‘rgandim.');await expect(page.locator('html')).toHaveAttribute('data-theme','light');await expect(page.locator('#complete')).toBeChecked();
- await page.goto('/');await expect(page).toHaveURL(/lesson-01/);await expect(page.locator('#notes')).toBeVisible();
+ await page.goto('/learn');await expect(page.locator('#title')).toHaveText(lesson.title);await expect(page.locator('#lessonPanel')).toBeVisible();await expect(page.locator('#notes')).toHaveValue('Bugun console.log ni o‘rgandim.');
 });
 test('export and import restore progress and malformed files give an error',async({page})=>{
- await page.goto('/#/lesson-08');await page.locator('[data-tab="notes"]').click();await page.locator('#notes').fill('Eksport sinovi');
- await page.locator('#navProfileBtn').click();
- const downloadPromise=page.waitForEvent('download');await page.locator('#navExportBtn').click();const download=await downloadPromise;const path=await download.path();expect(path).toBeTruthy();
- await page.locator('#notes').fill('O‘zgargan');await page.locator('#navImportFile').setInputFiles(path);await expect(page.locator('#notes')).toHaveValue('Eksport sinovi');
- await page.locator('#navImportFile').setInputFiles({name:'wrong.json',mimeType:'application/json',buffer:Buffer.from('{"completed":null}')});await expect(page.locator('#toast')).toContainText('Import xatosi');
+ await stubStudentSession(page);
+ await page.goto('/learn/lesson-09?tab=notes');await expect(page.locator('#navProfileBtn')).toBeVisible();await page.locator('#notes').fill('Eksport sinovi');
+ await page.goto('/dashboard');
+ const downloadPromise=page.waitForEvent('download');await page.locator('#dashExportBtn').click();const download=await downloadPromise;const path=await download.path();expect(path).toBeTruthy();
+ await page.goto('/learn/lesson-09?tab=notes');await page.locator('#notes').fill('O‘zgargan');
+ await page.goto('/dashboard');await page.locator('#dashImportFile').setInputFiles(path);await expect(page.locator('#toast')).toContainText('Natijalar tiklandi');
+ await page.goto('/learn/lesson-09?tab=notes');await expect(page.locator('#notes')).toHaveValue('Eksport sinovi');
+ await page.goto('/dashboard');await page.locator('#dashImportFile').setInputFiles({name:'wrong.json',mimeType:'application/json',buffer:Buffer.from('{"completed":null}')});await expect(page.locator('#toast')).toContainText('Import xatosi');
 });
 test('mobile layout, navigation search and absent-video message',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.route('**/api/lesson-videos',route=>route.fulfill({json:{videos:{}}}));
+ await page.setViewportSize({width:360,height:844});await page.goto('/learn/lesson-01');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await page.locator('#menu').click();await page.locator('#search').fill('Rekursiya');await expect(page.locator('.nav-lesson')).toHaveCount(1);await page.locator('.nav-lesson').click();await expect(page.locator('#title')).toContainText('Rekursiya');
  await page.locator('[data-tab="video"]').click();await expect(page.locator('#videoMount')).toContainText('keyinchalik qo‘shiladi');await expect(page.locator('#videoMount video')).toHaveCount(0);
 });

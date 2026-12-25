@@ -58,7 +58,7 @@ export const mainLessons=original.map((lesson,i)=>{
   home:exercises.length?`${exercises.map(x=>x.id).join(', ')} masalalarini mustaqil yeching. Har biri uchun formulani izohlang va kamida uchta kirish bilan tekshiring.`:'Qo‘shimcha amaliy mashq: ushbu dars mini-loyihasini mustaqil tugating va natijalarni qaydlarga yozing.',
   homework:exercises.length?exercises.map(x=>x.id):[],
   video:{title:'',src:'',poster:'',duration:null,subtitles:[],transcript:'',...lesson.video,type:lesson.video?.type==='none'?'file':lesson.video?.type||'file'},
-  ...(lesson.title==='if va else'?{practices:conditionalPractices,practice:'Mashqlarni birga bajaring: avval natijani taxmin qiling, keyin kodni darsdagi laboratoriyada sinang.',check:'Chegara qiymatlarini tekshiring: 299, 300, 499, 500 va 59, 60, 89, 90. Alohida if bloklarida har bir qadamdan keyingi qiymatni yozing.',home:'Quyidagi vazifalarni mustaqil bajaring. Har birida kamida uchta kirishni tekshiring va natijalarni qaydlarga yozing.'}:{}),
+  ...(lesson.id==='lesson-10'?{practices:conditionalPractices,practice:'Mashqlarni birga bajaring: avval natijani taxmin qiling, keyin kodni darsdagi laboratoriyada sinang.',check:'Chegara qiymatlarini tekshiring: 299, 300, 499, 500 va 59, 60, 89, 90. Alohida if bloklarida har bir qadamdan keyingi qiymatni yozing.',home:'Quyidagi vazifalarni mustaqil bajaring. Har birida kamida uchta kirishni tekshiring va natijalarni qaydlarga yozing.'}:{}),
   ...(lesson.id==='lesson-04'?{...lesson04,lineExplanations:source.code.split('\n').map((code,j)=>({line:j+1,code,explanation:finalLines[j]}))}:{}),
   ...(lesson.id==='lesson-05'?lesson05:{}),
   ...(lesson.id==='lesson-06'?lesson06:{}),
@@ -66,6 +66,13 @@ export const mainLessons=original.map((lesson,i)=>{
   ...(lesson.id==='lesson-11'?lesson11:{}),
  };
 }).filter(lesson=>lesson.id!=='lesson-08');
+const ternaryLesson = mainLessons.find(lesson => lesson.id === 'lesson-11');
+const projectStart = ternaryLesson.reading.findIndex(block => block.type === 'heading' && block.text === 'Magazinga qo‘shamiz');
+const projectEnd = ternaryLesson.reading.findIndex((block, index) => index > projectStart && block.type === 'heading' && block.text === 'Keyingi darsda nima qo‘shamiz');
+if (projectStart >= 0) {
+ ternaryLesson.projectReading = ternaryLesson.reading.slice(projectStart, projectEnd < 0 ? undefined : projectEnd);
+ ternaryLesson.reading = [...ternaryLesson.reading.slice(0, projectStart), ...ternaryLesson.reading.slice(projectEnd < 0 ? ternaryLesson.reading.length : projectEnd)];
+}
 export const lessons=[...setupLessons.map((l,i)=>({
  ...l,
  schemaVersion:2,

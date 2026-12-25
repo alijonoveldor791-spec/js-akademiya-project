@@ -1,2 +1,2 @@
-console.log("Baraka elektron magazini");
-console.log("Salom! Magazinimizga xush kelibsiz!");
+console.log("Baraka elektronika do‘koni");
+console.log("Salom! Elektronika do‘konimizga xush kelibsiz!");

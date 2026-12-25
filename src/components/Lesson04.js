@@ -4,6 +4,8 @@ import {highlightJavaScript} from './CodeEditor.js';
 export function renderLesson04(container){
  container.innerHTML='<article class="lesson04-content lesson04-reading">'+content.theory+'</article>';
  container.querySelector('#kirish > .inline-flex')?.remove();
+ const topicHeading=container.querySelector('#kirish h1');
+ if(topicHeading)topicHeading.textContent='Ma’lumot turlari';
  container.querySelectorAll('pre').forEach((pre,i)=>{
   if(pre.id||pre.querySelector('[id]'))return;
   const code=pre.textContent;pre.dataset.source=code;
@@ -11,8 +13,8 @@ export function renderLesson04(container){
   pre.innerHTML='<code>'+highlightJavaScript(code)+'</code>';
  });
 }
-export function bindLesson04(container,{editCode,notify}){
- bindDataTypeLabs(container);
+export function bindLesson04(container,{editCode,notify,projectContainer}){
+ bindDataTypeLabs(container,projectContainer);
  const blocks=[...container.querySelectorAll('pre')];
  container.querySelectorAll('[data-copy-code]').forEach(button=>button.onclick=async()=>{
   try{await navigator.clipboard.writeText(blocks[Number(button.dataset.copyCode)].dataset.source);notify('Kod nusxalandi');}

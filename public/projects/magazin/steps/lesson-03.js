@@ -1,9 +1,9 @@
-console.log("Baraka elektron magazini");
-console.log("Salom! Magazinimizga xush kelibsiz!");
+console.log("Baraka elektronika do‘koni");
+console.log("Salom! Elektronika do‘konimizga xush kelibsiz!");
 const xaridorIsmi = prompt("Xaridor ismini kiriting (masalan, Aziza):");
 console.log(xaridorIsmi);
-const mahsulotNomi = "Daftar";
-const narx = 12500.5;
+const mahsulotNomi = "Noutbuk";
+const narx = 4500000.5;
 const miqdor = 2;
 console.log(mahsulotNomi);
 console.log(narx);

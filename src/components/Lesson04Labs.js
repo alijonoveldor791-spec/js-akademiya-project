@@ -1,7 +1,7 @@
 // Adapted from the supplied data types lesson; no global document listeners.
 import {escapeHTML} from './lessonText.js';
-export function bindDataTypeLabs(container){
- const byId=id=>container.querySelector('#'+id);
+export function bindDataTypeLabs(container, projectContainer){
+ const byId=id=>container.querySelector('#'+id) || projectContainer?.querySelector('#'+id);
       // 2. LAB 1: Variable Box ("O'zgaruvchi qutisi")
       const varBoxInput = byId('varBoxInput');
       const varBoxBlueCard = byId('varBoxBlueCard');

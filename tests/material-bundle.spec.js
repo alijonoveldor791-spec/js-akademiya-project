@@ -20,7 +20,8 @@ test('every lesson exports instructions, labs and homework with offline styles a
 });
 
 test('downloaded lesson preserves styled content and every conversion practice',async({page},testInfo)=>{
- await page.goto('/learn/lesson-06');const downloadEvent=page.waitForEvent('download');await page.locator('#secTheory [data-material-format="html"]').click();const download=await downloadEvent;
+ await page.route('**/api/auth/login',route=>route.fulfill({json:{authenticated:true,profile:{name:'Sinov ustoz',login:'teacher-test',role:'admin'}}}));
+ await page.goto('/');await page.evaluate(async()=>{const auth=await import('/src/services/authService.js');await auth.loginAccount('teacher-test','test-password');const router=await import('/src/lib/router.js');router.navigateTo('/learn/lesson-06');});await expect(page.locator('#title')).toHaveText('Kiritilgan matnni songa aylantirish');const toolbar=page.locator('#secTheory .material-downloads');await toolbar.locator('select').selectOption('html');const downloadEvent=page.waitForEvent('download');await toolbar.locator('button.material-download').click();const download=await downloadEvent;
  expect(download.suggestedFilename()).toBe('lesson-06-toliq-toplam.html');const filename=testInfo.outputPath('bundle.html');await download.saveAs(filename);
  const fs=await import('node:fs/promises');const html=await fs.readFile(filename,'utf8');
  await page.setContent(html);await expect(page.getByRole('heading',{name:'Kod laboratoriyasi',exact:true})).toBeVisible();

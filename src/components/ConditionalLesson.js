@@ -14,7 +14,6 @@ function diagram(kind) {
 export function renderConditionalLesson(container,reading=conditionalReading,label='if, else va else if darsi') {
  container.innerHTML='<article class="lesson-reading" aria-label="'+e(label)+'">'+reading.map(block=>{
   if(block.type==='diagram')return diagram(block.kind);
-  if(block.type==='code' && reading!==conditionalReading)return `<pre class="code-sample"><code>${highlightJavaScript(block.text)}</code></pre>`;
   if(block.type==='code')return `<section class="reading-code"><header><span><i></i> JavaScript <small>&middot; namuna.js</small></span><button type="button" class="copy-reading-code">Nusxalash</button></header><pre class="code-sample"><code>${block.text.split('\n').map((line,i)=>`<span class="reading-code-line"><span class="reading-line-number" aria-hidden="true">${i+1}</span><span>${highlightJavaScript(line)}</span></span>`).join('\n')}</code></pre></section>`;
   if(block.type==='heading')return `<h3>${e(block.text)}</h3>`;
   if(block.type==='open')return '<details>';
@@ -22,7 +21,8 @@ export function renderConditionalLesson(container,reading=conditionalReading,lab
   if(block.type==='summary')return `<summary>${e(block.text)}</summary>`;
   return `<p>${formatInlineJS(block.text)}</p>`;
   }).join('')+'</article>';
- if(reading!==conditionalReading)return;
+ // Static renderers can consume the same markup without requiring a DOM.
+ if(typeof container.querySelectorAll !== 'function')return;
  container.querySelectorAll('.reading-code').forEach(block=>{ const next=block.nextElementSibling; if(next?.tagName==='P' && /^Natija/.test(next.textContent)){next.classList.add('reading-result');} });
  container.querySelectorAll('.copy-reading-code').forEach(button => {
   button.onclick = async () => {

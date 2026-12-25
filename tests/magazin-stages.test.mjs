@@ -36,8 +36,8 @@ test('magazin stages continue prior code and explain the sole buyer-name refacto
  assert.match(magazinStages['lesson-03'].steps[0], /Sababi: ismni keyingi darslarda qayta ishlatish uchun saqlashimiz kerak/);
  assert.ok(source('lesson-04').startsWith(source('lesson-03') + '\n'));
  for (const id of ['lesson-03', 'lesson-04']) {
-  assert.match(source(id), /const mahsulotNomi = "Daftar";/);
-  assert.match(source(id), /const narx = 12500\.5;/);
+  assert.match(source(id), /const mahsulotNomi = "Noutbuk";/);
+  assert.match(source(id), /const narx = 4500000\.5;/);
   assert.match(source(id), /const miqdor = 2;/);
  }
  const oldLines = source('lesson-03').split('\n').length;
@@ -55,7 +55,7 @@ test('buyer input is preserved without coercion, a fallback or a second prompt',
 });
 
 test('suggested tasks produce the promised output and retain data types', () => {
- assert.equal(run(source('lesson-01') + '\nconsole.log("Bugungi mahsulot: Daftar");').output.at(-1), 'Bugungi mahsulot: Daftar');
+ assert.equal(run(source('lesson-01') + '\nconsole.log("Bugungi mahsulot: Noutbuk");').output.at(-1), 'Bugungi mahsulot: Noutbuk');
  const renamed = source('lesson-02').replace('Xaridor ismini kiriting (masalan, Aziza):', 'Buyurtmachi ismini kiriting:');
  assert.deepEqual(run(renamed).prompts, ['Buyurtmachi ismini kiriting:']);
  assert.equal(run(source('lesson-03').replace('const miqdor = 2;', 'const miqdor = 3;')).output.at(-1), '3');

@@ -10,6 +10,7 @@ import { formatInlineJS, renderLessonText, highlightJavaScript } from '../compon
 import { attachCodeEditor, formatJavaScript } from '../components/CodeEditor.js';
 import { exercises } from '../data/curriculum.js';
 import { renderTheory, renderSetup, renderCodeNotes, escapeHTML } from '../components/LessonViewer.js';
+import { renderConditionalLesson } from '../components/ConditionalLesson.js';
 import { renderMagazinProject } from '../components/MagazinProject.js';
 import { renderQuiz } from '../components/Quiz.js';
 import {revealContent} from '../lib/scroll.js';
@@ -65,13 +66,12 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
             <div id="lessonPanel" class="tab-panel">
               <section class="panel" id="secTheory">
-                <div class="section-heading"><span class="section-num">01</span><h2 id="topicTitle">Mavzu:</h2></div>
+                <div class="section-heading"><span class="section-num">01</span><h2 id="topicTitle"></h2></div>
                 <p id="concept" class="concept"></p>
                 <p id="explain" class="text"></p>
                 <p id="tip" class="tip"></p>
                 <div id="theoryExtras"></div>
               </section>
-              <div id="magazinProjectMount"></div>
               <div id="setupMount"></div>
               <div id="simulatorMount"></div>
               <section class="panel lab-panel" id="secLab">
@@ -100,20 +100,23 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
             </div>
 
             <div id="practicePanel" class="tab-panel hidden">
-              <section class="panel">
-                <div class="section-heading"><span class="section-num">03</span><h2>Mustaqil amaliy mashq</h2></div>
-                <div class="assignment"><span class="small-label">Topshiriq</span><p id="practice"></p></div>
-                <div id="practiceTasks"></div>
-                <h3>O‘zingizni tekshiring</h3>
-                <p id="check"></p>
-              </section>
-              <section class="panel">
-                <div class="section-heading"><span class="section-num">04</span><h2>Mustaqil uy vazifasi</h2></div>
-                <div class="assignment homework"><span class="small-label">JavaScript amaliyoti</span><p id="home"></p><div id="homeworkList"></div></div>
-              </section>
+              <div id="magazinProjectMount"></div>
+              <div id="legacyStoreLabMount"></div>
+              <div id="lessonProjectReadingMount"></div>
             </div>
 
-            <div id="exercisePanel" class="tab-panel hidden"></div>
+            <div id="exercisePanel" class="tab-panel hidden">
+              <section class="panel" id="topicAssignmentsMount">
+                <div class="section-heading"><span class="section-num">03</span><h2>Mavzu topshiriqlari</h2></div>
+                <div class="assignment"><span class="small-label">Topshiriq</span><p id="topicPractice"></p></div>
+                <div id="practiceTasks"></div>
+                <h3>O‘zingizni tekshiring</h3>
+                <p id="topicCheck"></p>
+                <h3>Uy vazifasi</h3>
+                <div class="assignment homework"><p id="topicHome"></p><div id="topicHomeworkList"></div></div>
+              </section>
+              <div id="exerciseBankMount"></div>
+            </div>
             <div id="quizPanel" class="tab-panel hidden"></div>
 
             <div id="videoPanel" class="tab-panel hidden">
@@ -365,7 +368,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       button.classList.toggle('hidden', lesson.week === 0);
     });
     $('editor').closest('section.panel').classList.toggle('hidden', lesson.id === 'setup-01');
-    $('layout').classList.toggle('redesign-lesson', lesson.id === 'lesson-10');
+    $('layout').classList.toggle('redesign-lesson', ['lesson-01', 'lesson-02', 'lesson-03', 'lesson-04', 'lesson-10', 'lesson-11'].includes(lesson.id));
     $('layout').classList.toggle('lesson04', lesson.id === 'lesson-04');
     $('bugMount').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
     container.querySelector('[data-tab="quiz"]').textContent = 'Bilimni tekshirish';
@@ -374,9 +377,8 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
     $('eyebrow').textContent = `${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.displayNumber ?? lesson.number}-dars / ~${lesson.durationMinutes} daqiqa`;
     $('title').textContent = lesson.title;
-    $('topicTitle').textContent = 'Mavzu: ' + lesson.title;
+    $('topicTitle').textContent = lesson.title;
     mountMaterialDownloads($('topicTitle').parentElement,lesson,'lesson',notify);
-    mountMaterialDownloads($('practiceTasks').closest('section').querySelector('.section-heading'),lesson,'homework',notify);
     $('lead').innerHTML = formatInlineJS(lesson.concept);
     $('breadcrumb').textContent = `Kurs / ${lesson.week === 0 ? '0-modul' : lesson.week + '-hafta'} / ${lesson.displayNumber ?? lesson.number}-dars`;
     $('concept').innerHTML = ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id) ? '' : formatInlineJS(lesson.concept);
@@ -394,9 +396,6 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     }
 
     $('output').textContent = '▶ Kodni ishga tushiring';
-    $('practice').innerHTML = formatInlineJS(lesson.practice);
-    $('check').innerHTML = formatInlineJS(lesson.check);
-    $('home').innerHTML = formatInlineJS(lesson.home);
     $('notes').value = state.notes[lesson.id] ?? '';
     $('lesson06Notes')?.remove();
     $('lesson07Notes')?.remove();
@@ -420,8 +419,15 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       $(id).classList.toggle('hidden', lesson.id === 'setup-01');
     }
 
+    if (lesson.id === 'lesson-04') {
+      const legacyStoreLab = $('legacyStoreLabMount').querySelector('#aqlli-dokon');
+      if (legacyStoreLab) $('theoryExtras').append(legacyStoreLab);
+    }
     renderTheory($('theoryExtras'), lesson);
     renderMagazinProject($('magazinProjectMount'), lesson.id);
+    $('lessonProjectReadingMount').replaceChildren();
+    if (lesson.projectReading) renderConditionalLesson($('lessonProjectReadingMount'), lesson.projectReading, 'CRM loyihasi');
+    if (lesson.id === 'lesson-04') $('legacyStoreLabMount').append($('theoryExtras').querySelector('#aqlli-dokon'));
     if(lesson.id==='lesson-05'){
       bindLesson05($('theoryExtras'),{notify,editCode:code=>{
         $('editor').value=code;state.drafts[lesson.id]=code;persist();$('editor').focus();
@@ -431,6 +437,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     if (lesson.id === 'lesson-04') {
       bindLesson04($('theoryExtras'), {
         notify,
+        projectContainer: $('legacyStoreLabMount'),
         editCode: code => {
           $('editor').value = code;
           state.drafts[lesson.id] = code;
@@ -446,57 +453,30 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     renderSimulatorMount($('simulatorMount'), lesson);
 
     const record = recordFor(state, lesson.id);
-    if (lesson.week === 0) {
-      $('practiceTasks').replaceChildren();
-      $('homeworkList').textContent = '';
-      $('homeworkList').classList.add('hidden');
-      $('exercisePanel').replaceChildren();
-      $('quizPanel').replaceChildren();
-    } else {
-      $('practiceTasks').innerHTML = lesson.practices
-        .map(
-          (p, i) =>
-            p.solution ? renderConditionalTask(p,i,record.practice.includes(i)) : '<label class="practice-task"><input type="checkbox" data-practice="' +
-            i +
-            '" ' +
-            (record.practice.includes(i) ? 'checked' : '') +
-            '><span><b>' +
-            escapeHTML(p.level) +
-            '</b><br>' +
-            formatInlineJS(p.task) +
-            '</span></label>'
-        )
-        .join('');
-      $('practiceTasks').querySelectorAll('[data-practice]').forEach(input => {
-        input.onchange = () => {
-          const idx = Number(input.dataset.practice);
-          record.practice = input.checked
-            ? [...new Set([...record.practice, idx])]
-            : record.practice.filter(x => x !== idx);
-          refreshLearning();
-        };
-      });
-
-      if(lesson.id==='lesson-04')lesson04PracticeProgress($('practiceTasks'),record);
-      $('homeworkList').textContent = lesson.homework.length
-        ? 'Shu dars uchun tekshirilgan masalalar: ' + lesson.homework.join(', ') + '. Masalalar bo‘limida yeching.'
-        : 'Qo‘shimcha amaliy mashq: mini-loyihani tugating, uchta sinov natijasini qaydlarga yozing.';
-      $('homeworkList').classList.toggle('hidden', ['setup-01', 'lesson-04', 'lesson-05', 'lesson-06', 'lesson-07'].includes(lesson.id));
-      if (lesson.title === 'if va else' || lesson.homeworkTasks) {
-        $('practiceTasks').closest('section').querySelector('h2').textContent = 'Birga bajariladigan amaliyot';
-        $('homeworkList').innerHTML = (lesson.homeworkTasks||conditionalHomework).map(task=>renderConditionalTask(task)).join('');
-      } else {
-        $('practiceTasks').closest('section').querySelector('h2').textContent = 'Mustaqil amaliy mashq';
-      }
-
-      renderExercises(
-        $('exercisePanel'),
-        exercises.filter(x => lesson.exerciseIds.includes(x.id)),
-        state,
-        refreshLearning
-      );
-      renderQuiz($('quizPanel'), lesson, state, refreshLearning);
-    }
+    const practiceAlreadyListed = lesson.practice && lesson.practices.some(item => item.task?.includes(lesson.practice));
+    $('topicPractice').closest('.assignment').hidden = !lesson.practice || practiceAlreadyListed;
+    $('topicPractice').innerHTML = formatInlineJS(lesson.practice || 'Bugungi mavzuni loyiha bilan bog‘lang va natijani konsolda tekshiring.');
+    $('topicCheck').innerHTML = formatInlineJS(lesson.check || 'Kodni ishga tushiring va natijani tekshiring.');
+    $('topicHome').innerHTML = formatInlineJS(lesson.home || 'Bugungi mavzu topshiriqlarini yakunlang.');
+    $('practiceTasks').innerHTML = lesson.practices.map((p, i) =>
+      p.solution ? renderConditionalTask(p, i, record.practice.includes(i)) : '<label class="practice-task"><input type="checkbox" data-practice="' +
+      i + '" ' + (record.practice.includes(i) ? 'checked' : '') + '><span><b>' + escapeHTML(p.level) +
+      '</b><br>' + formatInlineJS(p.task) + '</span></label>'
+    ).join('');
+    $('practiceTasks').querySelectorAll('[data-practice]').forEach(input => {
+      input.onchange = () => {
+        const idx = Number(input.dataset.practice);
+        record.practice = input.checked ? [...new Set([...record.practice, idx])] : record.practice.filter(x => x !== idx);
+        refreshLearning();
+      };
+    });
+    if (lesson.id === 'lesson-04') lesson04PracticeProgress($('practiceTasks'), record);
+    const customHomework = (lesson.homeworkTasks || (lesson.id === 'lesson-10' ? conditionalHomework : []))
+      .map(task => renderConditionalTask(task)).join('');
+    $('topicHomeworkList').innerHTML = customHomework;
+    mountMaterialDownloads($('topicAssignmentsMount').querySelector('.section-heading'), lesson, 'homework', notify);
+    renderExercises($('exerciseBankMount'), exercises.filter(x => lesson.exerciseIds.includes(x.id)), state, refreshLearning);
+    renderQuiz($('quizPanel'), lesson, state, refreshLearning);
 
     if (lesson.id !== 'lesson-04') {
       $('bugMount').innerHTML =
