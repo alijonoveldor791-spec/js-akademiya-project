@@ -12,7 +12,6 @@ export function renderMagazinProject(container, lessonId) {
  container.replaceChildren();
  if (!stage) return;
  const source = sources[lessonId].trimEnd();
- const checklist = stage.checklist || ['Avvalgi kod qatorlari saqlangan.', 'Konsol natijasi kutilgan qiymatlar bilan mos.', 'Uy vazifasidagi o‘zgarish alohida nusxada tekshirilgan.'];
  const path = `/projects/magazin/steps/${lessonId}.js`;
  container.innerHTML = `
   <section class="panel magazin-project" aria-labelledby="magazinProjectTitle">
@@ -21,13 +20,14 @@ export function renderMagazinProject(container, lessonId) {
     <h2 id="magazinProjectTitle">Telefon, kompyuter va elektron jihozlar CRM loyihasi</h2>
     <p>${e(stage.topic)}</p>
    </div>
-   <h3>Hozirgi holat</h3>
-   <p>${formatInlineJS(stage.current)}</p>
-   <h3>Bugungi vazifa — CRM qismi: ${e(stage.topic)}</h3>
+   ${lessonId === 'lesson-01' ? `<p>${formatInlineJS(stage.current)}</p>` : `<h3>1. Takrorlaymiz</h3><p>${formatInlineJS(stage.current)}</p>`}
+   <h3>2. Bugungi muammo</h3>
    <p>${formatInlineJS(stage.missing)}</p>
-   <h3>Qadamlar</h3>
+   <h3>3. Kodni tartibga solamiz</h3>
+   <p>${formatInlineJS(stage.cleanup)}</p>
+   <h3>4. Yangi qadam</h3>
    <ol class="magazin-project-steps">${stage.steps.map(text => `<li>${formatInlineJS(text)}</li>`).join('')}</ol>
-   <h3>Starter kod — shu paytgacha yozilgan loyiha</h3>
+   <h3>5. To‘liq toza kod</h3>
    <p>${e(stage.changeNote)}</p>
    <p class="magazin-code-legend"><span aria-hidden="true">+</span> Belgilangan qatorlar yangi yoki o‘zgartirilgan.</p>
    <section class="reading-code magazin-reading-code" aria-label="Loyiha kodi">
@@ -43,14 +43,16 @@ export function renderMagazinProject(container, lessonId) {
    </section>
    <p class="magazin-copy-status" role="status" aria-live="polite"></p>
    <p class="muted">Fayl: <code>${e(path.slice(1))}</code>. Kodni brauzer DevTools → Console oynasiga qo‘yib bajaring.${lessonId === 'lesson-01' ? ' Terminalda ham bajara olasiz: <code>node public/projects/magazin/steps/lesson-01.js</code>.' : ' Ism so‘ralganda Aziza deb kiriting. prompt() uchun brauzer kerak; Node.js uni o‘zidan taqdim etmaydi.'} Bu namuna asosiy dars muharriri va progressingizni o‘zgartirmaydi.</p>
-   <h3>Kutilgan natija</h3>
+   <h3>6. Kutilgan natija</h3>
    <pre class="console magazin-result" aria-label="Kutilgan konsol natijasi">${e(stage.expected.join('\n'))}</pre>
    <p>${formatInlineJS(stage.resultNote)}</p>
-   <h3>Tekshiruv ro‘yxati</h3>
-   <ul class="magazin-checklist">${checklist.map(item => `<li>${formatInlineJS(item)}</li>`).join('')}</ul>
-   <h3>Uy vazifasi</h3>
+   <h3>7. Sinab ko‘ring</h3>
+   <p>Har safar asosiy koddan alohida nusxa oling. Faqat bitta qiymatni o‘zgartiring, avval natijani taxmin qiling, keyin kodni bajaring.</p>
+   <ol class="magazin-project-steps">${stage.experiments.map(([change, result]) => `<li><p>${formatInlineJS(change)}</p><details><summary>Taxminni tekshirish</summary><p>${formatInlineJS(result)}</p></details></li>`).join('')}</ol>
+   <h3>8. Uy vazifasi va keyingi dars</h3>
    <p>${formatInlineJS(stage.task)}</p>
    <details class="magazin-task-help"><summary>Yordamni ko‘rsatish</summary><p>${formatInlineJS(stage.hint)}</p><p><strong>Tekshiruv:</strong> ${e(stage.taskExpected)}</p></details>
+   <p><strong>Keyingi dars:</strong> ${formatInlineJS(stage.next)}</p>
   </section>`;
  container.querySelector('[data-magazin-copy]').addEventListener('click', async () => {
   const status = container.querySelector('.magazin-copy-status');

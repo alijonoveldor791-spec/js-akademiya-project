@@ -21,3 +21,4 @@ console.log(typeof narx);
 console.log(typeof miqdor);
 console.log(typeof mavjud);
 console.log(typeof yetkazishManzili);
+console.log(typeof chegirmaKodi);

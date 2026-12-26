@@ -101,7 +101,6 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
             <div id="practicePanel" class="tab-panel hidden">
               <div id="magazinProjectMount"></div>
-              <div id="legacyStoreLabMount"></div>
               <div id="lessonProjectReadingMount"></div>
             </div>
 
@@ -116,6 +115,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
                 <div class="assignment homework"><p id="topicHome"></p><div id="topicHomeworkList"></div></div>
               </section>
               <div id="exerciseBankMount"></div>
+              <div id="legacyStoreLabMount"></div>
             </div>
             <div id="quizPanel" class="tab-panel hidden"></div>
 
