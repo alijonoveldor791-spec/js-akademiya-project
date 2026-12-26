@@ -217,16 +217,21 @@ export function renderDiagramSVG(kind, alt = 'Mavzu diagrammasi') {
       `);
 
     case 'switch-routing':
-      return svgShell(alt, '0 0 720 210', `
-        ${box(24, 65, 175, 76, 'switch (kun)', 'Qat’iy === solishtirish', true)}
-        ${arrow(199, 80, 275, 42)}
-        ${arrow(199, 103, 275, 103)}
-        ${arrow(199, 126, 275, 164)}
-        ${box(280, 16, 220, 48, 'case 1: "Dushanba"', 'break → chiqish', false)}
-        ${box(280, 79, 220, 48, 'case 2: "Seshanba"', 'break → chiqish', true)}
-        ${box(280, 142, 220, 48, 'default: "Noma’lum"', 'Mos kelmasa ishlaydi', false)}
-        ${arrow(500, 103, 545, 103)}
-        ${box(550, 65, 148, 76, 'Davom etish', 'Swithdan chiqildi', false)}
+      return svgShell(alt, '0 0 920 350', `
+        ${box(12, 128, 210, 84, 'switch (tanlov)', 'Qat’iy === solishtirish', true)}
+        ${arrow(222, 150, 297, 48)}
+        ${arrow(222, 163, 297, 130)}
+        ${arrow(222, 177, 297, 212)}
+        ${arrow(222, 190, 297, 294)}
+        ${box(302, 18, 340, 60, 'case 1: "Balansingiz"', 'break → chiqish', false)}
+        ${box(302, 100, 340, 60, 'case 2: "Pul yechish"', 'break → chiqish', true)}
+        ${box(302, 182, 340, 60, 'case 3: "Telefonga to‘lov"', 'break → chiqish', false)}
+        ${box(302, 264, 340, 60, 'default: "Bunday bo‘lim yo‘q"', 'Mos case bo‘lmasa ishlaydi', false)}
+        ${arrow(642, 48, 728, 150)}
+        ${arrow(642, 130, 728, 163)}
+        ${arrow(642, 212, 728, 177)}
+        ${arrow(642, 294, 728, 190)}
+        ${box(734, 128, 172, 84, 'switch tugadi', 'Davom etish', false)}
       `);
 
     case 'for-loop-flow':

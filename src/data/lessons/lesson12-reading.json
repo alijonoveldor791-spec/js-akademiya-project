@@ -1,0 +1,159 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "switch operatori"
+  },
+  {
+    "type": "paragraph",
+    "text": "Assalomu alaykum! O‘tiring, daftarni oching. Darsni savoldan boshlaymiz."
+  },
+  {
+    "type": "paragraph",
+    "text": "Bankomatga borgansiz. Ekranda yozuv: **1 – balans, 2 – pul yechish, 3 – telefonga to‘lov, 4 – chiqish.** Siz 2 ni bosdingiz. Bankomat nima qiladi?"
+  },
+  {
+    "type": "paragraph",
+    "text": "\"Pul yechishni ochadi\" dedingizmi? To‘g‘ri. E’tibor bering: u \"2 soni 1 dan kattami?\" deb o‘ylab o‘tirmaydi. U faqat bitta narsani so‘raydi: **\"Qaysi raqam bosildi?\"** va o‘sha bo‘limga o‘tadi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Avval bilganimiz bilan yozib ko‘ramiz"
+  },
+  {
+    "type": "paragraph",
+    "text": "Yangi narsani o‘rganishdan oldin, eskisi qayerda qiynayotganini ko‘raylik."
+  },
+  {
+    "type": "code",
+    "text": "const tanlov = 2;\n\nif (tanlov === 1) {\n  console.log(\"Balansingiz\");\n} else if (tanlov === 2) {\n  console.log(\"Pul yechish\");\n} else if (tanlov === 3) {\n  console.log(\"Telefonga to‘lov\");\n} else {\n  console.log(\"Bunday bo‘lim yo‘q\");\n}"
+  },
+  {
+    "type": "paragraph",
+    "text": "Kod to‘g‘ri. Lekin menga ayting: `tanlov ===` necha marta yozildi? Uch marta. Bo‘limlar o‘nta bo‘lsa, o‘n marta. Dasturchi bir gapni qayta-qayta aytishni yoqtirmaydi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Endi switch"
+  },
+  {
+    "type": "paragraph",
+    "text": "Savolni **bir marta** beramiz, keyin javoblarni sanaymiz."
+  },
+  {
+    "type": "code",
+    "text": "const tanlov = 2;\n\nswitch (tanlov) {\n  case 1:\n    console.log(\"Balansingiz\");\n    break;\n  case 2:\n    console.log(\"Pul yechish\");\n    break;\n  case 3:\n    console.log(\"Telefonga to‘lov\");\n    break;\n  default:\n    console.log(\"Bunday bo‘lim yo‘q\");\n}"
+  },
+  {
+    "type": "diagram",
+    "kind": "switch"
+  },
+  {
+    "type": "paragraph",
+    "text": "Endi kompyuter o‘rniga o‘zimiz o‘ylaymiz:"
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "`switch (tanlov)`: \"Qo‘limda nima bor? 2.\"",
+      "`case 1`: \"2 bu 1 mi? Yo‘q, o‘taman.\"",
+      "`case 2`: \"2 bu 2 mi? Ha! Shu yerga kiraman.\"",
+      "\"Pul yechish\" chiqadi.",
+      "`break`: \"Ishim tugadi, chiqaman.\""
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "`case 3` va `default` ga qaramaydi ham."
+  },
+  {
+    "type": "paragraph",
+    "text": "**Savol sizga:** `tanlov` 9 bo‘lsa-chi? Javobni ayting, keyin tekshiring. To‘g‘ri, `default` ishlaydi. U \"qolgan hamma holatlar uchun\" degani."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Endi ataylab xato qilamiz"
+  },
+  {
+    "type": "paragraph",
+    "text": "`break` ni o‘chirsak nima bo‘ladi? Avval taxmin qiling."
+  },
+  {
+    "type": "code",
+    "text": "const tanlov = 2;\n\nswitch (tanlov) {\n  case 1:\n    console.log(\"Balansingiz\");\n  case 2:\n    console.log(\"Pul yechish\");\n  case 3:\n    console.log(\"Telefonga to‘lov\");\n}"
+  },
+  {
+    "type": "paragraph",
+    "text": "Ekranda **ikkita** yozuv chiqadi: \"Pul yechish\" va \"Telefonga to‘lov\". Kutmaganmidingiz?"
+  },
+  {
+    "type": "paragraph",
+    "text": "`case` eshik, `break` esa devor. Kompyuter mos eshikdan kiradi va devorga urilmaguncha yuraveradi. Bankomatda shunday bo‘lsa, siz pul yechmoqchi edingiz, u telefonga to‘lov ham qilib yuboradi. Shuning uchun `break` ni unutmang."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Bitta javob, bir nechta eshik"
+  },
+  {
+    "type": "paragraph",
+    "text": "Ba’zan har xil qiymatga javob bir xil bo‘ladi."
+  },
+  {
+    "type": "code",
+    "text": "const kun = \"yakshanba\";\n\nswitch (kun) {\n  case \"shanba\":\n  case \"yakshanba\":\n    console.log(\"Dam olamiz\");\n    break;\n  default:\n    console.log(\"O‘qiymiz\");\n}"
+  },
+  {
+    "type": "paragraph",
+    "text": "Bu yerda `break` yo‘qligi ataylab: ikkala eshik bitta xonaga olib boradi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Hammani aldaydigan tuzoq"
+  },
+  {
+    "type": "code",
+    "text": "const javob = prompt(\"1 yoki 2 ni yozing:\");\n\nswitch (javob) {\n  case 1:\n    console.log(\"Choy\");\n    break;\n  default:\n    console.log(\"Topilmadi\");\n}"
+  },
+  {
+    "type": "paragraph",
+    "text": "Bu misolni brauzer Console’ida yoki VS Code’da bajaring.",
+    "executionNote": true
+  },
+  {
+    "type": "paragraph",
+    "text": "1 yozsangiz ham \"Topilmadi\" chiqadi. Nega? O‘tgan darslarni eslang: `prompt()` nima qaytaradi? **Matn.** `switch` uchun `\"1\"` va `1` boshqa-boshqa narsa. Yechimi: `const javob = Number(prompt(\"1 yoki 2 ni yozing:\"));`"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "O‘zingizni sinang"
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "Svetofor rangiga qarab nima qilishni chiqaring.",
+      "1–7 raqamiga mos hafta kunini chiqaring.",
+      "Ikki son va `\"+\"`, `\"-\"`, `\"*\"` belgisi bilan oddiy kalkulyator yozing."
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Bugun nimani oldik?"
+  },
+  {
+    "type": "paragraph",
+    "text": "Bitta qiymatning aniq variantlari ko‘p bo‘lsa, `switch`. `case` mos eshikni topadi, `break` to‘xtatadi, `default` qolganini ushlaydi. Oraliqni tekshirish kerak bo‘lsa (`ball >= 60`), `if / else` ga qayting."
+  },
+  {
+    "type": "paragraph",
+    "text": "**Uyga savol:** \"Salom\" so‘zini 100 marta chiqarish kerak bo‘lsa, 100 qator yozasizmi? Javobini keyingi darsda, `for` siklida topamiz."
+  }
+]

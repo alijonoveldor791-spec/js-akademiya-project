@@ -368,7 +368,7 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
       button.classList.toggle('hidden', lesson.week === 0);
     });
     $('editor').closest('section.panel').classList.toggle('hidden', lesson.id === 'setup-01');
-    $('layout').classList.toggle('redesign-lesson', ['lesson-01', 'lesson-02', 'lesson-03', 'lesson-04', 'lesson-10', 'lesson-11'].includes(lesson.id));
+    $('layout').classList.toggle('redesign-lesson', ['lesson-01', 'lesson-02', 'lesson-03', 'lesson-04', 'lesson-10', 'lesson-11', 'lesson-12'].includes(lesson.id));
     $('layout').classList.toggle('lesson04', lesson.id === 'lesson-04');
     $('bugMount').classList.toggle('hidden', ['setup-01', 'lesson-04'].includes(lesson.id));
     container.querySelector('[data-tab="quiz"]').textContent = 'Bilimni tekshirish';
@@ -388,8 +388,9 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
 
     $('fileName').textContent = lesson.id + '.js';
     const savedDraft = state.drafts[lesson.id];
-    if (lesson.legacyLabCode && typeof savedDraft === 'string' &&
-        savedDraft.replace(/\r\n/g, '\n').trim() === lesson.legacyLabCode.replace(/\r\n/g, '\n').trim()) {
+    const legacyLabCodes = [lesson.legacyLabCode, ...(lesson.legacyLabCodes || [])].filter(Boolean);
+    if (typeof savedDraft === 'string' && legacyLabCodes.some(code =>
+        savedDraft.replace(/\r\n/g, '\n').trim() === code.replace(/\r\n/g, '\n').trim())) {
       state.drafts[lesson.id] = lesson.code;
       persist();
     }

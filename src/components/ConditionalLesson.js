@@ -1,7 +1,9 @@
 import { conditionalReading } from '../data/lessons/conditionals.js';
 import { escapeHTML as e, formatInlineJS, highlightJavaScript } from './lessonText.js';
+import {renderDiagramSVG} from './VisualDiagrams.js';
 
 function diagram(kind) {
+ if(kind==='switch')return `<figure class="switch-flow" style="margin:24px 0"><div class="diagram-stage">${renderDiagramSVG('switch-routing','switch operatori blok-sxemasi')}</div><figcaption>Bitta qiymat mos case yo‘lini tanlaydi. break switchdan chiqadi; mos qiymat bo‘lmasa default ishlaydi.</figcaption></figure>`;
  if(kind==='ternary')return `<figure class="ternary-flow" style="margin:24px 0">
   <svg viewBox="0 0 880 420" role="img" aria-label="Ternary operator blok-sxemasi" style="display:block;width:100%;height:auto;background:#10151d;border-radius:16px;font-family:system-ui">
    <title>Ternary: shartga qarab ikki qiymatdan birini tanlash</title>

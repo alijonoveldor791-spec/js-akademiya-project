@@ -1,6 +1,7 @@
 import { escapeHTML as e } from './lessonText.js';
 import { highlightJavaScript } from './CodeEditor.js';
 import { LESSON_VISUALS } from '../data/visualMedia.js';
+import {lesson12,switchFallthroughCode} from '../data/lessons/lesson12.js';
 
 let activeAutoTimer = null;
 export function stopSimulatorTimers() {
@@ -343,21 +344,53 @@ function mountConditionFlow(stage) {
 }
 
 function mountSwitchRouter(stage) {
-  let day = 3;
-  const names = { 1: 'Dushanba', 2: 'Seshanba', 3: 'Chorshanba', 4: 'Payshanba', 5: 'Juma', 6: 'Shanba', 7: 'Yakshanba' };
+  let selection = 2;
+  let withoutBreak = false;
   const draw = () => {
-    const out = names[day] || 'Noto‘g‘ri kun (default)';
+    const output = [];
+    const executed = [];
+    switch (selection) {
+      case 1:
+        executed.push('1');
+        output.push('Balansingiz');
+        if (!withoutBreak) break;
+      case 2:
+        executed.push('2');
+        output.push('Pul yechish');
+        if (!withoutBreak) break;
+      case 3:
+        executed.push('3');
+        output.push('Telefonga to‘lov');
+        if (!withoutBreak) break;
+      default:
+        if (!withoutBreak) {
+          executed.push('default');
+          output.push('Bunday bo‘lim yo‘q');
+        }
+    }
+    const code = (withoutBreak ? switchFallthroughCode : lesson12.code).replace('const tanlov = 2;', `const tanlov = ${JSON.stringify(selection)};`);
+    const matched = typeof selection === 'number' && [1,2,3].includes(selection);
+    const explanation = !matched
+      ? withoutBreak ? 'Bu misolda mos case ham, default ham yo‘q. Yozuv chiqmaydi.' : 'Mos case yo‘q: default ishladi. "1" matni 1 soniga qat’iy teng emas.'
+      : withoutBreak ? 'Mos case’dan boshlandi. break yo‘q, shuning uchun yongan keyingi case’lar ham bajarildi.' : 'Faqat mos case bajarildi. break switchdan chiqardi.';
     stage.innerHTML = `<h3>switch / case yo‘nalishini sinang</h3>
       <div class="sim-controls">
-        ${[1, 2, 3, 4, 5, 6, 7, 9].map(d => `<button type="button" class="${d === day ? 'primary-button' : 'ghost-button'}" data-day="${d}">${d === 9 ? '9 (xato)' : d + '-kun'}</button>`).join('')}
+        ${[1, 2, 3, 9, '1'].map(value => `<button type="button" class="${value === selection ? 'primary-button' : 'ghost-button'}" data-switch-choice="${typeof value==='string'?'text-1':value}" aria-pressed="${value===selection}">${typeof value==='string'?'"1" (matn)':value===9?'9 (default)':value+'-raqam'}</button>`).join('')}
       </div>
+      <label class="inline-check"><input type="checkbox" id="switchWithoutBreak" ${withoutBreak?'checked':''}> break buyruqlarini olib tashlash</label>
+      <p class="muted">Belgi qo‘yilganda ma’ruzadagi “Endi ataylab xato qilamiz” misoli ishlaydi: unda break ham, default ham yo‘q.</p>
+      <div class="flow-branches" aria-label="Bajarilgan case yo‘llari">
+        ${[['1','Balansingiz'],['2','Pul yechish'],['3','Telefonga to‘lov'],['default','Bunday bo‘lim yo‘q']].map(([key,label])=>`<div class="flow-node ${executed.includes(key)?'flow-active':''}" data-switch-case="${key}" aria-current="${executed.includes(key)?'step':'false'}"><code>${key==='default'?'default:':'case '+key+':'}</code><strong>${e(label)}</strong><span>${key==='default'&&withoutBreak?'Bu misolda default yo‘q':executed.includes(key)?withoutBreak&&key!=='3'?'✓ Bajarildi → keyingi case':'✓ Bajarildi': 'Bajarilmadi'}</span></div>`).join('')}
+      </div>
+      <pre class="code-sample"><code>${highlightJavaScript(code)}</code></pre>
       <div class="sim-card">
-        <p><code>switch (${day})</code> → <strong>${e(out)}</strong></p>
-        <p class="muted">${names[day] ? `case ${day} mos keldi va break sikldan/switchdan chiqardi.` : 'Birorta case mos kelmadi, shuning uchun default ishladi.'}</p>
-      </div>`;
-    stage.querySelectorAll('[data-day]').forEach(btn => {
-      btn.onclick = () => { day = Number(btn.dataset.day); draw(); };
+        <p><code>switch (${e(JSON.stringify(selection))})</code> → <strong>${matched?'case '+selection:withoutBreak?'Mos case yo‘q':'default'}</strong></p>
+        <p class="muted">${e(explanation)}</p>
+      </div><pre class="console" data-switch-result>${output.length?e(output.join('\n')):'Yozuv chiqmaydi'}</pre>`;
+    stage.querySelectorAll('[data-switch-choice]').forEach(btn => {
+      btn.onclick = () => { selection = btn.dataset.switchChoice==='text-1'?'1':Number(btn.dataset.switchChoice); draw(); };
     });
+    stage.querySelector('#switchWithoutBreak').onchange=event=>{withoutBreak=event.target.checked;draw();};
   };
   draw();
 }
