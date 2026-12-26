@@ -2,6 +2,25 @@ import { conditionalReading } from '../data/lessons/conditionals.js';
 import { escapeHTML as e, formatInlineJS, highlightJavaScript } from './lessonText.js';
 
 function diagram(kind) {
+ if(kind==='ternary')return `<figure class="ternary-flow" style="margin:24px 0">
+  <svg viewBox="0 0 880 420" role="img" aria-label="Ternary operator blok-sxemasi" style="display:block;width:100%;height:auto;background:#10151d;border-radius:16px;font-family:system-ui">
+   <title>Ternary: shartga qarab ikki qiymatdan birini tanlash</title>
+   <defs><marker id="ternaryArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#aab4c3"/></marker></defs>
+   <text x="440" y="38" text-anchor="middle" fill="#eef1fa" font-size="24">shart ? rostBolsaQiymat : yolgonBolsaQiymat</text>
+   <polygon points="440,65 640,130 440,195 240,130" fill="#40321a" stroke="#efb539" stroke-width="2"/>
+   <text x="440" y="136" text-anchor="middle" fill="#eef1fa" font-size="21">sozlarSoni ≥ 500?</text>
+   <path d="M240 130 H170 V235 M640 130 H710 V235" fill="none" stroke="#aab4c3" stroke-width="3" marker-end="url(#ternaryArrow)"/>
+   <text x="170" y="210" text-anchor="middle" fill="#49d890" font-size="20">Rost · ? dan keyin</text>
+   <text x="710" y="210" text-anchor="middle" fill="#ff747e" font-size="20">Yolg‘on · : dan keyin</text>
+   <rect x="60" y="240" width="220" height="65" rx="15" fill="#173b2c" stroke="#49d890" stroke-width="2"/>
+   <text x="170" y="280" text-anchor="middle" fill="#eef1fa" font-size="23">"Velosiped"</text>
+   <rect x="600" y="240" width="220" height="65" rx="15" fill="#45252c" stroke="#ff747e" stroke-width="2"/>
+   <text x="710" y="280" text-anchor="middle" fill="#eef1fa" font-size="23">"Kitob"</text>
+   <path d="M170 305 V340 H440 M710 305 V340 H440 V365" fill="none" stroke="#aab4c3" stroke-width="3" marker-end="url(#ternaryArrow)"/>
+   <text x="440" y="395" text-anchor="middle" fill="#eef1fa" font-size="22">Tanlangan qiymat → sovga</text>
+  </svg>
+  <figcaption>Shart rost bo‘lsa Velosiped, yolg‘on bo‘lsa Kitob tanlanadi.</figcaption>
+ </figure>`;
  const chain=kind==='chain', traffic=kind==='traffic';
  const title=chain?'else if — qo‘shimcha shart':traffic?'Svetofor — if va else':kind==='if'?'if — bitta shart':'if va else — ikki yo‘l';
  const box=(x,y,w,h,text,fill='#242c39',stroke='#8190a4')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="${fill}" stroke="${stroke}" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" fill="#eef1fa" font-size="20">${e(text)}</text>`;
@@ -15,7 +34,8 @@ export function renderConditionalLesson(container,reading=conditionalReading,lab
  container.innerHTML='<article class="lesson-reading" aria-label="'+e(label)+'">'+reading.map(block=>{
   if(block.type==='diagram')return diagram(block.kind);
   if(block.type==='code')return `<section class="reading-code"><header><span><i></i> JavaScript <small>&middot; namuna.js</small></span><button type="button" class="copy-reading-code">Nusxalash</button></header><pre class="code-sample"><code>${block.text.split('\n').map((line,i)=>`<span class="reading-code-line"><span class="reading-line-number" aria-hidden="true">${i+1}</span><span>${highlightJavaScript(line)}</span></span>`).join('\n')}</code></pre></section>`;
-  if(block.type==='heading')return `<h3>${e(block.text)}</h3>`;
+  if(block.type==='heading')return block.level===1?`<h2>${e(block.text)}</h2>`:`<h3>${e(block.text)}</h3>`;
+  if(block.type==='list'){const tag=block.ordered?'ol':'ul';return `<${tag}>${block.items.map(item=>`<li>${formatInlineJS(item)}</li>`).join('')}</${tag}>`;}
   if(block.type==='open')return '<details>';
   if(block.type==='close')return '</details>';
   if(block.type==='summary')return `<summary>${e(block.text)}</summary>`;

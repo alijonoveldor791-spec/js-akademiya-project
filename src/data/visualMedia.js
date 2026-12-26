@@ -218,7 +218,7 @@ export const LESSON_VISUALS = {
   },
   'lesson-11': {
     diagram: 'ternary-syntax',
-    simulator: 'condition-flow',
+    simulator: 'ternary-choice',
     analogy: 'Chipta narxi yorlig‘i: "Talabami? Ha bo‘lsa 5000, yo‘q bo‘lsa 10000" — bitta qisqa savol va ikkita tayyor javob.',
     glossary: [
       ['Ternary (?:)', 'shart ? rostQiymat : yolgonQiymat ko‘rinishidagi qisqa shartli ifoda.'],

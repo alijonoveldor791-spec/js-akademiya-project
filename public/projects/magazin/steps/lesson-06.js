@@ -1,0 +1,18 @@
+console.log("Baraka elektronika do‘koni");
+console.log("Salom! Elektronika do‘konimizga xush kelibsiz!");
+const xaridorIsmi = prompt("Xaridor ismini kiriting (masalan, Aziza):");
+console.log(xaridorIsmi);
+const mahsulotNomi = "Noutbuk";
+const narx = 4500000.5;
+const miqdor = Number(prompt("Nechta Noutbuk olasiz? (masalan, 2):"));
+const omborSoni = 10;
+const tolangan = Number(prompt("Qancha pul to‘ladingiz? (masalan, 5000000):"));
+const savatSummasi = narx * miqdor;
+const qarz = savatSummasi - tolangan;
+const omborQoldigi = omborSoni - miqdor;
+console.log("Mahsulot:", mahsulotNomi);
+console.log("Miqdor:", miqdor);
+console.log("Savat summasi:", savatSummasi);
+console.log("To‘langan pul:", tolangan);
+console.log("Qarz:", qarz);
+console.log("Ombordagi qoldiq:", omborQoldigi);

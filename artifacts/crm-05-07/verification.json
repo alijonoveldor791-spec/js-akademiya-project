@@ -1,0 +1,210 @@
+{
+  "savedAndRunSnippets": 16,
+  "report": [
+    {
+      "id": "lesson-05",
+      "chromeSnippet": "passed",
+      "saveShortcut": "Ctrl+S",
+      "runShortcut": "Ctrl+Enter",
+      "receipt": [
+        "Baraka elektronika do‘koni",
+        "Salom! Elektronika do‘konimizga xush kelibsiz!",
+        "Aziza",
+        "Mahsulot: Noutbuk",
+        "Miqdor: 2",
+        "Savat summasi: 9000001",
+        "To‘langan pul: 5000000",
+        "Qarz: 4000001",
+        "Ombordagi qoldiq: 8"
+      ],
+      "smallExample": [
+        "5000000",
+        "4000001",
+        "9000001",
+        "4500000.5",
+        "2"
+      ]
+    },
+    {
+      "id": "lesson-06",
+      "chromeSnippet": "passed",
+      "saveShortcut": "Ctrl+S",
+      "runShortcut": "Ctrl+Enter",
+      "receipt": [
+        "Baraka elektronika do‘koni",
+        "Salom! Elektronika do‘konimizga xush kelibsiz!",
+        "Aziza",
+        "Mahsulot: Noutbuk",
+        "Miqdor: 2",
+        "Savat summasi: 9000001",
+        "To‘langan pul: 5000000",
+        "Qarz: 4000001",
+        "Ombordagi qoldiq: 8"
+      ],
+      "smallExample": [
+        "23",
+        "5"
+      ]
+    },
+    {
+      "id": "lesson-07",
+      "chromeSnippet": "passed",
+      "saveShortcut": "Ctrl+S",
+      "runShortcut": "Ctrl+Enter",
+      "receiptNumber": 3429,
+      "receipt": [
+        "Baraka elektronika do‘koni",
+        "Salom! Elektronika do‘konimizga xush kelibsiz!",
+        "Aziza",
+        "Buyurtma raqami: 5500",
+        "Mahsulot: Noutbuk",
+        "Miqdor: 2",
+        "Bir dona narxi: 4500001",
+        "Savat summasi: 9000002",
+        "To‘langan pul: 5000000",
+        "Qarz: 4000002",
+        "Ombordagi qoldiq: 8"
+      ],
+      "smallExample": [
+        "4500001",
+        "4",
+        "5",
+        "5000"
+      ]
+    }
+  ],
+  "dialogs": [
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "5000000"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "5000000"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "pul"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": null
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": null
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "5000000"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "3"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "6000000"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "9000001"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "qarz"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "2"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "5000000"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Nechta Noutbuk olasiz? (masalan, 2):",
+      "reply": "3"
+    },
+    {
+      "question": "Qancha pul to‘ladingiz? (masalan, 5000000):",
+      "reply": "10000000"
+    }
+  ]
+}

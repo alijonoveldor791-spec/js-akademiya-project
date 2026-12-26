@@ -35,6 +35,7 @@ export function renderSimulatorMount(container, lesson) {
   else if (kind === 'digit-splitter') mountDigitSplitter(stage);
   else if (kind === 'logic-sandbox') mountLogicSandbox(stage);
   else if (kind === 'condition-flow') mountConditionFlow(stage);
+  else if (kind === 'ternary-choice') mountTernaryChoice(stage);
   else if (kind === 'switch-router') mountSwitchRouter(stage);
   else if (kind === 'loop-simulator') mountLoopSimulator(stage, lesson.id);
   else if (kind === 'function-machine') mountFunctionMachine(stage);
@@ -299,6 +300,26 @@ function mountLogicSandbox(stage) {
     stage.querySelector('#logicAgree').onchange = ev => { agreed = ev.target.checked; draw(); };
   };
   draw();
+}
+
+function mountTernaryChoice(stage) {
+ let sozlarSoni = 500;
+ const draw = () => {
+  const rost = sozlarSoni >= 500;
+  const sovga = rost ? 'Velosiped' : 'Kitob';
+  const code = `const sozlarSoni = ${sozlarSoni};\nconst sovga = sozlarSoni >= 500 ? "Velosiped" : "Kitob";\nconsole.log(sovga);`;
+  stage.innerHTML = `<h3>Ternary: sovg‘ani tanlaymiz</h3>
+   <div class="sim-inputs"><label>Yodlangan so‘zlar: ${sozlarSoni}<input type="range" id="ternaryWords" min="0" max="700" value="${sozlarSoni}"></label></div>
+   <pre class="code-sample"><code>${highlightJavaScript(code)}</code></pre>
+   <div class="flow-branches">
+    <div class="flow-node"><code>sozlarSoni >= 500</code><strong>${rost}</strong><span>Shart natijasi</span></div>
+    <div class="flow-node ${rost ? 'flow-active' : ''}"><code>? "Velosiped"</code><strong>Rost bo‘lsa</strong><span>${rost ? '✓ Tanlandi' : 'Tanlanmadi'}</span></div>
+    <div class="flow-node ${rost ? '' : 'flow-active'}"><code>: "Kitob"</code><strong>Yolg‘on bo‘lsa</strong><span>${rost ? 'Tanlanmadi' : '✓ Tanlandi'}</span></div>
+   </div>
+   <pre class="console" data-ternary-result>${e(sovga)}</pre>`;
+  stage.querySelector('#ternaryWords').oninput = event => { sozlarSoni = Number(event.target.value); draw(); };
+ };
+ draw();
 }
 
 function mountConditionFlow(stage) {

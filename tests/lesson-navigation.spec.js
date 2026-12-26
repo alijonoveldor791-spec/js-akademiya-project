@@ -1,5 +1,30 @@
 import { test, expect } from '@playwright/test';
 
+test('lesson menu always opens theory regardless of the previous or saved section', async ({ page }) => {
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/learn/lesson-03?tab=practice');
+    await expect(page.locator('#practicePanel')).toBeVisible();
+    await page.goto('/learn/lesson-02?tab=notes');
+    await expect(page.locator('#notesPanel')).toBeVisible();
+    if (width <= 1000) await page.locator('#menu').click();
+    await page.locator('#nav a[data-route="/learn/lesson-03?tab=lesson"]').click();
+    await expect(page).toHaveURL(/\/learn\/lesson-03\?tab=lesson$/);
+    await expect(page.locator('#lessonPanel')).toBeVisible();
+    await expect(page.locator('#practicePanel')).toBeHidden();
+    await expect(page.locator('#notesPanel')).toBeHidden();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+
+    // Selecting the current lesson in the menu must also return to theory.
+    await page.locator('.tabs [data-tab="practice"]').click();
+    await expect(page.locator('#practicePanel')).toBeVisible();
+    if (width <= 1000) await page.locator('#menu').click();
+    await page.locator('#nav a[data-route="/learn/lesson-03?tab=lesson"]').click();
+    await expect(page.locator('#lessonPanel')).toBeVisible();
+    await expect(page.locator('#practicePanel')).toBeHidden();
+  }
+});
+
 test('lesson tabs appear in the pinned navbar on scroll on desktop and mobile', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 850 });

@@ -49,7 +49,8 @@ export function renderSidebarNav({ navEl, currentLessonId, state, query }) {
 
     for (const item of matches) {
       const link = document.createElement('a');
-      link.href = `#/${item.id}`;
+      link.href = `/learn/${item.id}?tab=lesson`;
+      link.dataset.route = `/learn/${item.id}?tab=lesson`;
       const done = state.completed.includes(item.id);
       link.className = 'nav-lesson' + (item.id === currentLessonId ? ' selected' : '') + (done ? ' completed' : ' pending');
       if (item.id === currentLessonId) link.setAttribute('aria-current', 'page');

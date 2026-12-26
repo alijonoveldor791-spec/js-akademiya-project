@@ -1,0 +1,264 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "text": "JavaScriptda Ternary operator"
+  },
+  {
+    "type": "paragraph",
+    "text": "Assalomu alaykum, bo‘lajak dasturchi! O‘tgan darsda `if` va `else` bilan dasturni qaror qabul qilishga o‘rgatdik. Bugun xuddi shu qarorni bir qatorda yozishni o‘rganamiz. Erinmang, har bir kodni satrma-satr o‘zingiz yozib chiqing."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Yana o‘sha velosiped"
+  },
+  {
+    "type": "paragraph",
+    "text": "Dadangizning sharti esingizdami? Bir oyda 500 ta yangi so‘z yodlasangiz, velosiped. Aks holda, kitob. Do‘stingiz \"Nima oldingiz?\" deb so‘rasa, uzun hikoya qilmaysiz: \"500 tami? Ha bo‘lsa velosiped, yo‘q bo‘lsa kitob\". Ternary ham shunday qisqa gapiradi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "1-qadam. O‘zimiz bilgan usul"
+  },
+  {
+    "type": "code",
+    "text": "const sozlarSoni = 500;\nlet sovga;\n\nif (sozlarSoni >= 500) {\n  sovga = \"Velosiped\";\n} else {\n  sovga = \"Kitob\";\n}\n\nconsole.log(sovga); // Velosiped"
+  },
+  {
+    "type": "paragraph",
+    "text": "Ikkala blok ham bitta ishni qiladi: `sovga` ga qiymat beradi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "2-qadam. Endi bir qatorda"
+  },
+  {
+    "type": "code",
+    "text": "const sozlarSoni = 500;\nconst sovga = sozlarSoni >= 500 ? \"Velosiped\" : \"Kitob\";\n\nconsole.log(sovga); // Velosiped"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Ternary sintaksisi"
+  },
+  {
+    "type": "code",
+    "text": "shart ? rostBolsaQiymat : yolgonBolsaQiymat"
+  },
+  {
+    "type": "diagram",
+    "kind": "ternary"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "items": [
+      "`shart` — tekshiriladigan savol.",
+      "`?` — \"shundaymi?\" Undan keyin \"ha\" javobi turadi.",
+      "`:` — \"aks holda\". Undan keyin \"yo‘q\" javobi turadi."
+    ]
+  },
+  {
+    "type": "paragraph",
+    "text": "O‘ylab ko‘ring: `sozlarSoni` 499 bo‘lsa, nima chiqadi?"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Svetofor yordamida tushunamiz"
+  },
+  {
+    "type": "code",
+    "text": "const chiroq = \"qizil\";\nconst xabar = chiroq === \"yashil\" ? \"O‘tish mumkin\" : \"Kutib turing\";\n\nconsole.log(xabar); // Kutib turing"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "3-qadam. Ikki shart birga"
+  },
+  {
+    "type": "code",
+    "text": "const yosh = 16;\nconst chiptaBor = true;\nconst javob = yosh >= 14 && chiptaBor ? \"Kiring\" : \"Kirish mumkin emas\";\n\nconsole.log(javob); // Kiring"
+  },
+  {
+    "type": "paragraph",
+    "text": "`&&` ikkala shart ham rost bo‘lishini talab qiladi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Qachon qaysi biri?"
+  },
+  {
+    "type": "paragraph",
+    "text": "Ikki qiymatdan birini tanlasangiz, ternary qulay. Har yo‘lda bir nechta buyruq bo‘lsa yoki yo‘llar uchta va undan ko‘p bo‘lsa, `if / else if / else` yozing."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "4-qadam. Juft yoki toq?"
+  },
+  {
+    "type": "paragraph",
+    "text": "Sinfda 17 ta o‘quvchi bor. Ularni juft-juft qilib tursak, hamma sherik topadimi? Buni `%` (qoldiq) amali bilan bilamiz."
+  },
+  {
+    "type": "code",
+    "text": "const son = 17;\nconst turi = son % 2 === 0 ? \"Juft\" : \"Toq\";\n\nconsole.log(turi); // Toq"
+  },
+  {
+    "type": "paragraph",
+    "text": "Satrma-satr o‘qiymiz:"
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "`son` ga 17 beriladi.",
+      "`17 % 2` natijasi 1. Demak, `1 === 0` yolg‘on.",
+      "Shart yolg‘on, shuning uchun `:` dan keyingi \"Toq\" tanlanadi."
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "5-qadam. Ikki sondan kattasi"
+  },
+  {
+    "type": "paragraph",
+    "text": "Akangiz 180 sm, siz 165 sm. Kimning bo‘yi baland?"
+  },
+  {
+    "type": "code",
+    "text": "const akaBoyi = 180;\nconst meningBoyim = 165;\nconst engBaland = akaBoyi > meningBoyim ? akaBoyi : meningBoyim;\n\nconsole.log(engBaland); // 180"
+  },
+  {
+    "type": "paragraph",
+    "text": "E’tibor bering: `?` va `:` dan keyin faqat matn emas, son yoki o‘zgaruvchi ham turishi mumkin."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "6-qadam. \"Yoki\" sharti"
+  },
+  {
+    "type": "paragraph",
+    "text": "Muzeyga bolalar va keksalar bepul kiradi: yoshi 7 dan kichik yoki 70 dan katta bo‘lsa."
+  },
+  {
+    "type": "code",
+    "text": "const yosh = 75;\nconst chipta = yosh < 7 || yosh > 70 ? \"Bepul\" : \"Pullik\";\n\nconsole.log(chipta); // Bepul"
+  },
+  {
+    "type": "paragraph",
+    "text": "`||` da shartlardan bittasi rost bo‘lsa yetadi."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "7-qadam. Foydalanuvchidan so‘raymiz"
+  },
+  {
+    "type": "code",
+    "text": "const javob = prompt(\"Imtihondan necha ball oldingiz?\");\nconst ball = Number(javob);\nconst natija = ball >= 60 ? \"O‘tdingiz\" : \"Yana bir urinib ko‘ring\";\n\nconsole.log(natija);"
+  },
+  {
+    "type": "paragraph",
+    "text": "Bu kodni brauzer Console’ida yoki VS Code’da bajaring."
+  },
+  {
+    "type": "paragraph",
+    "text": "`prompt()` javobni matn qilib beradi, `Number()` uni songa aylantiradi. 85 yozib ko‘ring, keyin 40 yozing."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Ko‘p uchraydigan xatolar"
+  },
+  {
+    "type": "paragraph",
+    "text": "**1. `:` qismini unutish.** Ternary’da ikkala yo‘l ham bo‘lishi shart."
+  },
+  {
+    "type": "code",
+    "text": "const xato = ball >= 60 ? \"O‘tdi\";                 // xato\nconst togri = ball >= 60 ? \"O‘tdi\" : \"O‘tmadi\";    // to‘g‘ri"
+  },
+  {
+    "type": "paragraph",
+    "text": "**2. Matnga qo‘shganda qavsni unutish.**"
+  },
+  {
+    "type": "code",
+    "text": "const ball = 75;\nconsole.log(\"Natija: \" + ball >= 60 ? \"O‘tdi\" : \"O‘tmadi\");   // O‘tmadi (noto‘g‘ri!)\nconsole.log(\"Natija: \" + (ball >= 60 ? \"O‘tdi\" : \"O‘tmadi\")); // Natija: O‘tdi"
+  },
+  {
+    "type": "paragraph",
+    "text": "Birinchi qatorda kompyuter avval matn bilan `ball` ni birlashtiradi, keyin solishtiradi. Shuning uchun ternary’ni qavsga oling."
+  },
+  {
+    "type": "paragraph",
+    "text": "**3. Chegarani noto‘g‘ri yozish.** 60 ball ham o‘tishi kerak bo‘lsa, `>` emas, `>=` yozing."
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "O‘ylab toping"
+  },
+  {
+    "type": "paragraph",
+    "text": "Kodni ishga tushirmasdan javob bering:"
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "`10 > 5 ? \"A\" : \"B\"` nima beradi?",
+      "`7 % 2 === 0 ? \"Juft\" : \"Toq\"` nima beradi?",
+      "`false || true ? 1 : 2` nima beradi?"
+    ]
+  },
+  {
+    "type": "open"
+  },
+  {
+    "type": "summary",
+    "text": "Javoblar"
+  },
+  {
+    "type": "paragraph",
+    "text": "1 — \"A\", 2 — \"Toq\", 3 — 1."
+  },
+  {
+    "type": "close"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "O‘zingiz yozing"
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "items": [
+      "Harorat 0 dan past bo‘lsa \"Muzlaydi\", aks holda \"Muzlamaydi\" chiqaring.",
+      "Parol \"12345\" ga teng bo‘lsa \"Xush kelibsiz\", aks holda \"Parol xato\" chiqaring.",
+      "Ikki sondan kichigini toping."
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "text": "Xulosa"
+  },
+  {
+    "type": "paragraph",
+    "text": "Ternary uch qismdan iborat: shart, `?` dan keyin rost javob, `:` dan keyin yolg‘on javob. U qisqa tanlov uchun qulay. Kod tushunarsiz bo‘lib qolsa, `if / else` ga qayting."
+  },
+  {
+    "type": "paragraph",
+    "text": "Keyingi darsda `switch` bilan ko‘p variantdan birini tanlaymiz."
+  }
+]
