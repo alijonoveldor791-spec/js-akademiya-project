@@ -5,12 +5,13 @@ import vm from 'node:vm';
 import {lesson11} from '../src/data/lessons/lesson11.js';
 import {renderConditionalLesson} from '../src/components/ConditionalLesson.js';
 const step=fs.readFileSync(new URL('../public/projects/magazin/steps/lesson-11.js',import.meta.url),'utf8').trimEnd();
-function run(code){const output=[];vm.runInNewContext(code,{console:{log:(...args)=>output.push(args.join(' '))}},{timeout:1000});return output;}
+function run(code,answer='85'){const output=[];vm.runInNewContext(code,{console:{log:(...args)=>output.push(args.join(' '))},prompt:()=>answer},{timeout:1000});return output;}
 function change(code,values){for(const [name,value] of Object.entries(values))code=code.replace(new RegExp(`const ${name} = [^;]+;`),`const ${name} = ${JSON.stringify(value)};`);return code;}
 
 test('magazin step preserves checkout, labels, discount and delivery boundaries',()=>{
- assert.equal(lesson11.code,step);
- assert.equal(lesson11.lineExplanations.length,step.split('\n').length);
+ assert.equal(lesson11.projectReading.find(block=>block.type==='code').text,step);
+ assert.equal(lesson11.code,lesson11.reading.filter(block=>block.type==='code')[1].text);
+ assert.equal(lesson11.lineExplanations.length,lesson11.code.split('\n').length);
  assert.ok(lesson11.lineExplanations.every(line=>line.explanation));
  assert.ok(run(step).includes('Daftar — Bor'));
  assert.ok(run(step).includes('To‘lov: 40002'));
@@ -29,7 +30,16 @@ test('magazin step preserves checkout, labels, discount and delivery boundaries'
 });
 
 test('all lesson 11 examples and five task solutions run, including boundary cases',()=>{
- for(const block of lesson11.reading.filter(block=>block.type==='code'))assert.ok(run(block.text).length);
+ const blocks=lesson11.reading.filter(block=>block.type==='code');
+ assert.equal(blocks.length,11);
+ const expected=[['Velosiped'],['Velosiped'],null,['Kutib turing'],['Kiring'],['Toq'],['180'],['Bepul'],['O‘tdingiz'],null,['O‘tmadi','Natija: O‘tdi']];
+ for(const [i,block] of blocks.entries()){
+  if(i===2)assert.throws(()=>run(block.text),{name:'ReferenceError'});
+  else if(i===9)assert.throws(()=>run(block.text),{name:'SyntaxError'});
+  else assert.deepEqual(run(block.text),expected[i],`lecture code ${i+1}`);
+ }
+ assert.deepEqual(run(blocks[8].text,'40'),['Yana bir urinib ko‘ring']);
+ for(const count of [499,500,501])assert.deepEqual(run(change(lesson11.code,{sozlarSoni:count})),[count>=500?'Velosiped':'Kitob']);
  const cases=[
   ['omborSoni',[[0,'Tugagan'],[1,'Bor'],[10,'Bor']]],
   ['summa',[[99999,'Chegirmasiz'],[100000,'10% chegirma'],[100001,'10% chegirma']]],
@@ -45,9 +55,16 @@ test('all lesson 11 examples and five task solutions run, including boundary cas
  assert.equal(lesson11.quiz.length,5);
 });
 
-test('magazin reading renders headings and code without missing values',()=>{
+test('ternary lecture renders supplied headings, hidden answers and a flowchart; project remains separate',()=>{
  const container={innerHTML:''};renderConditionalLesson(container,lesson11.reading,lesson11.title);
- assert.match(container.innerHTML,/Magazinga qo‘shamiz/);
- assert.match(container.innerHTML,/Keyingi darsda nima qo‘shamiz/);
+ assert.match(container.innerHTML,/<h2>JavaScriptda Ternary operator<\/h2>/);
+ assert.match(container.innerHTML,/<h3>7-qadam\. Foydalanuvchidan so‘raymiz<\/h3>/);
+ assert.match(container.innerHTML,/<details><summary>Javoblar<\/summary>/);
+ assert.match(container.innerHTML,/Ternary operator blok-sxemasi/);
+ assert.match(container.innerHTML,/Bu kodni brauzer Console’ida yoki VS Code’da bajaring\./);
+ assert.doesNotMatch(container.innerHTML,/Magazinga qo‘shamiz|magazinNomi|=== KOD|bosilganda ochilsin/);
  assert.doesNotMatch(container.innerHTML,/undefined/);
+ const practice={innerHTML:''};renderConditionalLesson(practice,lesson11.projectReading,'CRM loyihasi');
+ assert.match(practice.innerHTML,/Magazinga qo‘shamiz/);
+ assert.match(practice.innerHTML,/magazinNomi/);
 });

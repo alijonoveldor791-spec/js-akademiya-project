@@ -2041,7 +2041,7 @@
   color: var(--muted);
   padding: 10px 14px;
   min-height: 42px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   transition: color var(--dur-fast) var(--ease-smooth), border-color var(--dur-fast) var(--ease-smooth);
 }

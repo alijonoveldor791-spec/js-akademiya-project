@@ -1,0 +1,92 @@
+[
+  {
+    "id": "lesson-01",
+    "headings": [
+      "2. Bugungi muammo",
+      "3. Kodni tartibga solamiz",
+      "4. Yangi qadam",
+      "5. To‘liq toza kod",
+      "6. Kutilgan natija",
+      "7. Sinab ko‘ring",
+      "8. Uy vazifasi va keyingi dars"
+    ],
+    "output": [
+      "Baraka elektronika do‘koni",
+      "Salom! Elektronika do‘konimizga xush kelibsiz!"
+    ],
+    "experimentsPassed": 4
+  },
+  {
+    "id": "lesson-02",
+    "headings": [
+      "1. Takrorlaymiz",
+      "2. Bugungi muammo",
+      "3. Kodni tartibga solamiz",
+      "4. Yangi qadam",
+      "5. To‘liq toza kod",
+      "6. Kutilgan natija",
+      "7. Sinab ko‘ring",
+      "8. Uy vazifasi va keyingi dars"
+    ],
+    "output": [
+      "Baraka elektronika do‘koni",
+      "Salom! Elektronika do‘konimizga xush kelibsiz!",
+      "Aziza"
+    ],
+    "experimentsPassed": 4
+  },
+  {
+    "id": "lesson-03",
+    "headings": [
+      "1. Takrorlaymiz",
+      "2. Bugungi muammo",
+      "3. Kodni tartibga solamiz",
+      "4. Yangi qadam",
+      "5. To‘liq toza kod",
+      "6. Kutilgan natija",
+      "7. Sinab ko‘ring",
+      "8. Uy vazifasi va keyingi dars"
+    ],
+    "output": [
+      "Baraka elektronika do‘koni",
+      "Salom! Elektronika do‘konimizga xush kelibsiz!",
+      "Aziza",
+      "Noutbuk",
+      "4500000.5",
+      "2"
+    ],
+    "experimentsPassed": 4
+  },
+  {
+    "id": "lesson-04",
+    "headings": [
+      "1. Takrorlaymiz",
+      "2. Bugungi muammo",
+      "3. Kodni tartibga solamiz",
+      "4. Yangi qadam",
+      "5. To‘liq toza kod",
+      "6. Kutilgan natija",
+      "7. Sinab ko‘ring",
+      "8. Uy vazifasi va keyingi dars"
+    ],
+    "output": [
+      "Baraka elektronika do‘koni",
+      "Salom! Elektronika do‘konimizga xush kelibsiz!",
+      "Aziza",
+      "Noutbuk",
+      "4500000.5",
+      "2",
+      "10",
+      "true",
+      "null",
+      "undefined",
+      "string",
+      "number",
+      "number",
+      "boolean",
+      "undefined",
+      "object"
+    ],
+    "experimentsPassed": 4
+  }
+]

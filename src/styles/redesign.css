@@ -51,7 +51,7 @@
 .redesign-lesson .lesson-reading h3:first-child { margin-top:0; }
 .redesign-lesson .concept,.redesign-lesson .text,.redesign-lesson .tip { max-width:75ch; font-size:16px; line-height:1.7; }
 .redesign-lesson .tabs { gap:4px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
-.redesign-lesson .tab { min-height:44px; font-size:12px; }
+.redesign-lesson .tab { min-height:44px; font-size:14px; }
 .reading-code { border:1px solid #394353; border-radius:12px; overflow:hidden; background:#1e1e1e; margin:24px 0; color:#d4d4d4; min-width:0; }
 .reading-code header { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#252931; padding:4px 14px; font:12px/1.6 var(--font-sans); }
 .reading-code header i { display:inline-block; height:8px; width:8px; border-radius:50%; background:#f3d34a; margin-right:7px; }

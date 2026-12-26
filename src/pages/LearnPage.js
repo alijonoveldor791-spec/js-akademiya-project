@@ -387,6 +387,12 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     $('tip').innerHTML = lesson.id === 'setup-01' ? '' : formatInlineJS(lesson.tip || 'Koddagi har bir operatorni tushunib, natijani oldindan taxmin qilishga harakat qiling.');
 
     $('fileName').textContent = lesson.id + '.js';
+    const savedDraft = state.drafts[lesson.id];
+    if (lesson.legacyLabCode && typeof savedDraft === 'string' &&
+        savedDraft.replace(/\r\n/g, '\n').trim() === lesson.legacyLabCode.replace(/\r\n/g, '\n').trim()) {
+      state.drafts[lesson.id] = lesson.code;
+      persist();
+    }
     $('editor').value = state.drafts[lesson.id] ?? lesson.code;
 
     const continueNav = document.querySelector('.nav-continue-btn');

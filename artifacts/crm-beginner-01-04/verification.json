@@ -1,0 +1,46 @@
+[
+  {
+    "id": "lesson-01",
+    "sections": 7,
+    "guidedCodeMatchesFile": true,
+    "outputMatches": true,
+    "examplePassed": true,
+    "practicePassed": true,
+    "solutionsInitiallyClosed": true,
+    "copyAndFilePassed": true,
+    "mobilePassed": true
+  },
+  {
+    "id": "lesson-02",
+    "sections": 7,
+    "guidedCodeMatchesFile": true,
+    "outputMatches": true,
+    "examplePassed": true,
+    "practicePassed": true,
+    "solutionsInitiallyClosed": true,
+    "copyAndFilePassed": true,
+    "mobilePassed": true
+  },
+  {
+    "id": "lesson-03",
+    "sections": 7,
+    "guidedCodeMatchesFile": true,
+    "outputMatches": true,
+    "examplePassed": true,
+    "practicePassed": true,
+    "solutionsInitiallyClosed": true,
+    "copyAndFilePassed": true,
+    "mobilePassed": true
+  },
+  {
+    "id": "lesson-04",
+    "sections": 7,
+    "guidedCodeMatchesFile": true,
+    "outputMatches": true,
+    "examplePassed": true,
+    "practicePassed": true,
+    "solutionsInitiallyClosed": true,
+    "copyAndFilePassed": true,
+    "mobilePassed": true
+  }
+]

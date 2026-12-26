@@ -1,0 +1,102 @@
+{
+  "report": [
+    {
+      "id": "lesson-01",
+      "browserGlobalExecution": "passed",
+      "examples": "passed",
+      "guidedSteps": "passed",
+      "exercise": "passed",
+      "homework": "passed",
+      "closedSolutions": "passed",
+      "mobileWidth": "passed"
+    },
+    {
+      "id": "lesson-02",
+      "browserGlobalExecution": "passed",
+      "examples": "passed",
+      "guidedSteps": "passed",
+      "exercise": "passed",
+      "homework": "passed",
+      "closedSolutions": "passed",
+      "mobileWidth": "passed"
+    },
+    {
+      "id": "lesson-03",
+      "browserGlobalExecution": "passed",
+      "examples": "passed",
+      "guidedSteps": "passed",
+      "exercise": "passed",
+      "homework": "passed",
+      "closedSolutions": "passed",
+      "mobileWidth": "passed"
+    },
+    {
+      "id": "lesson-04",
+      "browserGlobalExecution": "passed",
+      "examples": "passed",
+      "guidedSteps": "passed",
+      "exercise": "passed",
+      "homework": "passed",
+      "closedSolutions": "passed",
+      "mobileWidth": "passed"
+    }
+  ],
+  "dialogs": [
+    {
+      "question": "Ismingiz?",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Dilshod"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": null
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": ""
+    },
+    {
+      "question": "Buyurtmachi ismini kiriting:",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Buyurtmachi ismini kiriting:",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    },
+    {
+      "question": "Xaridor ismini kiriting (masalan, Aziza):",
+      "reply": "Aziza"
+    }
+  ]
+}

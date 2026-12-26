@@ -2,15 +2,20 @@ import code01 from '../../public/projects/magazin/steps/lesson-01.js?raw';
 import code02 from '../../public/projects/magazin/steps/lesson-02.js?raw';
 import code03 from '../../public/projects/magazin/steps/lesson-03.js?raw';
 import code04 from '../../public/projects/magazin/steps/lesson-04.js?raw';
+import code05 from '../../public/projects/magazin/steps/lesson-05.js?raw';
+import code06 from '../../public/projects/magazin/steps/lesson-06.js?raw';
+import code07 from '../../public/projects/magazin/steps/lesson-07.js?raw';
 import { magazinStages } from '../data/magazin.js';
+import { magazinStages05to07 } from '../data/magazinStages05to07.js';
 import { escapeHTML as e, formatInlineJS as f, highlightJavaScript } from './lessonText.js';
 
-const sources = { 'lesson-01': code01, 'lesson-02': code02, 'lesson-03': code03, 'lesson-04': code04 };
+const sources = { 'lesson-01': code01, 'lesson-02': code02, 'lesson-03': code03, 'lesson-04': code04, 'lesson-05': code05, 'lesson-06': code06, 'lesson-07': code07 };
+const stages = { ...magazinStages, ...magazinStages05to07 };
 const codeBlock = source => `<pre class="code-sample"><code>${highlightJavaScript(source)}</code></pre>`;
 const resultBlock = text => `<pre class="console magazin-result">${e(text)}</pre>`;
 
 export function renderMagazinProject(container, lessonId) {
- const stage = magazinStages[lessonId];
+ const stage = stages[lessonId];
  container.replaceChildren();
  if (!stage) return;
  const source = sources[lessonId].trimEnd();
@@ -39,6 +44,7 @@ export function renderMagazinProject(container, lessonId) {
    ${stage.exampleExplanation ? `<p>${f(stage.exampleExplanation)}</p>` : ''}
    <p>Bu misolni bajarish uchun quyidagi yozish joyini oching.</p>
    <h3>4. Qayerga yozamiz</h3>
+   ${lessonId === 'lesson-03' ? `<p>VS Code hali o‘rnatilmagan bo‘lsa, avval <a href="/learn/setup-02">0-modul: Visual Studio Code o‘rnatish</a> darsini bajaring. Keyin shu darsga qayting.</p>` : ''}
    <ol class="magazin-project-steps">${stage.workspaceSteps.map((step, index) => `
     <li><p><strong>Nima qilamiz?</strong> ${f(step.action)}</p>
      <p><strong>Ekranda nima ko‘rinadi?</strong> ${f(step.screen)}</p>
@@ -67,14 +73,14 @@ export function renderMagazinProject(container, lessonId) {
    </details>
    <details class="magazin-task-help" data-practice-solution>
     <summary>Yozib bo‘lgach, yechim bilan solishtiring</summary>
-    <p>Bu qator mashq nusxasidagi tegishli qator o‘rniga yoziladi.</p>
+    <p>${e(stage.practice.replacementNote || 'Bu qator mashq nusxasidagi tegishli qator o‘rniga yoziladi.')}</p>
     ${codeBlock(stage.practice.code)}<p>${f(stage.practice.result)}</p>
    </details>
    <h3>7. O‘zingizni tekshiring va ko‘p uchraydigan xato</h3>
    <ul class="magazin-checklist">${stage.checks.map(text => `<li>${f(text)}</li>`).join('')}</ul>
    <details class="magazin-task-help" data-expected-output>
     <summary>Asosiy kod natijasini solishtiring</summary>
-    <p>${lessonId === 'lesson-01' ? 'Ikkala qatorni bajarganingizda:' : 'Kodni boshidan bajaring. Ism so‘ralganda Aziza deb yozing:'}</p>
+    <p>${e(stage.expectedIntro || (lessonId === 'lesson-01' ? 'Ikkala qatorni bajarganingizda:' : 'Kodni boshidan bajaring. Ism so‘ralganda Aziza deb yozing:'))}</p>
     <pre class="console magazin-result" aria-label="Kutilgan konsol natijasi">${e(stage.expected.join('\n'))}</pre>
    </details>
    <p><strong>Ko‘p uchraydigan xato.</strong> ${f(stage.mistake.text)}</p>
