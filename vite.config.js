@@ -1,14 +1,13 @@
 import { defineConfig } from 'vite';
-import {apiPlugin} from './server/vite-plugin.mjs';
+import { apiPlugin } from './server/vite-plugin.mjs';
 
 export default defineConfig({
-  plugins:[apiPlugin()],
+  plugins: [apiPlugin()],
   server: {
-    host: '0.0.0.0',
-    port: 54149,
+    host: '127.0.0.1',
+    port: 5173,
     open: '/',
-    strictPort: true,
     allowedHosts: true,
-    fs:{deny:['.env','.env.*','*.{crt,pem}','**/.git/**','**/.local/**']},
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/.local/**'] },
   },
 });

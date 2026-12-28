@@ -5,26 +5,27 @@ import vm from 'node:vm';
 import {lesson11} from '../src/data/lessons/lesson11.js';
 import {renderConditionalLesson} from '../src/components/ConditionalLesson.js';
 const step=fs.readFileSync(new URL('../public/projects/magazin/steps/lesson-11.js',import.meta.url),'utf8').trimEnd();
-function run(code,answer='85'){const output=[];vm.runInNewContext(code,{console:{log:(...args)=>output.push(args.join(' '))},prompt:()=>answer},{timeout:1000});return output;}
+function run(code,answer='85'){const output=[];let promptIndex=0;vm.runInNewContext(code,{console:{log:(...args)=>output.push(args.join(' '))},prompt:()=>Array.isArray(answer)?answer[promptIndex++]:answer},{timeout:1000});return output;}
 function change(code,values){for(const [name,value] of Object.entries(values))code=code.replace(new RegExp(`const ${name} = [^;]+;`),`const ${name} = ${JSON.stringify(value)};`);return code;}
 
-test('magazin step preserves checkout, labels, discount and delivery boundaries',()=>{
- assert.equal(lesson11.projectReading.find(block=>block.type==='code').text,step);
+test('magazin CRM practice keeps the Noutbuk checkout, discounted debt and status labels',()=>{
+ assert.match(step,/const mahsulotNomi = "Noutbuk";/);
+ assert.doesNotMatch(step,/Daftar/);
  assert.equal(lesson11.code,lesson11.reading.filter(block=>block.type==='code')[1].text);
  assert.equal(lesson11.lineExplanations.length,lesson11.code.split('\n').length);
  assert.ok(lesson11.lineExplanations.every(line=>line.explanation));
- assert.ok(run(step).includes('Daftar — Bor'));
- assert.ok(run(step).includes('To‘lov: 40002'));
- assert.ok(run(step).includes('Buyurtma qabul qilindi'));
- for(const [values,label,accepted] of [
-  [{omborSoni:0},'Tugagan',false],
-  [{omborSoni:1},'Bor',false],
-  [{xaridorPuli:40002},'Bor',true],
-  [{xaridorPuli:40001},'Bor',false],
-  ...['0','-1','2.5','salom'].map(kiritilganMiqdor=>[{kiritilganMiqdor},'Bor',false])
- ]){const logs=run(change(step,values));assert.ok(logs.includes(`Daftar — ${label}`));assert.equal(logs.includes('Buyurtma qabul qilindi'),accepted,JSON.stringify(values));}
- for(const [sum,discount,delivery] of [[99999,0,15000],[100000,10000,15000],[199999,19999.9,15000],[200000,20000,0]]){
-  const code=change(step,{narx:sum,kiritilganMiqdor:'1',xaridorPuli:300000});
+ const normal=run(step,['Aziza','2','5000000']);
+ for(const value of ['Savat summasi: 9000002','Chegirma: 900000','Yetkazish: 0','To‘lov: 8100002','Qarz: 3100002','Omborda: Bor 8','To‘lov holati: Qarz bor'])assert.ok(normal.includes(value));
+ assert.ok(normal.includes('Buyurtma qabul qilinmadi: miqdor, ombor yoki to‘lovni tekshiring'));
+ for(const [values,accepted] of [
+  [{miqdor:0},false],
+  [{miqdor:11},false],
+  [{tolangan:8100002},true],
+  [{tolangan:8100001},false],
+  ...['-1','2.5','salom'].map(miqdor=>[{miqdor},false])
+ ]){const logs=run(change(step,values),['Aziza','2','5000000']);assert.equal(logs.includes('Buyurtma qabul qilindi'),accepted,JSON.stringify(values));}
+ for(const [sum,discount,delivery] of [[99999,0,15000],[100000,10000,15000],[199999,20000,15000],[200000,20000,0]]){
+  const code=change(step,{narx:sum,miqdor:1,tolangan:300000});
   const output=run(code);assert.ok(output.includes(`Chegirma: ${discount}`));assert.ok(output.includes(`Yetkazish: ${delivery}`));assert.ok(output.includes('Buyurtma qabul qilindi'));
  }
 });

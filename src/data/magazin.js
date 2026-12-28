@@ -133,7 +133,7 @@ export const magazinStages = {
       "Salom! Elektronika do‘konimizga xush kelibsiz!",
       "Aziza"
     ],
-    "resultNote": "Bu natija prompt oynasiga Aziza kiritilganda chiqadi. Boshqa ism kiritilsa, o‘sha ism ko‘rinadi. prompt() brauzerda ishlaydi; oddiy Node.js terminalida mavjud emas.",
+    "resultNote": "Bu natija prompt oynasiga Aziza kiritilganda chiqadi. Boshqa ism kiritilsa, o‘sha ism ko‘rinadi.",
     "task": "Savolni Buyurtmachi ismini kiriting: deb o‘zingiz yozing. Shu buyruqni uch marta bajaring: Aziza bilan OK, Dilshod bilan OK, so‘ng Cancel. Har safar natijani oldindan ayting va konsolda tekshiring.",
     "hint": "Savolni bir marta o‘zgartiring. Har sinovda shu kodni qayta bajaring va boshqa ism kiriting.",
     "taskExpected": "Aziza bilan OK → Aziza. Dilshod bilan OK → Dilshod. Cancel → null.",

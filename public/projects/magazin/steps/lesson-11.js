@@ -1,39 +1,46 @@
-const magazinNomi = "Baraka elektron magazini";
-const xaridorIsmi = "Aziza";
-const mahsulotNomi = "Daftar";
-const narx = 12500.5;
+console.log("Baraka elektronika do‘koni");
+console.log("Salom! Elektronika do‘konimizga xush kelibsiz!");
+const xaridorIsmi = prompt("Xaridor ismini kiriting (masalan, Aziza):");
+console.log(xaridorIsmi);
+const mahsulotNomi = "Noutbuk";
+const narx = 4500000.5;
+const miqdor = Number(prompt("Nechta Noutbuk olasiz? (masalan, 2):"));
 const omborSoni = 10;
-const mavjud = omborSoni > 0;
-const kiritilganMiqdor = "2";
-const miqdor = Number(kiritilganMiqdor);
+const tolangan = Number(prompt("Qancha pul to‘ladingiz? (masalan, 5000000):"));
 const yaxlitNarx = Math.round(narx);
 const buyurtmaRaqami = Math.floor(Math.random() * 9000) + 1000;
 const savatSummasi = yaxlitNarx * miqdor;
-const xaridorPuli = 100000;
-const miqdorTogri = miqdor > 0 && miqdor % 1 === 0;
-const sotibOlishMumkin = miqdorTogri && mavjud && miqdor <= omborSoni && xaridorPuli >= savatSummasi;
+const omborQoldigi = omborSoni - miqdor;
 let chegirma = 0;
 if (savatSummasi >= 100000) {
-  chegirma = savatSummasi * 0.1;
+  chegirma = Math.round(savatSummasi * 0.1);
 }
 let yetkazish = 15000;
 if (savatSummasi >= 200000) {
   yetkazish = 0;
 }
 const tolov = savatSummasi - chegirma + yetkazish;
-const yorliq = mavjud ? "Bor" : "Tugagan";
-console.log(magazinNomi);
-console.log("Salom, " + xaridorIsmi + "!");
+const miqdorTogri = miqdor > 0 && miqdor % 1 === 0;
+const sotibOlishMumkin = miqdorTogri && miqdor <= omborSoni && tolangan >= tolov;
+const qarz = tolov > tolangan ? tolov - tolangan : 0;
 console.log("Buyurtma raqami:", buyurtmaRaqami);
-console.log(mahsulotNomi, "—", yorliq);
-console.log("Bir dona narxi:", yaxlitNarx);
+console.log("Mahsulot:", mahsulotNomi);
 console.log("Miqdor:", miqdor);
-console.log("Savat:", savatSummasi);
+console.log("Bir dona narxi:", yaxlitNarx);
+console.log("Savat summasi:", savatSummasi);
 console.log("Chegirma:", chegirma);
 console.log("Yetkazish:", yetkazish);
 console.log("To‘lov:", tolov);
-if (sotibOlishMumkin && xaridorPuli >= tolov) {
+console.log("To‘langan pul:", tolangan);
+console.log("Qarz:", qarz);
+console.log("Ombordagi qoldiq:", omborQoldigi);
+if (sotibOlishMumkin) {
   console.log("Buyurtma qabul qilindi");
 } else {
-  console.log("Miqdor, ombor yoki to‘liq to‘lov uchun pulni tekshiring");
+  console.log("Buyurtma qabul qilinmadi: miqdor, ombor yoki to‘lovni tekshiring");
 }
+const omborHolati = omborQoldigi > 0 ? "Bor" : "Tugagan";
+const tolovHolati = qarz > 0 ? "Qarz bor" : "To‘liq to‘langan";
+
+console.log("Omborda:", omborHolati, omborQoldigi);
+console.log("To‘lov holati:", tolovHolati);

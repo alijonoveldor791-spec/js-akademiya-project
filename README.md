@@ -1,4 +1,4 @@
-﻿# JavaScript Akademiya
+# JavaScript Akademiya
 
 O‘zbekcha mustaqil ta’lim platformasi: **6 tayyorgarlik darsi + 47 asosiy dars**, 62 algoritmik masala va 293 mavjud mini-test savoli. Vite va oddiy JavaScript bilan yozilgan.
 
@@ -94,7 +94,7 @@ Loyihada tashqi baza yo‘q: profillar `.local/student-accounts.json`, sessiyala
 
 `.env.example` dan `.env` yarating. `GOOGLE_CLIENT_ID`, `ADMIN_LOGIN`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `SESSION_SECRET` qiymatlarini kiriting. AI funksiyasi uchun `GEMINI_API_KEY` va ixtiyoriy `GEMINI_MODEL` ni belgilang. Kuchli admin paroli va kamida 32 bayt tasodifiy sessiya kalitini ishlating. `NODE_ENV=production` bo‘lganda admin login/parol/ism va sessiya kaliti talab qilinadi. `.env` Git’dan chetda qoladi.
 
-Google Cloud Console -> Google Auth Platform -> Clients -> `.env` dagi `GOOGLE_CLIENT_ID` bilan bir xil Web application client. **Authorized JavaScript origins** ga `http://127.0.0.1:54149`, `http://localhost:54149` va production HTTPS originini kiriting. `origin_mismatch` chiqsa, brauzer manzilidagi origin (scheme + host + port) shu ro‘yxatda aynan borligini tekshiring; masalan, `127.0.0.1` bilan `localhost` Google uchun alohida origin. Dev server 54149 porti band bo‘lsa avtomatik boshqa portga o‘tmaydi. Ushbu Google Identity Services JavaScript credential oqimida **Authorized redirect URI kerak emas**. Server ID tokenni `google-auth-library` bilan tekshiradi, `email_verified` va bir martalik nonce ni talab qiladi. Client ID ni `.env` dagi `GOOGLE_CLIENT_ID` ga yozing va serverni qayta ishga tushiring. Google client sozlash manbasi: https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+Google Cloud Console -> Google Auth Platform -> Clients bo‘limida `.env` dagi `GOOGLE_CLIENT_ID` bilan bir xil Web application clientni oching. **Authorized JavaScript origins** ro‘yxatiga `http://127.0.0.1:5173` qo‘shing. Agar `http://localhost:5173` orqali ochsangiz, uni ham alohida qo‘shing. `origin_mismatch` xatosida brauzer manzilidagi scheme + host + port ro‘yxatdagi origin bilan aynan mos bo‘lishi kerak. Google Identity Services credential oqimida **Authorized redirect URI kerak emas**. Client ID ni `.env` dagi `GOOGLE_CLIENT_ID` ga yozing va serverni qayta ishga tushiring. Google client sozlash manbasi: https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
 
 ### Server bilan ishga tushirish
 

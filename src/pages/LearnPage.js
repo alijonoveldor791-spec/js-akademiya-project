@@ -10,7 +10,6 @@ import { formatInlineJS, renderLessonText, highlightJavaScript } from '../compon
 import { attachCodeEditor, formatJavaScript } from '../components/CodeEditor.js';
 import { exercises } from '../data/curriculum.js';
 import { renderTheory, renderSetup, renderCodeNotes, escapeHTML } from '../components/LessonViewer.js';
-import { renderConditionalLesson } from '../components/ConditionalLesson.js';
 import { renderMagazinProject } from '../components/MagazinProject.js';
 import { renderQuiz } from '../components/Quiz.js';
 import {revealContent} from '../lib/scroll.js';
@@ -433,7 +432,6 @@ export function mountLearnPage(container, { state, initialLessonId, initialTab, 
     renderTheory($('theoryExtras'), lesson);
     renderMagazinProject($('magazinProjectMount'), lesson.id);
     $('lessonProjectReadingMount').replaceChildren();
-    if (lesson.projectReading) renderConditionalLesson($('lessonProjectReadingMount'), lesson.projectReading, 'CRM loyihasi');
     if (lesson.id === 'lesson-04') $('legacyStoreLabMount').append($('theoryExtras').querySelector('#aqlli-dokon'));
     if(lesson.id==='lesson-05'){
       bindLesson05($('theoryExtras'),{notify,editCode:code=>{
