@@ -173,6 +173,12 @@ export function mountAuthPage(container, { notify }) {
       </main>`;
 
     addPasswordToggles(container);
+    if (import.meta.env.DEV) {
+      const originHint = document.createElement('p');
+      originHint.className = 'muted auth-google-origin-hint';
+      originHint.textContent = `${window.location.origin} — Google Cloud’da shu manzil ruxsat etilgan bo‘lishi kerak.`;
+      container.querySelector('[data-google-status]')?.after(originHint);
+    }
     const loginForm = container.querySelector('#accountLoginForm');
     if (loginForm) {
       loginForm.onsubmit = async event => {
